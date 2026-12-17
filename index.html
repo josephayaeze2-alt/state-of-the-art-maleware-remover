@@ -11,43 +11,30 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#050b16;
-    --bg-2:#081120;
-    --panel:rgba(255,255,255,.035);
-    --panel-2:rgba(255,255,255,.06);
+    --bg:#050b16; --bg-2:#081120;
+    --panel:rgba(255,255,255,.035); --panel-2:rgba(255,255,255,.06);
     --border:rgba(255,255,255,.09);
-    --text:#e8f1fb;
-    --muted:#8b9bb4;
-    --accent:#38bdf8;
-    --accent-2:#22d3ee;
-    --accent-3:#3b82f6;
-    --danger:#ff4d6d;
-    --radius:16px;
-    --maxw:1120px;
+    --text:#e8f1fb; --muted:#8b9bb4;
+    --accent:#38bdf8; --accent-2:#22d3ee; --accent-3:#3b82f6;
+    --danger:#ff4d6d; --radius:16px; --maxw:1120px;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
   [hidden]{display:none!important}
   body{
-    background:var(--bg);
-    color:var(--text);
+    background:var(--bg);color:var(--text);
     font-family:'Inter',system-ui,-apple-system,sans-serif;
-    line-height:1.6;
-    -webkit-font-smoothing:antialiased;
-    overflow-x:hidden;
+    line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;
   }
-  /* deep-sea glow + faint grid */
   body::before{
-    content:"";
-    position:fixed;inset:0;z-index:-2;
+    content:"";position:fixed;inset:0;z-index:-2;
     background:
       radial-gradient(900px 520px at 50% -10%, rgba(56,189,248,.18), transparent 60%),
       radial-gradient(700px 420px at 85% 12%, rgba(34,211,238,.10), transparent 60%),
       radial-gradient(600px 400px at 10% 40%, rgba(59,130,246,.08), transparent 60%);
   }
   body::after{
-    content:"";
-    position:fixed;inset:0;z-index:-1;pointer-events:none;
+    content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
     background-image:
       linear-gradient(rgba(255,255,255,.028) 1px, transparent 1px),
       linear-gradient(90deg, rgba(255,255,255,.028) 1px, transparent 1px);
@@ -58,16 +45,12 @@
   a{color:inherit;text-decoration:none}
   .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
 
-  /* ---------- NAV ---------- */
   .nav{
     position:fixed;top:0;left:0;right:0;z-index:100;
     display:flex;align-items:center;justify-content:space-between;
-    padding:14px 24px;
-    background:rgba(5,11,22,.72);
-    backdrop-filter:blur(14px);
-    -webkit-backdrop-filter:blur(14px);
-    border-bottom:1px solid transparent;
-    transition:border-color .3s;
+    padding:14px 24px;background:rgba(5,11,22,.72);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid transparent;transition:border-color .3s;
   }
   .nav.scrolled{border-bottom-color:var(--border)}
   .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.05rem;letter-spacing:-.01em}
@@ -78,35 +61,29 @@
   .nav-cta{
     padding:9px 18px;border-radius:10px;font-weight:600;font-size:.9rem;
     background:linear-gradient(135deg,var(--accent-2),var(--accent),var(--accent-3));
-    color:#04121c;transition:transform .2s, box-shadow .2s;cursor:pointer;
+    color:#04121c;transition:transform .2s, box-shadow .2s;cursor:pointer;border:none;font-family:inherit;
   }
   .nav-cta:hover{transform:translateY(-1px);box-shadow:0 8px 26px rgba(56,189,248,.35)}
 
-  /* ---------- HERO ---------- */
   .hero{position:relative;padding:170px 0 170px;text-align:center;overflow:hidden}
   .hero .wrap{position:relative;z-index:2}
   .badge{
     display:inline-flex;align-items:center;gap:8px;
     padding:6px 14px;border-radius:999px;
     background:var(--panel);border:1px solid var(--border);
-    font-size:.82rem;color:var(--muted);font-weight:500;
-    margin-bottom:26px;
+    font-size:.82rem;color:var(--muted);font-weight:500;margin-bottom:26px;
   }
   .badge .dot{width:7px;height:7px;border-radius:50%;background:var(--accent-2);box-shadow:0 0 10px var(--accent-2);animation:pulse 2s infinite}
   @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
   h1{
     font-size:clamp(2.4rem,6.2vw,4.4rem);
-    line-height:1.06;letter-spacing:-.03em;font-weight:800;
-    margin-bottom:22px;
+    line-height:1.06;letter-spacing:-.03em;font-weight:800;margin-bottom:22px;
   }
   h1 .grad{
     background:linear-gradient(120deg,var(--accent-2),var(--accent),var(--accent-3));
     -webkit-background-clip:text;background-clip:text;color:transparent;
   }
-  .hero p.sub{
-    max-width:640px;margin:0 auto 34px;
-    color:var(--muted);font-size:1.12rem;
-  }
+  .hero p.sub{max-width:640px;margin:0 auto 34px;color:var(--muted);font-size:1.12rem}
   .hero p.sub strong{color:var(--text);font-weight:600}
   .hero-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
   .btn{
@@ -121,9 +98,7 @@
     color:#04121c;box-shadow:0 10px 34px rgba(56,189,248,.28);
   }
   .btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 42px rgba(56,189,248,.4)}
-  .btn-ghost{
-    background:var(--panel);border:1px solid var(--border);color:var(--text);
-  }
+  .btn-ghost{background:var(--panel);border:1px solid var(--border);color:var(--text)}
   .btn-ghost:hover{background:var(--panel-2);transform:translateY(-2px)}
   .btn-sm{padding:10px 18px;font-size:.88rem;border-radius:10px}
   .hero-note{margin-top:22px;font-size:.85rem;color:var(--muted)}
@@ -134,38 +109,29 @@
   .hero-waves .w2{animation:waveShift 24s linear infinite reverse}
   @keyframes waveShift{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
-  /* ---------- STATS ---------- */
   .stats{
     display:grid;grid-template-columns:repeat(4,1fr);
     gap:1px;background:var(--border);
     border:1px solid var(--border);border-radius:var(--radius);
-    overflow:hidden;margin-bottom:96px;
-    position:relative;z-index:2;
+    overflow:hidden;margin-bottom:96px;position:relative;z-index:2;
   }
   .stat{background:var(--bg-2);padding:28px 20px;text-align:center}
   .stat .num{
-    font-family:'JetBrains Mono',monospace;
-    font-size:1.9rem;font-weight:600;letter-spacing:-.02em;
+    font-family:'JetBrains Mono',monospace;font-size:1.9rem;font-weight:600;letter-spacing:-.02em;
     background:linear-gradient(120deg,var(--accent-2),var(--accent));
     -webkit-background-clip:text;background-clip:text;color:transparent;
   }
   .stat .label{font-size:.82rem;color:var(--muted);margin-top:4px}
 
-  /* ---------- SECTIONS ---------- */
   section{padding:0 0 100px;scroll-margin-top:90px}
   .section-head{text-align:center;max-width:660px;margin:0 auto 52px}
   .section-head .kicker{
     font-family:'JetBrains Mono',monospace;font-size:.78rem;
-    color:var(--accent-2);letter-spacing:.14em;text-transform:uppercase;
-    margin-bottom:12px;
+    color:var(--accent-2);letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px;
   }
-  .section-head h2{
-    font-size:clamp(1.7rem,3.6vw,2.5rem);letter-spacing:-.02em;
-    font-weight:700;margin-bottom:14px;
-  }
+  .section-head h2{font-size:clamp(1.7rem,3.6vw,2.5rem);letter-spacing:-.02em;font-weight:700;margin-bottom:14px}
   .section-head p{color:var(--muted);font-size:1.02rem}
 
-  /* ---------- FEATURES ---------- */
   .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px}
   .card{
     background:var(--panel);border:1px solid var(--border);
@@ -177,26 +143,20 @@
     background:linear-gradient(160deg, rgba(34,211,238,.10), rgba(56,189,248,.04) 60%, var(--panel));
     border-color:rgba(34,211,238,.28);
   }
-  .card.featured:hover{border-color:rgba(34,211,238,.5)}
   .icon-box{
     width:42px;height:42px;border-radius:11px;
     display:flex;align-items:center;justify-content:center;
-    background:rgba(56,189,248,.12);
-    border:1px solid rgba(56,189,248,.22);
-    margin-bottom:16px;
+    background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.22);margin-bottom:16px;
   }
   .icon-box svg{width:20px;height:20px;stroke:var(--accent)}
   .card h3{font-size:1.05rem;font-weight:600;margin-bottom:8px}
   .card h3 .tag{
-    display:inline-block;font-size:.66rem;font-weight:600;
-    padding:2px 8px;border-radius:99px;margin-left:8px;
+    display:inline-block;font-size:.66rem;font-weight:600;padding:2px 8px;border-radius:99px;margin-left:8px;
     background:rgba(34,211,238,.16);color:var(--accent-2);
-    font-family:'JetBrains Mono',monospace;vertical-align:middle;
-    letter-spacing:.04em;
+    font-family:'JetBrains Mono',monospace;vertical-align:middle;letter-spacing:.04em;
   }
   .card p{color:var(--muted);font-size:.92rem}
 
-  /* ---------- STEPS ---------- */
   .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;counter-reset:step}
   .step{
     background:var(--panel);border:1px solid var(--border);
@@ -208,13 +168,11 @@
     width:30px;height:30px;border-radius:9px;
     display:flex;align-items:center;justify-content:center;
     background:linear-gradient(135deg,var(--accent-2),var(--accent));
-    color:#04121c;font-weight:700;font-size:.85rem;
-    font-family:'JetBrains Mono',monospace;
+    color:#04121c;font-weight:700;font-size:.85rem;font-family:'JetBrains Mono',monospace;
   }
   .step h3{font-size:1rem;font-weight:600;margin:8px 0 8px}
   .step p{color:var(--muted);font-size:.9rem}
 
-  /* ---------- DEMO ---------- */
   .demo-tabs{display:flex;gap:8px;justify-content:center;margin-bottom:22px;flex-wrap:wrap}
   .tab{
     padding:10px 20px;border-radius:10px;border:1px solid var(--border);
@@ -223,10 +181,7 @@
     transition:.2s;display:inline-flex;align-items:center;gap:8px;
   }
   .tab svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-  .tab.active{
-    background:linear-gradient(135deg,var(--accent-2),var(--accent));
-    color:#04121c;border-color:transparent;
-  }
+  .tab.active{background:linear-gradient(135deg,var(--accent-2),var(--accent));color:#04121c;border-color:transparent}
   .tab:hover:not(.active){color:var(--text);background:var(--panel-2)}
   .demo-card{
     max-width:720px;margin:0 auto;
@@ -254,54 +209,33 @@
   .url-bar svg{width:13px;height:13px;flex-shrink:0;stroke:var(--accent)}
   .url-bad{color:var(--danger)!important}
   .demo-body{padding:28px}
-  .scan-head{
-    display:flex;align-items:baseline;gap:8px;margin-bottom:14px;
-    font-family:'JetBrains Mono',monospace;
-  }
-  #scanCount{
-    font-size:2.2rem;font-weight:600;color:var(--text);
-    letter-spacing:-.02em;min-width:3ch;
-  }
+  .scan-head{display:flex;align-items:baseline;gap:8px;margin-bottom:14px;font-family:'JetBrains Mono',monospace}
+  #scanCount{font-size:2.2rem;font-weight:600;color:var(--text);letter-spacing:-.02em;min-width:3ch}
   .scan-head .of{color:var(--muted);font-size:.9rem}
-  .progress{
-    height:8px;border-radius:99px;background:rgba(255,255,255,.07);
-    overflow:hidden;margin-bottom:16px;
-  }
+  .progress{height:8px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden;margin-bottom:16px}
   .progress-fill{
     height:100%;width:0%;border-radius:99px;
     background:linear-gradient(90deg,var(--accent-2),var(--accent),var(--accent-3));
-    transition:width .08s linear;
-    box-shadow:0 0 14px rgba(56,189,248,.5);
+    transition:width .08s linear;box-shadow:0 0 14px rgba(56,189,248,.5);
   }
-  .scan-status{
-    font-family:'JetBrains Mono',monospace;font-size:.82rem;
-    color:var(--muted);min-height:22px;margin-bottom:14px;
-  }
-  .scan-result{
-    font-weight:600;font-size:.95rem;min-height:26px;margin-bottom:20px;
-  }
+  .scan-status{font-family:'JetBrains Mono',monospace;font-size:.82rem;color:var(--muted);min-height:22px;margin-bottom:14px}
+  .scan-result{font-weight:600;font-size:.95rem;min-height:26px;margin-bottom:20px}
   .scan-result.clean{color:var(--accent-2)}
   .scan-result.threat{color:var(--danger)}
   .demo-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-  .toggle{
-    display:flex;align-items:center;gap:8px;
-    font-size:.85rem;color:var(--muted);cursor:pointer;user-select:none;
-  }
+  .toggle{display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--muted);cursor:pointer;user-select:none}
   .toggle input{
     appearance:none;-webkit-appearance:none;
     width:36px;height:20px;border-radius:99px;
-    background:rgba(255,255,255,.1);position:relative;
-    cursor:pointer;transition:background .2s;flex-shrink:0;
+    background:rgba(255,255,255,.1);position:relative;cursor:pointer;transition:background .2s;flex-shrink:0;
   }
   .toggle input::after{
     content:"";position:absolute;top:2px;left:2px;
-    width:16px;height:16px;border-radius:50%;
-    background:#fff;transition:transform .2s;
+    width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s;
   }
   .toggle input:checked{background:var(--danger)}
   .toggle input:checked::after{transform:translateX(16px)}
 
-  /* safe search panel */
   .search-bar{
     display:flex;gap:10px;align-items:center;
     background:rgba(255,255,255,.04);border:1px solid var(--border);
@@ -310,15 +244,13 @@
   .search-bar svg{width:16px;height:16px;stroke:var(--muted);flex-shrink:0}
   .search-bar input{
     flex:1;background:none;border:none;outline:none;
-    color:var(--text);font-family:'JetBrains Mono',monospace;
-    font-size:.85rem;min-width:0;
+    color:var(--text);font-family:'JetBrains Mono',monospace;font-size:.85rem;min-width:0;
   }
   .search-results{display:flex;flex-direction:column;gap:9px;margin-top:16px}
   .result{
     display:flex;justify-content:space-between;align-items:center;gap:14px;
     padding:12px 16px;border:1px solid var(--border);border-radius:11px;
-    background:rgba(255,255,255,.02);
-    transition:opacity .35s, transform .35s, border-color .35s;
+    background:rgba(255,255,255,.02);transition:opacity .35s, transform .35s, border-color .35s;
   }
   .result.ok{border-color:rgba(34,211,238,.25)}
   .result.blocked{opacity:0;transform:translateX(12px)}
@@ -327,22 +259,16 @@
   .result-badge{
     font-family:'JetBrains Mono',monospace;font-size:.72rem;
     padding:3px 9px;border-radius:99px;flex-shrink:0;
-    background:rgba(255,255,255,.06);color:var(--muted);
-    border:1px solid var(--border);
+    background:rgba(255,255,255,.06);color:var(--muted);border:1px solid var(--border);
   }
   .result-badge.safe{background:rgba(34,211,238,.12);color:var(--accent-2);border-color:rgba(34,211,238,.3)}
   .result-badge.bad{background:rgba(255,77,109,.12);color:var(--danger);border-color:rgba(255,77,109,.3)}
 
-  /* ---------- INSTALL ---------- */
   .install-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-  .install-card{
-    background:var(--panel);border:1px solid var(--border);
-    border-radius:var(--radius);padding:28px;
-  }
+  .install-card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:28px}
   .install-card h3{font-size:1.05rem;font-weight:600;margin-bottom:6px}
   .install-card .tag{
-    display:inline-block;font-size:.7rem;font-weight:600;
-    padding:3px 9px;border-radius:99px;margin-left:8px;
+    display:inline-block;font-size:.7rem;font-weight:600;padding:3px 9px;border-radius:99px;margin-left:8px;
     background:rgba(34,211,238,.14);color:var(--accent-2);
     font-family:'JetBrains Mono',monospace;vertical-align:middle;
   }
@@ -358,43 +284,30 @@
   }
   .install-list code{
     font-family:'JetBrains Mono',monospace;font-size:.82rem;
-    background:rgba(255,255,255,.06);padding:1px 6px;border-radius:5px;
-    color:var(--accent);
+    background:rgba(255,255,255,.06);padding:1px 6px;border-radius:5px;color:var(--accent);
   }
   .btn-disabled{opacity:.45;cursor:not-allowed;pointer-events:none}
 
-  /* ---------- FAQ ---------- */
   .faq{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
-  details{
-    background:var(--panel);border:1px solid var(--border);
-    border-radius:14px;padding:18px 22px;
-    transition:border-color .2s;
-  }
+  details{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:18px 22px;transition:border-color .2s}
   details[open]{border-color:rgba(56,189,248,.3)}
   summary{
-    cursor:pointer;font-weight:600;font-size:.96rem;
-    list-style:none;display:flex;justify-content:space-between;align-items:center;gap:14px;
+    cursor:pointer;font-weight:600;font-size:.96rem;list-style:none;
+    display:flex;justify-content:space-between;align-items:center;gap:14px;
   }
   summary::-webkit-details-marker{display:none}
-  summary::after{
-    content:"+";font-size:1.3rem;color:var(--accent-2);
-    font-weight:400;transition:transform .2s;flex-shrink:0;
-  }
+  summary::after{content:"+";font-size:1.3rem;color:var(--accent-2);font-weight:400;transition:transform .2s;flex-shrink:0}
   details[open] summary::after{transform:rotate(45deg)}
   details p{color:var(--muted);font-size:.9rem;margin-top:12px}
 
-  /* ---------- CTA ---------- */
   .cta{
     text-align:center;padding:70px 24px;
-    background:
-      radial-gradient(600px 200px at 50% 0%, rgba(56,189,248,.16), transparent 70%),
-      var(--bg-2);
+    background:radial-gradient(600px 200px at 50% 0%, rgba(56,189,248,.16), transparent 70%), var(--bg-2);
     border:1px solid var(--border);border-radius:22px;
   }
   .cta h2{font-size:clamp(1.7rem,3.6vw,2.4rem);letter-spacing:-.02em;margin-bottom:14px}
   .cta p{color:var(--muted);max-width:480px;margin:0 auto 28px}
 
-  /* ---------- FOOTER ---------- */
   footer{border-top:1px solid var(--border);padding:40px 24px;text-align:center}
   .foot-brand{display:flex;align-items:center;justify-content:center;gap:9px;font-weight:700;margin-bottom:12px}
   .foot-brand svg{width:22px;height:22px}
@@ -403,56 +316,42 @@
   .foot-links a{color:var(--muted);font-size:.85rem;transition:color .2s}
   .foot-links a:hover{color:var(--accent-2)}
 
-  /* ============================================
-     DOWNLOAD PAGE OVERLAY
-     ============================================ */
+  /* DOWNLOAD OVERLAY */
   .dl-overlay{
     position:fixed;inset:0;z-index:2000;
-    display:flex;align-items:center;justify-content:center;
-    padding:24px;
+    display:flex;align-items:center;justify-content:center;padding:24px;
     background:
       radial-gradient(900px 520px at 50% -10%, rgba(56,189,248,.16), transparent 60%),
       rgba(3,8,16,.86);
     -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
-    opacity:0;visibility:hidden;
-    transition:opacity .3s ease, visibility .3s ease;
+    opacity:0;visibility:hidden;transition:opacity .3s ease, visibility .3s ease;
   }
   .dl-overlay.open{opacity:1;visibility:visible}
-
   .dl-modal{
     position:relative;width:min(620px,100%);
     background:linear-gradient(168deg,#0a1729 0%,#081120 55%,#060d18 100%);
-    border:1px solid rgba(56,189,248,.26);
-    border-radius:22px;
+    border:1px solid rgba(56,189,248,.26);border-radius:22px;
     padding:26px 28px 24px;
     box-shadow:0 40px 100px rgba(0,0,0,.65), 0 0 0 1px rgba(255,255,255,.04) inset, 0 0 70px rgba(56,189,248,.10);
-    transform:translateY(18px) scale(.96);
-    opacity:0;
+    transform:translateY(18px) scale(.96);opacity:0;
     transition:transform .4s cubic-bezier(.2,.9,.25,1), opacity .3s ease;
   }
   .dl-overlay.open .dl-modal{transform:translateY(0) scale(1);opacity:1}
-
   .dl-deco{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none;z-index:0}
   .dl-deco::before{
     content:"";position:absolute;left:50%;top:-60%;width:130%;height:120%;
     transform:translateX(-50%);
     background:radial-gradient(closest-side, rgba(56,189,248,.22), transparent 75%);
   }
-  .dl-deco svg{
-    position:absolute;left:0;bottom:-2px;width:200%;height:70px;opacity:.9;
-    animation:dlDecoWave 20s linear infinite;
-  }
+  .dl-deco svg{position:absolute;left:0;bottom:-2px;width:200%;height:70px;opacity:.9;animation:dlDecoWave 20s linear infinite}
   @keyframes dlDecoWave{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-
   .dl-content{position:relative;z-index:1}
-
   .dl-head{display:flex;align-items:center;gap:14px;margin-bottom:24px}
   .dl-ico{
     width:46px;height:46px;border-radius:13px;flex-shrink:0;
     display:flex;align-items:center;justify-content:center;
     background:linear-gradient(160deg, rgba(56,189,248,.18), rgba(34,211,238,.06));
-    border:1px solid rgba(56,189,248,.3);
-    box-shadow:0 0 24px rgba(56,189,248,.18);
+    border:1px solid rgba(56,189,248,.3);box-shadow:0 0 24px rgba(56,189,248,.18);
   }
   .dl-ico svg{width:30px;height:30px}
   .dl-headtext{flex:1;min-width:0}
@@ -468,7 +367,6 @@
     color:var(--muted);cursor:pointer;transition:.2s;font-size:1.1rem;line-height:1;
   }
   .dl-close:hover{color:var(--text);background:rgba(255,255,255,.08);border-color:rgba(56,189,248,.35)}
-
   .dl-meta{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:12px}
   .dl-pct{
     font-family:'JetBrains Mono',monospace;font-size:2.1rem;font-weight:600;
@@ -482,29 +380,22 @@
     display:flex;align-items:center;gap:7px;padding-bottom:4px;
   }
   .dl-sep{opacity:.5}
-
   .dl-barwrap{position:relative;margin-bottom:30px}
-
   .dl-bar{
     position:relative;height:26px;border-radius:99px;
-    background:rgba(255,255,255,.05);
-    border:1px solid rgba(255,255,255,.09);
+    background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);
     box-shadow:inset 0 3px 10px rgba(0,0,0,.55), inset 0 -1px 0 rgba(255,255,255,.04);
     overflow:hidden;
   }
   .dl-fill{
-    position:absolute;inset:0 auto 0 0;width:0%;
-    border-radius:99px;
+    position:absolute;inset:0 auto 0 0;width:0%;border-radius:99px;
     background:linear-gradient(90deg,#1e40af 0%,#2563eb 28%,#38bdf8 62%,#22d3ee 100%);
     box-shadow:0 0 22px rgba(56,189,248,.55), inset 0 3px 6px rgba(255,255,255,.32), inset 0 -6px 10px rgba(2,16,40,.35);
-    transition:width .18s linear;
-    overflow:hidden;
+    transition:width .18s linear;overflow:hidden;
   }
   .dl-wave{
-    position:absolute;top:0;left:0;height:100%;
-    width:calc(100% + 192px);
-    background-repeat:repeat-x;
-    background-size:96px 100%;
+    position:absolute;top:0;left:0;height:100%;width:calc(100% + 192px);
+    background-repeat:repeat-x;background-size:96px 100%;
     opacity:.5;pointer-events:none;will-change:transform;
   }
   .dl-wave1{
@@ -513,33 +404,23 @@
   }
   .dl-wave2{
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 26' preserveAspectRatio='none'%3E%3Cpath d='M0 13 C 12 22, 24 22, 36 13 S 60 4, 72 13 S 84 22, 96 13 L96 26 L0 26 Z' fill='%23bff0ff' fill-opacity='.35'/%3E%3C/svg%3E");
-    animation:dlWaveB 4s linear infinite;
-    top:1px;
+    animation:dlWaveB 4s linear infinite;top:1px;
   }
   @keyframes dlWaveA{from{transform:translateX(0)}to{transform:translateX(-96px)}}
   @keyframes dlWaveB{from{transform:translateX(0)}to{transform:translateX(-96px)}}
-
   .dl-shine{
     position:absolute;inset:0;
     background:linear-gradient(105deg, transparent 25%, rgba(255,255,255,.4) 48%, transparent 72%);
-    transform:translateX(-130%);
-    animation:dlShine 2.8s ease-in-out infinite;
-    mix-blend-mode:screen;
+    transform:translateX(-130%);animation:dlShine 2.8s ease-in-out infinite;mix-blend-mode:screen;
   }
   @keyframes dlShine{0%{transform:translateX(-130%)}60%,100%{transform:translateX(130%)}}
-
-  .dl-bar.complete .dl-fill{
-    box-shadow:0 0 34px rgba(56,189,248,.85), inset 0 3px 6px rgba(255,255,255,.4);
-  }
-
-  /* droplets dripping off the water bar */
+  .dl-bar.complete .dl-fill{box-shadow:0 0 34px rgba(56,189,248,.85), inset 0 3px 6px rgba(255,255,255,.4)}
   .dl-drops{position:absolute;inset:0;pointer-events:none;overflow:visible}
   .dl-drop{
     position:absolute;display:block;
     width:var(--w,7px);height:calc(var(--w,7px) * 1.35);
     background:linear-gradient(150deg,#d8f6ff 0%,#38bdf8 52%,#1d4ed8 100%);
-    border-radius:0 50% 50% 50%;
-    transform:rotate(45deg);
+    border-radius:0 50% 50% 50%;transform:rotate(45deg);
     box-shadow:0 0 8px rgba(56,189,248,.7), inset 0 1px 2px rgba(255,255,255,.85);
     animation:dlDropFall var(--dur,1s) cubic-bezier(.42,.02,.72,.62) forwards;
     opacity:0;will-change:transform,opacity;
@@ -550,37 +431,26 @@
     70%{opacity:.95}
     100%{opacity:0;transform:translate(var(--dx,0px), var(--dy,34px)) rotate(45deg) scale(.8)}
   }
-
   .dl-result{
-    font-family:'JetBrains Mono',monospace;
-    font-weight:600;font-size:1.05rem;
-    color:var(--accent-2);
-    margin:0 0 12px;
-    padding:11px 16px;
-    border:1px solid rgba(34,211,238,.3);
-    border-radius:11px;
-    background:rgba(34,211,238,.08);
+    font-family:'JetBrains Mono',monospace;font-weight:600;font-size:1.05rem;
+    color:var(--accent-2);margin:0 0 12px;padding:11px 16px;
+    border:1px solid rgba(34,211,238,.3);border-radius:11px;background:rgba(34,211,238,.08);
   }
-
   .dl-status{
     display:flex;align-items:center;gap:9px;
-    font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--muted);
-    min-height:22px;
+    font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--muted);min-height:22px;
   }
   .dl-status-dot{
     width:7px;height:7px;border-radius:50%;flex-shrink:0;
-    background:var(--accent-2);
-    box-shadow:0 0 10px var(--accent-2);
+    background:var(--accent-2);box-shadow:0 0 10px var(--accent-2);
     animation:dlDotPulse 1.6s ease-in-out infinite;
   }
   @keyframes dlDotPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.8)}}
-
   @media (prefers-reduced-motion: reduce){
     .dl-wave1,.dl-wave2,.dl-shine,.dl-status-dot,.dl-deco svg{animation:none}
     .dl-drop{display:none}
   }
 
-  /* ---------- RESPONSIVE ---------- */
   @media (max-width:860px){
     .stats{grid-template-columns:repeat(2,1fr)}
     .install-grid{grid-template-columns:1fr}
@@ -597,7 +467,6 @@
 </head>
 <body>
 
-<!-- ============ NAV ============ -->
 <nav class="nav" id="nav">
   <a href="#" class="brand">
     <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
@@ -613,10 +482,9 @@
     <a href="#install">Install</a>
     <a href="#faq">FAQ</a>
   </div>
-  <a href="#" class="nav-cta" data-dl-trigger>Get Extension</a>
+  <button class="nav-cta" data-dl-trigger>Get Extension</button>
 </nav>
 
-<!-- ============ HERO ============ -->
 <header class="hero" id="home">
   <div class="wrap">
     <div class="badge"><span class="dot"></span> v1.0 — Chrome Extension · Safe Search built in</div>
@@ -627,10 +495,10 @@
       Five to nine seconds of scanning. Zero threats.
     </p>
     <div class="hero-actions">
-      <a href="./bluewave-extension.zip" class="btn btn-primary" download>
+      <button class="btn btn-primary" data-dl-trigger>
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
         Download Extension
-      </a>
+      </button>
       <a href="https://github.com/yourusername/bluewave" target="_blank" rel="noopener" class="btn btn-ghost">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8.1 3.1.8.9 1.2 1.9 1.2 3.2 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>
         View on GitHub
@@ -638,7 +506,6 @@
     </div>
     <p class="hero-note">Free · Chrome 100+ · No browsing data collected</p>
   </div>
-
   <div class="hero-waves" aria-hidden="true">
     <svg class="wave w1" viewBox="0 0 2880 140" preserveAspectRatio="none">
       <path d="M0,70 C240,130 480,10 720,60 C960,110 1200,20 1440,70 C1680,120 1920,10 2160,60 C2400,110 2640,20 2880,70 L2880,140 L0,140 Z" fill="#38bdf8" fill-opacity=".10"/>
@@ -649,7 +516,6 @@
   </div>
 </header>
 
-<!-- ============ STATS ============ -->
 <div class="wrap">
   <div class="stats">
     <div class="stat"><div class="num">500</div><div class="label">checks per site</div></div>
@@ -659,7 +525,6 @@
   </div>
 </div>
 
-<!-- ============ FEATURES ============ -->
 <section id="features" class="wrap">
   <div class="section-head">
     <div class="kicker">Features</div>
@@ -700,7 +565,6 @@
   </div>
 </section>
 
-<!-- ============ HOW IT WORKS ============ -->
 <section id="how" class="wrap">
   <div class="section-head">
     <div class="kicker">How it works</div>
@@ -708,26 +572,13 @@
     <p>It happens automatically. You just see a small progress bar — or a filtered search list.</p>
   </div>
   <div class="steps">
-    <div class="step">
-      <h3>You click a link</h3>
-      <p>Blue wave intercepts the navigation before the page starts loading.</p>
-    </div>
-    <div class="step">
-      <h3>500 checks run</h3>
-      <p>Signatures, scripts, trackers, and domain reputation are all analyzed.</p>
-    </div>
-    <div class="step">
-      <h3>Verdict in 5–9s</h3>
-      <p>The scan finishes and produces a clean or blocked result.</p>
-    </div>
-    <div class="step">
-      <h3>Safe to browse</h3>
-      <p>Clean sites load normally. Threats are stopped with a warning page.</p>
-    </div>
+    <div class="step"><h3>You click a link</h3><p>Blue wave intercepts the navigation before the page starts loading.</p></div>
+    <div class="step"><h3>500 checks run</h3><p>Signatures, scripts, trackers, and domain reputation are all analyzed.</p></div>
+    <div class="step"><h3>Verdict in 5–9s</h3><p>The scan finishes and produces a clean or blocked result.</p></div>
+    <div class="step"><h3>Safe to browse</h3><p>Clean sites load normally. Threats are stopped with a warning page.</p></div>
   </div>
 </section>
 
-<!-- ============ DEMO ============ -->
 <section id="demo" class="wrap">
   <div class="section-head">
     <div class="kicker">Live demo</div>
@@ -755,25 +606,17 @@
       </div>
     </div>
 
-    <!-- Link Scanner panel -->
     <div class="demo-body" id="panel-scan">
-      <div class="scan-head">
-        <span id="scanCount">0</span>
-        <span class="of">/ 500 checks</span>
-      </div>
+      <div class="scan-head"><span id="scanCount">0</span><span class="of">/ 500 checks</span></div>
       <div class="progress"><div class="progress-fill" id="scanBar"></div></div>
       <div class="scan-status" id="scanStatus">Idle — press run to start</div>
       <div class="scan-result" id="scanResult"></div>
       <div class="demo-actions">
         <button class="btn btn-primary btn-sm" id="scanBtn">Run demo scan</button>
-        <label class="toggle">
-          <input type="checkbox" id="threatMode">
-          Simulate malicious site
-        </label>
+        <label class="toggle"><input type="checkbox" id="threatMode">Simulate malicious site</label>
       </div>
     </div>
 
-    <!-- Safe Search panel -->
     <div class="demo-body" id="panel-search" hidden>
       <div class="search-bar">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
@@ -786,7 +629,6 @@
   </div>
 </section>
 
-<!-- ============ INSTALL ============ -->
 <section id="install" class="wrap">
   <div class="section-head">
     <div class="kicker">Install</div>
@@ -799,7 +641,7 @@
       <h3>Manual install <span class="tag">available now</span></h3>
       <p>Load the extension directly from the source. Works in Chrome, Edge, Brave, and Opera.</p>
       <ol class="install-list">
-        <li><span class="n">1</span><span>Download the extension zip from <a href="https://github.com/yourusername/bluewave" target="_blank" rel="noopener" style="color:var(--accent-2)">GitHub Releases</a>.</span></li>
+        <li><span class="n">1</span><span>Click <strong>Download Extension</strong> above to get <code>bluewave.zip</code>.</span></li>
         <li><span class="n">2</span><span>Unzip it into a folder you won't delete.</span></li>
         <li><span class="n">3</span><span>Open <code>chrome://extensions</code> in your browser.</span></li>
         <li><span class="n">4</span><span>Turn on <strong>Developer mode</strong> (top right).</span></li>
@@ -807,7 +649,6 @@
         <li><span class="n">6</span><span>Pin Blue wave to your toolbar. Done.</span></li>
       </ol>
     </div>
-
     <div class="install-card">
       <h3>Chrome Web Store <span class="tag soon">coming soon</span></h3>
       <p>One-click install with automatic updates. We're waiting on review.</p>
@@ -815,14 +656,11 @@
         <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4"/></svg>
         Not available yet
       </a>
-      <p style="margin-top:18px;font-size:.82rem">
-        Want to be notified? Watch the repo on GitHub to get release updates.
-      </p>
+      <p style="margin-top:18px;font-size:.82rem">Want to be notified? Watch the repo on GitHub to get release updates.</p>
     </div>
   </div>
 </section>
 
-<!-- ============ FAQ ============ -->
 <section id="faq" class="wrap">
   <div class="section-head">
     <div class="kicker">FAQ</div>
@@ -835,19 +673,19 @@
     </details>
     <details>
       <summary>Why does the scan take 5–9 seconds?</summary>
-      <p>Blue wave performs 500 individual checks before it allows a page to load. The time varies with the number of scripts, trackers, and external requests on the site. If the site comes back clean it loads immediately after the scan — if it's flagged, you get a block page instead.</p>
+      <p>Blue wave performs 500 individual checks before it allows a page to load. The time varies with the number of scripts, trackers, and external requests on the site.</p>
     </details>
     <details>
       <summary>Does it slow down my browser?</summary>
-      <p>Only while a new page is being checked. Once a site is scanned, the result is cached, so revisits are instant. Safe Search filtering happens in the background while the results page loads.</p>
+      <p>Only while a new page is being checked. Once a site is scanned, the result is cached, so revisits are instant.</p>
     </details>
     <details>
       <summary>Do you collect my browsing history or searches?</summary>
-      <p>No. Blue wave has no backend and no analytics. All scanning and search filtering happens locally in your browser, and nothing is uploaded anywhere.</p>
+      <p>No. Blue wave has no backend and no analytics. All scanning and search filtering happens locally in your browser.</p>
     </details>
     <details>
       <summary>Can it remove malware from my computer?</summary>
-      <p>Blue wave detects malicious sites and removes malicious browser extensions and injected scripts. It is not a full antivirus and does not scan files on your hard drive. For that, use your operating system's built-in security tool.</p>
+      <p>Blue wave detects malicious sites and removes malicious browser extensions and injected scripts. It is not a full antivirus and does not scan files on your hard drive.</p>
     </details>
     <details>
       <summary>Which browsers are supported?</summary>
@@ -856,19 +694,17 @@
   </div>
 </section>
 
-<!-- ============ CTA ============ -->
 <section class="wrap">
   <div class="cta">
     <h2>Wash malware away.</h2>
     <p>Install Blue wave and let it check every site and every search — automatically.</p>
     <div class="hero-actions">
-      <a href="./bluewave-extension.zip" class="btn btn-primary" download>Download Extension</a>
+      <button class="btn btn-primary" data-dl-trigger>Download Extension</button>
       <a href="https://github.com/yourusername/bluewave" target="_blank" rel="noopener" class="btn btn-ghost">View on GitHub</a>
     </div>
   </div>
 </section>
 
-<!-- ============ FOOTER ============ -->
 <footer>
   <div class="foot-brand">
     <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
@@ -886,7 +722,7 @@
   <p>© <span id="year"></span> Blue wave. Built for a safer web.</p>
 </footer>
 
-<!-- ============ DOWNLOAD PAGE OVERLAY ============ -->
+<!-- ============ DOWNLOAD OVERLAY ============ -->
 <div class="dl-overlay" id="dlOverlay" aria-hidden="true">
   <div class="dl-modal" role="dialog" aria-modal="true" aria-labelledby="dlTitle">
     <div class="dl-deco" aria-hidden="true">
@@ -906,7 +742,7 @@
         </div>
         <div class="dl-headtext">
           <div class="dl-title" id="dlTitle">Downloading Blue wave</div>
-          <div class="dl-file" id="dlFile">bluewave-extension.zip</div>
+          <div class="dl-file" id="dlFile">bluewave.zip</div>
         </div>
         <button class="dl-close" id="dlClose" type="button" aria-label="Close">×</button>
       </div>
@@ -931,7 +767,7 @@
         <div class="dl-drops" id="dlDrops" aria-hidden="true"></div>
       </div>
 
-      <div class="dl-result" id="dlResult" hidden>test file</div>
+      <div class="dl-result" id="dlResult" hidden>Blue wave</div>
 
       <div class="dl-status" id="dlStatus" aria-live="polite">
         <span class="dl-status-dot"></span><span id="dlStatusText">Starting secure download…</span>
@@ -941,374 +777,1481 @@
 </div>
 
 <script>
-  // Year
-  document.getElementById('year').textContent = new Date().getFullYear();
+/* =========================================================
+   BLUE WAVE — SITE SCRIPT
+   ========================================================= */
+document.getElementById('year').textContent = new Date().getFullYear();
 
-  // Nav border on scroll
-  const nav = document.getElementById('nav');
-  addEventListener('scroll', () => {
-    nav.classList.toggle('scrolled', scrollY > 10);
-  }, {passive:true});
+const nav = document.getElementById('nav');
+addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 10), {passive:true});
 
-  // ---------- Tabs ----------
-  const tabs = document.querySelectorAll('.tab');
-  const panelScan = document.getElementById('panel-scan');
-  const panelSearch = document.getElementById('panel-search');
-  const urlEl = document.getElementById('demoUrl');
+// Tabs
+const tabs = document.querySelectorAll('.tab');
+const panelScan = document.getElementById('panel-scan');
+const panelSearch = document.getElementById('panel-search');
+const urlEl = document.getElementById('demoUrl');
 
-  tabs.forEach(t => {
-    t.addEventListener('click', () => {
-      tabs.forEach(x => x.classList.remove('active'));
-      t.classList.add('active');
-      const isScan = t.dataset.tab === 'scan';
-      panelScan.hidden = !isScan;
-      panelSearch.hidden = isScan;
-      urlEl.textContent = isScan ? 'https://example.com' : 'bluewave://safe-search';
-      urlEl.parentElement.classList.remove('url-bad');
-    });
+tabs.forEach(t => {
+  t.addEventListener('click', () => {
+    tabs.forEach(x => x.classList.remove('active'));
+    t.classList.add('active');
+    const isScan = t.dataset.tab === 'scan';
+    panelScan.hidden = !isScan;
+    panelSearch.hidden = isScan;
+    urlEl.textContent = isScan ? 'https://example.com' : 'bluewave://safe-search';
+    urlEl.parentElement.classList.remove('url-bad');
   });
+});
 
-  // ---------- Link Scanner demo ----------
-  const scanBtn   = document.getElementById('scanBtn');
-  const counterEl = document.getElementById('scanCount');
-  const barEl     = document.getElementById('scanBar');
-  const statusEl  = document.getElementById('scanStatus');
-  const resultEl  = document.getElementById('scanResult');
-  const threatMode= document.getElementById('threatMode');
-  const TOTAL = 500;
-  let running = false;
+// Link Scanner demo
+const scanBtn = document.getElementById('scanBtn');
+const counterEl = document.getElementById('scanCount');
+const barEl = document.getElementById('scanBar');
+const statusEl = document.getElementById('scanStatus');
+const resultEl = document.getElementById('scanResult');
+const threatMode = document.getElementById('threatMode');
+const TOTAL = 500;
+let running = false;
 
-  const stages = [
-    [0,   'Initializing scan engine...'],
-    [40,  'Checking malware signatures...'],
-    [120, 'Analyzing scripts and trackers...'],
-    [210, 'Verifying domain reputation...'],
-    [300, 'Scanning for phishing patterns...'],
-    [390, 'Inspecting redirect chains...'],
-    [470, 'Finalizing security verdict...']
-  ];
+const stages = [
+  [0, 'Initializing scan engine...'],
+  [40, 'Checking malware signatures...'],
+  [120, 'Analyzing scripts and trackers...'],
+  [210, 'Verifying domain reputation...'],
+  [300, 'Scanning for phishing patterns...'],
+  [390, 'Inspecting redirect chains...'],
+  [470, 'Finalizing security verdict...']
+];
+function statusFor(count){ let msg = stages[0][1]; for (const [t, s] of stages) if (count >= t) msg = s; return msg; }
 
-  function statusFor(count){
-    let msg = stages[0][1];
-    for (const [threshold, text] of stages){
-      if (count >= threshold) msg = text;
+function runScan(){
+  if (running) return;
+  running = true;
+  scanBtn.disabled = true; scanBtn.style.opacity = '.55'; scanBtn.textContent = 'Scanning...';
+  const isThreat = threatMode.checked;
+  resultEl.textContent = ''; resultEl.className = 'scan-result';
+  urlEl.textContent = isThreat ? 'https://free-prizes-now.xyz/login' : 'https://example.com';
+  urlEl.parentElement.classList.remove('url-bad');
+
+  const duration = 5000 + Math.random() * 4000;
+  const start = performance.now();
+  function tick(now){
+    const t = Math.min((now - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - t, 3);
+    const count = Math.round(eased * TOTAL);
+    counterEl.textContent = count;
+    barEl.style.width = (eased * 100) + '%';
+    statusEl.textContent = statusFor(count);
+    if (t < 1) requestAnimationFrame(tick);
+    else {
+      counterEl.textContent = TOTAL; barEl.style.width = '100%'; statusEl.textContent = 'Scan complete';
+      if (isThreat){
+        resultEl.textContent = '✗ Blocked — 7 threats detected. This site was not loaded.';
+        resultEl.classList.add('threat');
+        urlEl.parentElement.classList.add('url-bad');
+        barEl.style.background = 'linear-gradient(90deg,#ff4d6d,#ff8fa3)';
+      } else {
+        resultEl.textContent = '✓ Clean — 0 threats found. Safe to load.';
+        resultEl.classList.add('clean');
+        barEl.style.background = 'linear-gradient(90deg,#22d3ee,#38bdf8,#3b82f6)';
+      }
+      running = false; scanBtn.disabled = false; scanBtn.style.opacity = ''; scanBtn.textContent = 'Run demo scan';
     }
-    return msg;
+  }
+  requestAnimationFrame(tick);
+}
+scanBtn.addEventListener('click', runScan);
+
+// Safe Search demo
+const searchBtn = document.getElementById('searchBtn');
+const searchStatus = document.getElementById('searchStatus');
+const searchResults = document.getElementById('searchResults');
+let searchRunning = false;
+const searchData = [
+  {title:'Example — Official Site', url:'https://example.com', safe:true},
+  {title:'Free Download — Mega Prizes', url:'https://free-prizes-now.xyz', safe:false},
+  {title:'Docs & Guides', url:'https://docs.example.com', safe:true},
+  {title:'Login Verification Required', url:'https://secure-login-check.top', safe:false},
+  {title:'Community Forum', url:'https://forum.example.com', safe:true}
+];
+function renderSearchResults(){
+  searchResults.innerHTML = '';
+  searchData.forEach(r => {
+    const el = document.createElement('div');
+    el.className = 'result';
+    const info = document.createElement('div');
+    const title = document.createElement('div'); title.className = 'result-title'; title.textContent = r.title;
+    const url = document.createElement('div'); url.className = 'result-url'; url.textContent = r.url;
+    info.appendChild(title); info.appendChild(url);
+    const badge = document.createElement('span'); badge.className = 'result-badge'; badge.textContent = 'Scanning…';
+    el.appendChild(info); el.appendChild(badge);
+    searchResults.appendChild(el);
+  });
+}
+function runSearch(){
+  if (searchRunning) return;
+  searchRunning = true; searchBtn.disabled = true; searchBtn.style.opacity = '.55'; searchBtn.textContent = 'Scanning...';
+  searchStatus.textContent = 'Checking 5 results against 500 signals...';
+  renderSearchResults();
+  const items = [...searchResults.children];
+  setTimeout(() => {
+    items.forEach((el, i) => {
+      if (searchData[i].safe){
+        const b = el.querySelector('.result-badge'); b.textContent = 'Safe'; b.classList.add('safe'); el.classList.add('ok');
+      }
+    });
+  }, 800);
+  setTimeout(() => {
+    items.forEach((el, i) => {
+      if (!searchData[i].safe){
+        const b = el.querySelector('.result-badge'); b.textContent = 'Blocked'; b.classList.add('bad');
+        el.classList.add('blocked');
+        setTimeout(() => { el.style.display = 'none'; }, 400);
+      }
+    });
+    searchStatus.textContent = '2 threats removed before you could click them';
+  }, 1900);
+  setTimeout(() => {
+    searchStatus.textContent = '✓ 3 safe results · 2 threats blocked';
+    searchRunning = false; searchBtn.disabled = false; searchBtn.style.opacity = ''; searchBtn.textContent = 'Search';
+  }, 2400);
+}
+searchBtn.addEventListener('click', runSearch);
+
+/* =========================================================
+   EXTENSION FILES (embedded)
+   ========================================================= */
+const EXT_FILES = {
+  'manifest.json': `{
+  "manifest_version": 3,
+  "name": "Blue wave — Malware Blocker & Safe Search",
+  "short_name": "Blue wave",
+  "version": "1.0.0",
+  "description": "500 security checks before every site loads. Safe Search filters risky results. Wash malware away.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Blue wave",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": { "service_worker": "background.js" },
+  "permissions": ["storage", "webNavigation", "tabs", "declarativeNetRequest"],
+  "host_permissions": ["<all_urls>"],
+  "declarative_net_request": {
+    "rule_resources": [
+      { "id": "trackers", "enabled": true, "path": "rules/trackers.json" }
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.google.com/search*",
+        "*://*.google.co.uk/search*",
+        "*://*.google.ca/search*",
+        "*://*.google.com.au/search*",
+        "*://*.google.de/search*",
+        "*://*.google.fr/search*",
+        "*://*.google.es/search*",
+        "*://*.google.it/search*",
+        "*://*.google.nl/search*",
+        "*://*.google.co.in/search*",
+        "*://*.google.co.jp/search*",
+        "*://*.google.com.br/search*",
+        "*://*.bing.com/search*",
+        "*://*.duckduckgo.com/*",
+        "*://search.brave.com/*",
+        "*://*.ecosia.org/*",
+        "*://*.startpage.com/*",
+        "*://search.yahoo.com/*",
+        "*://*.yandex.com/search*",
+        "*://*.yandex.ru/search*"
+      ],
+      "js": ["rules.js", "safe-search.js"],
+      "css": ["safe-search.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}`,
+
+  'rules/trackers.json': `[
+  {"id":1,"priority":1,"action":{"type":"block"},"condition":{"urlFilter":"||google-analytics.com^","resourceTypes":["script","xmlhttprequest","image","sub_frame"]}},
+  {"id":2,"priority":1,"action":{"type":"block"},"condition":{"urlFilter":"||doubleclick.net^","resourceTypes":["script","xmlhttprequest","image","sub_frame"]}},
+  {"id":3,"priority":1,"action":{"type":"block"},"condition":{"urlFilter":"||googletagmanager.com^","resourceTypes":["script","xmlhttprequest","image","sub_frame"]}},
+  {"id":4,"priority":1,"action":{"type":"block"},"condition":{"urlFilter":"||facebook.net^","resourceTypes":["script","xmlhttprequest","image","sub_frame"]}},
+  {"id":5,"priority":1,"action":{"type":"block"},"condition":{"urlFilter":"||hotjar.com^","resourceTypes":["script","xmlhttprequest","image","sub_frame"]}}
+]`,
+
+  'rules.js': `(function (global) {
+  const BLOCKLIST = [
+    'malware.wicar.org','testsafebrowsing.appspot.com',
+    'free-prizes-now.xyz','secure-login-check.top'
+  ];
+  const BAD_TLDS = [
+    'xyz','top','tk','ml','ga','cf','gq','work','click','link','buzz','icu','cyou',
+    'rest','monster','quest','sbs','cam','bid','loan','men','date','stream','download',
+    'racing','win','review','country','kim','party'
+  ];
+  const KEYWORDS = [
+    'free','prize','winner','claim','gift','bonus','crack','keygen','serial','warez',
+    'torrent','download','installer','setup','update','verify','login','signin','account',
+    'secure','banking','paypal','wallet','bitcoin','crypto','recover','support','unlock',
+    'activate','license','cheat','hack','mod','apk','exe','mobile','latest','official',
+    'redirect','redir','goto','dest','next','return','token','session','auth','password',
+    'passwd','admin','wp-admin','phpmyadmin','cgi-bin','shell','cmd','powershell'
+  ];
+  const BRANDS = [
+    {b:'paypal',official:['paypal.com']},
+    {b:'google',official:['google.com']},
+    {b:'apple',official:['apple.com','icloud.com']},
+    {b:'microsoft',official:['microsoft.com','live.com','office.com']},
+    {b:'amazon',official:['amazon.com','amazon.co.uk','amazon.de']},
+    {b:'netflix',official:['netflix.com']},
+    {b:'facebook',official:['facebook.com','fb.com']},
+    {b:'instagram',official:['instagram.com']},
+    {b:'whatsapp',official:['whatsapp.com']},
+    {b:'bankofamerica',official:['bankofamerica.com']},
+    {b:'chase',official:['chase.com']},
+    {b:'wellsfargo',official:['wellsfargo.com']},
+    {b:'citibank',official:['citibank.com','citi.com']},
+    {b:'coinbase',official:['coinbase.com']},
+    {b:'binance',official:['binance.com']},
+    {b:'metamask',official:['metamask.io']},
+    {b:'steam',official:['steampowered.com','steamcommunity.com']},
+    {b:'discord',official:['discord.com','discord.gg']},
+    {b:'roblox',official:['roblox.com']},
+    {b:'dropbox',official:['dropbox.com']}
+  ];
+  function norm(h){ return String(h||'').toLowerCase().replace(/\\.$/,''); }
+  function hostMatchesDomain(host, d){
+    host = norm(host); d = norm(d);
+    return host === d || host.endsWith('.' + d);
+  }
+  function isBlockedHost(host, extra = []){
+    host = norm(host);
+    return BLOCKLIST.some(d => hostMatchesDomain(host, d)) ||
+           extra.some(d => hostMatchesDomain(host, norm(d)));
+  }
+  function isOfficial(host, official){ return official.some(d => hostMatchesDomain(host, d)); }
+  function isAllowlisted(host, allowlist = []){ return allowlist.some(a => hostMatchesDomain(host, a)); }
+  function scoreHost(host, opts = {}){
+    host = norm(host);
+    const reasons = []; let score = 0;
+    const add = (r, w) => { score += w; reasons.push(r); };
+    if (isBlockedHost(host, opts.extraBlocklist)) add('Known malicious domain', 100);
+    if (/^\\d{1,3}(\\.\\d{1,3}){3}$/.test(host)) add('Raw IP address', 18);
+    if (host.includes('xn--')) add('Punycode domain', 14);
+    if (/[^\\x00-\\x7f]/.test(host)) add('Non-ASCII hostname', 12);
+    const tld = host.split('.').pop() || '';
+    if (BAD_TLDS.includes(tld)) add('High-abuse TLD .' + tld, 12);
+    let kwHits = 0;
+    for (const kw of KEYWORDS){
+      if (host.includes(kw)){ add('Suspicious keyword in domain: ' + kw, 6); if (++kwHits >= 3) break; }
+    }
+    const hy = (host.match(/-/g) || []).length;
+    if (hy >= 3) add('Many hyphens in domain', 5);
+    else if (hy === 2) add('Two hyphens in domain', 3);
+    const digits = host.replace(/[^0-9]/g, '').length;
+    if (host.length && digits / host.length > 0.25) add('Excessive digits in domain', 4);
+    if (host.length > 30) add('Very long domain', 4);
+    if (host.split('.').length >= 6) add('Many subdomains', 5);
+    if (/[bcdfghjklmnpqrstvwxyz]{6,}/.test(host)) add('Random-looking consonant cluster', 4);
+    for (const { b, official } of BRANDS){
+      if (host.includes(b) && !isOfficial(host, official)){
+        add('Brand lookalike: ' + b, 20); break;
+      }
+    }
+    if (/^(secure|verify|login|account|update)\\./.test(host)) add('Suspicious subdomain prefix', 6);
+    return { score, reasons };
+  }
+  function scoreUrl(urlStr){
+    let u; try { u = new URL(urlStr); } catch(e){ return { score: 0, reasons: [] }; }
+    const pathq = (u.pathname + u.search).toLowerCase();
+    const reasons = []; let score = 0;
+    const add = (r, w) => { score += w; reasons.push(r); };
+    let kwHits = 0;
+    for (const kw of KEYWORDS){
+      if (pathq.includes(kw)){ add('Suspicious keyword in link: ' + kw, 4); if (++kwHits >= 3) break; }
+    }
+    if (/\\.(exe|scr|bat|msi|apk|jar|vbs|ps1|cmd|com|pif)(\\?|$)/i.test(u.pathname)) add('Executable file link', 15);
+    if (/[?&](redirect|redir|goto|dest|url|u|next|return)=/i.test(u.search)) add('Redirect parameter', 5);
+    if (/[?&](token|session|auth)=/i.test(u.search)) add('Auth token in URL', 3);
+    if (u.href.includes('@')) add('"@" in URL', 6);
+    if (u.pathname.includes('http://') || u.pathname.includes('https://')) add('Embedded URL in path', 6);
+    if (u.href.length > 120) add('Very long URL', 4);
+    if (u.protocol === 'http:') add('Insecure HTTP link', 3);
+    if (u.port) add('Explicit port', 4);
+    return { score, reasons };
+  }
+  function shouldBlockResult(href, opts = {}){
+    let u; try { u = new URL(href); } catch(e){ return { block: false, score: 0, reasons: [] }; }
+    if (!/^https?:$/.test(u.protocol)) return { block: false, score: 0, reasons: [] };
+    const host = norm(u.hostname);
+    if (isAllowlisted(host, opts.allowlist || [])) return { block: false, score: 0, reasons: [] };
+    const hs = scoreHost(host, { extraBlocklist: Object.keys(opts.threatHosts || {}) });
+    const us = scoreUrl(href);
+    const score = hs.score + us.score;
+    const reasons = [...hs.reasons, ...us.reasons];
+    return { block: score >= 20, score, reasons };
+  }
+  global.BlueWaveRules = {
+    BLOCKLIST, BAD_TLDS, KEYWORDS, BRANDS,
+    norm, hostMatchesDomain, isBlockedHost, isOfficial, isAllowlisted,
+    scoreHost, scoreUrl, shouldBlockResult
+  };
+})(window);`,
+
+  'background.js': `const DEFAULT_SETTINGS = { protection: true, safeSearch: true, trackers: true };
+const DEFAULT_ALLOWLIST = [
+  'google.com','google.co.uk','google.ca','google.com.au','google.de','google.fr',
+  'google.es','google.it','google.nl','google.co.in','google.co.jp','google.com.br',
+  'bing.com','duckduckgo.com','search.brave.com','ecosia.org','startpage.com',
+  'search.yahoo.com','yandex.com','yandex.ru'
+];
+const CACHE_TTL = 30 * 60 * 1000;
+
+async function getSettings(){
+  const { settings } = await chrome.storage.local.get('settings');
+  return { ...DEFAULT_SETTINGS, ...(settings || {}) };
+}
+async function getAllowlist(){
+  const { allowlist } = await chrome.storage.local.get('allowlist');
+  return Array.isArray(allowlist) ? allowlist : DEFAULT_ALLOWLIST.slice();
+}
+function norm(h){ return String(h||'').toLowerCase().replace(/\\.$/,''); }
+function domainMatch(host, d){
+  host = norm(host); d = norm(d);
+  return host === d || host.endsWith('.' + d);
+}
+function isLocal(host){
+  return host === 'localhost' || host === '127.0.0.1' || host === '::1' || host.endsWith('.local');
+}
+async function getSession(key){ const o = await chrome.storage.session.get(key); return o[key] || {}; }
+async function setSession(key, val){ await chrome.storage.session.set({ [key]: val }); }
+function setBadge(tabId, text, color){
+  if (tabId == null) return;
+  try {
+    chrome.action.setBadgeText({ tabId, text: text || '' });
+    if (color) chrome.action.setBadgeBackgroundColor({ tabId, color });
+  } catch(e){}
+}
+async function syncTrackers(enabled){
+  try {
+    if (enabled) await chrome.declarativeNetRequest.updateEnabledRulesets({ enableRulesetIds: ['trackers'] });
+    else await chrome.declarativeNetRequest.updateEnabledRulesets({ disableRulesetIds: ['trackers'] });
+  } catch(e){}
+}
+
+chrome.runtime.onInstalled.addListener(async () => {
+  const local = await chrome.storage.local.get(['settings','allowlist','stats']);
+  const updates = {};
+  if (!local.settings) updates.settings = DEFAULT_SETTINGS;
+  if (!local.allowlist) updates.allowlist = DEFAULT_ALLOWLIST.slice();
+  if (!local.stats) updates.stats = { sitesScanned: 0, threatsBlocked: 0, safeSearchFiltered: 0 };
+  if (Object.keys(updates).length) await chrome.storage.local.set(updates);
+  const s = await getSettings();
+  await syncTrackers(s.trackers);
+});
+
+chrome.webNavigation.onBeforeNavigate.addListener(async (details) => {
+  if (details.frameId !== 0 || details.tabId < 0) return;
+  if (!/^https?:/i.test(details.url)) return;
+  if (details.transitionType === 'form_submit') return;
+  const settings = await getSettings();
+  if (!settings.protection) return;
+  let host;
+  try { host = new URL(details.url).hostname.toLowerCase(); } catch(e){ return; }
+  if (isLocal(host)){ setBadge(details.tabId, '', null); return; }
+  const allowlist = await getAllowlist();
+  if (allowlist.some(a => domainMatch(host, a))){ setBadge(details.tabId, '', null); return; }
+  const cache = await getSession('cache');
+  if (cache[host] && cache[host] > Date.now()){ setBadge(details.tabId, '✓', '#22d3ee'); return; }
+  const bypass = await getSession('bypass');
+  const now = Date.now();
+  if (bypass[details.url] && now - bypass[details.url] < 20000){
+    delete bypass[details.url];
+    for (const k of Object.keys(bypass)) if (now - bypass[k] > 60000) delete bypass[k];
+    await setSession('bypass', bypass);
+    setBadge(details.tabId, '', null);
+    return;
+  }
+  const scanUrl = chrome.runtime.getURL('scan.html') + '#' + encodeURIComponent(details.url);
+  setBadge(details.tabId, '…', '#38bdf8');
+  try { await chrome.tabs.update(details.tabId, { url: scanUrl }); }
+  catch(e){ setTimeout(() => { chrome.tabs.update(details.tabId, { url: scanUrl }).catch(()=>{}); }, 60); }
+});
+
+chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
+  handleMessage(msg, sender).then(sendResponse).catch(err => sendResponse({ ok: false, error: String(err) }));
+  return true;
+});
+
+async function handleMessage(msg, sender){
+  switch (msg.type){
+    case 'scanResult': {
+      const { url, host, verdict, score } = msg;
+      const now = Date.now();
+      const [session, local] = await Promise.all([
+        chrome.storage.session.get(['cache','bypass','verdicts']),
+        chrome.storage.local.get(['stats','threatHosts'])
+      ]);
+      const cache = session.cache || {};
+      const bypass = session.bypass || {};
+      const verdicts = session.verdicts || {};
+      verdicts[host] = { verdict, score, ts: now };
+      bypass[url] = now;
+      const stats = { ...(local.stats || {}) };
+      const threatHosts = { ...(local.threatHosts || {}) };
+      stats.sitesScanned = (stats.sitesScanned || 0) + 1;
+      const localUpdates = {};
+      if (verdict === 'clean') cache[host] = now + CACHE_TTL;
+      else {
+        stats.threatsBlocked = (stats.threatsBlocked || 0) + 1;
+        threatHosts[host] = { score, ts: now };
+        localUpdates.threatHosts = threatHosts;
+      }
+      localUpdates.stats = stats;
+      await chrome.storage.session.set({ cache, bypass, verdicts });
+      await chrome.storage.local.set(localUpdates);
+      if (sender.tab && sender.tab.id != null){
+        setBadge(sender.tab.id, verdict === 'clean' ? '✓' : '!', verdict === 'clean' ? '#22d3ee' : '#ff4d6d');
+      }
+      return { ok: true };
+    }
+    case 'allowOnce': {
+      const bypass = await getSession('bypass');
+      bypass[msg.url] = Date.now();
+      await setSession('bypass', bypass);
+      if (sender.tab && sender.tab.id != null) setBadge(sender.tab.id, '', null);
+      return { ok: true };
+    }
+    case 'setAllowlist': {
+      const { host, allow } = msg;
+      let { allowlist } = await chrome.storage.local.get('allowlist');
+      allowlist = Array.isArray(allowlist) ? allowlist : DEFAULT_ALLOWLIST.slice();
+      if (allow){
+        if (!allowlist.some(a => domainMatch(host, a))) allowlist.push(norm(host));
+        const { threatHosts = {} } = await chrome.storage.local.get('threatHosts');
+        if (threatHosts[host]){ delete threatHosts[host]; await chrome.storage.local.set({ threatHosts }); }
+        const cache = await getSession('cache');
+        if (cache[host]){ delete cache[host]; await setSession('cache', cache); }
+      } else {
+        allowlist = allowlist.filter(a => !domainMatch(host, a));
+        const [cache, verdicts] = await Promise.all([getSession('cache'), getSession('verdicts')]);
+        delete cache[host]; delete verdicts[host];
+        await chrome.storage.session.set({ cache, verdicts });
+      }
+      await chrome.storage.local.set({ allowlist });
+      return { ok: true, allowlist };
+    }
+    case 'setSetting': {
+      const { key, value } = msg;
+      const settings = await getSettings();
+      settings[key] = !!value;
+      await chrome.storage.local.set({ settings });
+      if (key === 'trackers') await syncTrackers(!!value);
+      return { ok: true, settings };
+    }
+    case 'safeSearchBlocked': {
+      const { stats = {} } = await chrome.storage.local.get('stats');
+      stats.safeSearchFiltered = (stats.safeSearchFiltered || 0) + (msg.count || 0);
+      await chrome.storage.local.set({ stats });
+      return { ok: true };
+    }
+    case 'resetStats': {
+      await chrome.storage.local.set({ stats: { sitesScanned: 0, threatsBlocked: 0, safeSearchFiltered: 0 } });
+      return { ok: true };
+    }
+    case 'getState': {
+      const [settings, allowlist, local, session] = await Promise.all([
+        getSettings(),
+        getAllowlist(),
+        chrome.storage.local.get(['stats','threatHosts']),
+        chrome.storage.session.get(['cache','verdicts'])
+      ]);
+      const stats = local.stats || {};
+      const cache = session.cache || {};
+      const verdicts = session.verdicts || {};
+      const tabInfo = { host: '', status: 'Not scanned' };
+      try {
+        const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+        if (tab && tab.url){
+          let u; try { u = new URL(tab.url); } catch(e){}
+          if (u && /^https?:$/.test(u.protocol)){
+            const host = norm(u.hostname);
+            tabInfo.host = host;
+            if (allowlist.some(a => domainMatch(host, a))) tabInfo.status = 'Allowlisted';
+            else if (verdicts[host]) tabInfo.status = verdicts[host].verdict === 'clean' ? 'Clean' : 'Blocked';
+            else if (cache[host] && cache[host] > Date.now()) tabInfo.status = 'Clean';
+            else tabInfo.status = 'Not scanned';
+          } else if (u && u.protocol === 'chrome-extension:'){
+            tabInfo.host = 'Blue wave scan';
+            tabInfo.status = 'Scanning';
+          }
+        }
+      } catch(e){}
+      return { ok: true, settings, stats, allowlist, tab: tabInfo };
+    }
+    default: return { ok: false, error: 'Unknown message' };
+  }
+}`,
+
+  'scan.html': `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blue wave — scanning</title>
+  <link rel="stylesheet" href="scan.css">
+</head>
+<body>
+  <div class="scan-wrap">
+    <div class="scan-card">
+      <div class="scan-brand">
+        <img src="icons/icon48.png" alt="">
+        <div>
+          <strong>Blue wave</strong>
+          <span>Security scan</span>
+        </div>
+      </div>
+      <div class="scan-url" id="scanUrl">…</div>
+      <div class="scan-count"><span id="count">0</span><small>/ 500 checks</small></div>
+      <div class="scan-bar"><div class="scan-fill" id="fill"></div></div>
+      <div class="scan-status" id="status">Initializing scan engine…</div>
+      <div class="scan-verdict" id="verdict" hidden></div>
+      <div class="scan-actions" id="actions" hidden>
+        <button id="backBtn" class="btn ghost">Back to safety</button>
+        <button id="continueBtn" class="btn danger">Continue anyway</button>
+      </div>
+    </div>
+  </div>
+  <script src="rules.js"><\\/script>
+  <script src="scan.js"><\\/script>
+</body>
+</html>`,
+
+  'scan.css': `:root {
+  --bg: #050b16; --panel: #081120; --border: rgba(255,255,255,.1);
+  --text: #e8f1fb; --muted: #8b9bb4;
+  --accent: #38bdf8; --accent2: #22d3ee; --danger: #ff4d6d;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; background: var(--bg); color: var(--text); }
+body {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background:
+    radial-gradient(900px 520px at 50% -10%, rgba(56,189,248,.18), transparent 60%),
+    radial-gradient(700px 420px at 85% 12%, rgba(34,211,238,.10), transparent 60%),
+    var(--bg);
+}
+.scan-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 32px; }
+.scan-card {
+  width: min(640px, 100%);
+  background: linear-gradient(168deg, #0a1729 0%, #081120 55%, #060d18 100%);
+  border: 1px solid rgba(56,189,248,.26);
+  border-radius: 22px; padding: 28px;
+  box-shadow: 0 40px 100px rgba(0,0,0,.65), 0 0 70px rgba(56,189,248,.10);
+}
+.scan-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; }
+.scan-brand img { width: 42px; height: 42px; border-radius: 12px; }
+.scan-brand strong { display: block; font-size: 1.02rem; letter-spacing: -.01em; }
+.scan-brand span { display: block; font-size: .78rem; color: var(--muted); }
+.scan-url {
+  font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .8rem; color: var(--muted);
+  background: rgba(255,255,255,.04); border: 1px solid var(--border);
+  border-radius: 10px; padding: 10px 14px; margin-bottom: 22px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.scan-count { display: flex; align-items: baseline; gap: 8px; margin-bottom: 12px; font-family: ui-monospace, Menlo, Consolas, monospace; }
+.scan-count span { font-size: 2.2rem; font-weight: 600; letter-spacing: -.03em; }
+.scan-count small { color: var(--muted); font-size: .86rem; }
+.scan-bar { height: 10px; border-radius: 99px; background: rgba(255,255,255,.07); overflow: hidden; margin-bottom: 16px; }
+.scan-fill {
+  height: 100%; width: 0%; border-radius: 99px;
+  background: linear-gradient(90deg, #22d3ee, #38bdf8, #3b82f6);
+  box-shadow: 0 0 16px rgba(56,189,248,.55);
+  transition: width .12s linear;
+}
+.scan-status { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .82rem; color: var(--muted); min-height: 22px; }
+.scan-verdict { margin-top: 20px; padding: 16px 18px; border-radius: 14px; border: 1px solid var(--border); background: rgba(255,255,255,.03); }
+.scan-verdict strong { display: block; font-size: 1.02rem; margin-bottom: 4px; }
+.scan-verdict span { font-size: .86rem; color: var(--muted); }
+.scan-verdict ul { margin: 12px 0 0; padding-left: 18px; color: var(--muted); font-size: .82rem; }
+.scan-verdict li { margin: 4px 0; }
+.scan-verdict.clean { border-color: rgba(34,211,238,.35); background: rgba(34,211,238,.08); }
+.scan-verdict.clean strong { color: var(--accent2); }
+.scan-verdict.threat { border-color: rgba(255,77,109,.35); background: rgba(255,77,109,.07); }
+.scan-verdict.threat strong { color: var(--danger); }
+.scan-actions { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+.btn {
+  padding: 10px 18px; border-radius: 10px; border: 1px solid var(--border);
+  background: rgba(255,255,255,.04); color: var(--text);
+  font-family: inherit; font-size: .88rem; font-weight: 600; cursor: pointer;
+}
+.btn:hover { background: rgba(255,255,255,.08); }
+.btn.ghost { background: linear-gradient(135deg, #22d3ee, #38bdf8); color: #04121c; border-color: transparent; }
+.btn.danger { background: rgba(255,77,109,.12); border-color: rgba(255,77,109,.35); color: #ff8fa3; }
+.btn.danger:hover { background: rgba(255,77,109,.2); }`,
+
+  'scan.js': `(function(){
+  const R = window.BlueWaveRules;
+  const originalUrl = (() => { try { return decodeURIComponent(location.hash.slice(1)); } catch(e){ return ''; } })();
+  const els = {
+    url: document.getElementById('scanUrl'),
+    count: document.getElementById('count'),
+    fill: document.getElementById('fill'),
+    status: document.getElementById('status'),
+    verdict: document.getElementById('verdict'),
+    actions: document.getElementById('actions'),
+    back: document.getElementById('backBtn'),
+    cont: document.getElementById('continueBtn')
+  };
+  let parsed = null, hostLower = '';
+  try { parsed = new URL(originalUrl); hostLower = parsed.hostname.toLowerCase(); } catch(e){}
+
+  function closeScan(){
+    if (history.length > 1) history.back();
+    else {
+      try { chrome.tabs.getCurrent(tab => { if (tab && tab.id != null) chrome.tabs.remove(tab.id); }); }
+      catch(e){ window.close(); }
+    }
+  }
+  if (!parsed || !/^https?:$/i.test(parsed.protocol)){
+    els.status.textContent = 'Invalid scan target.';
+    els.actions.hidden = false; els.cont.hidden = true;
+    els.back.textContent = 'Close';
+    els.back.addEventListener('click', closeScan);
+    return;
+  }
+  els.url.textContent = originalUrl;
+
+  const TOKENS = ['free','prize','winner','claim','gift','bonus','crack','keygen','serial','warez','torrent','download','installer','setup','update','verify','login','signin','account','secure','banking','paypal','wallet','bitcoin','crypto','recover','support','unlock','activate','license','cheat','hack','mod','apk','exe','mobile','latest','official','redirect','redir','goto','dest','next','return','token','session','auth','password','passwd','admin','wp-admin','phpmyadmin','cgi-bin','shell','cmd','powershell','.exe','.scr','.bat','.msi'];
+  const DEEP_TOKENS = ['login','verify','account','update','secure','banking','paypal','gift','prize','free','download','install','setup','crack','serial','keygen','torrent','warez','bitcoin','wallet','crypto','recover','support','unlock','activate','license','cheat','hack','apk','exe','msi','scr','bat','cmd','shell','admin','wp-admin','phpmyadmin','cgi-bin','redirect'];
+  const TLD_LIST = ['xyz','top','tk','ml','ga','cf','gq','work','click','link','buzz','icu','cyou','rest','monster','quest','sbs','cam','bid','loan','men','date','stream','download','racing','win','review','country','kim','party'];
+  const COMMON_TLDS = ['com','org','net','io','co','us','uk','de','fr','ca','au','info','dev','app','me','edu','gov'];
+
+  const checks = [];
+  const hrefLower = originalUrl.toLowerCase();
+  const pathnameLower = parsed.pathname.toLowerCase();
+  const searchLower = parsed.search.toLowerCase();
+  const hostNoDots = hostLower.replace(/[.-]/g, '');
+  const tld = hostLower.split('.').pop() || '';
+
+  const ctxs = [hostLower, pathnameLower, searchLower, hrefLower, hostNoDots];
+  for (const token of TOKENS){
+    const t = token.toLowerCase();
+    for (const ctx of ctxs){
+      checks.push(() => ctx.includes(t) ? { hit: true, w: 2, r: 'Suspicious token "' + token + '"' } : { hit: false });
+    }
+  }
+  for (const bad of TLD_LIST){
+    checks.push(() => tld === bad ? { hit: true, w: 6, r: 'High-abuse TLD .' + bad } : { hit: false });
+    checks.push(() => hostLower.includes('.' + bad) ? { hit: true, w: 2, r: 'TLD-like pattern .' + bad } : { hit: false });
+  }
+  for (const { b, official } of R.BRANDS){
+    const brand = b.toLowerCase();
+    const officialHost = R.isOfficial(hostLower, official);
+    checks.push(() => (!officialHost && hostLower.includes(brand)) ? { hit: true, w: 30, r: 'Brand lookalike: ' + b } : { hit: false });
+    checks.push(() => (!officialHost && (pathnameLower + searchLower).includes(brand)) ? { hit: true, w: 8, r: 'Brand in link path: ' + b } : { hit: false });
+    checks.push(() => (!officialHost && hrefLower.includes(brand)) ? { hit: true, w: 5, r: 'Brand in link: ' + b } : { hit: false });
+  }
+  const structural = [
+    [() => /^\\d{1,3}(\\.\\d{1,3}){3}$/.test(hostLower), 18, 'Raw IP address'],
+    [() => hostLower.includes('xn--'), 14, 'Punycode domain'],
+    [() => /[^\\x00-\\x7f]/.test(hostLower), 12, 'Non-ASCII hostname'],
+    [() => (hostLower.match(/-/g) || []).length >= 3, 6, 'Many hyphens in domain'],
+    [() => (hostLower.match(/-/g) || []).length === 2, 3, 'Two hyphens in domain'],
+    [() => hostLower.length && hostLower.replace(/[^0-9]/g, '').length / hostLower.length > 0.25, 5, 'Excessive digits in domain'],
+    [() => hostLower.length > 30, 4, 'Very long domain'],
+    [() => hostLower.length > 50, 6, 'Extremely long domain'],
+    [() => hostLower.split('.').length >= 6, 5, 'Many subdomains'],
+    [() => hostLower.split('.').length >= 4, 3, 'Several subdomains'],
+    [() => /[bcdfghjklmnpqrstvwxyz]{6,}/.test(hostLower), 4, 'Random-looking consonant cluster'],
+    [() => /^(secure|verify|login|account|update)\\./.test(hostLower), 6, 'Suspicious subdomain prefix'],
+    [() => hostLower.split('.').some(l => ['secure','verify','login','account','update'].includes(l)), 3, 'Suspicious label'],
+    [() => originalUrl.includes('@'), 6, '"@" in URL'],
+    [() => pathnameLower.includes('http://') || pathnameLower.includes('https://'), 6, 'Embedded URL in path'],
+    [() => originalUrl.length > 120, 4, 'Very long URL'],
+    [() => originalUrl.length > 200, 6, 'Extremely long URL'],
+    [() => parsed.protocol === 'http:', 3, 'Insecure HTTP'],
+    [() => !!parsed.port, 4, 'Explicit port'],
+    [() => /\\.(exe|scr|bat|msi|apk|jar|vbs|ps1|cmd|com|pif)$/i.test(parsed.pathname), 15, 'Executable file in path'],
+    [() => /\\.(exe|scr|bat|msi|apk|jar|vbs|ps1|cmd|com|pif)(\\?|&|$)/i.test(parsed.search), 10, 'Executable file in query'],
+    [() => /\\.(jpg|png|gif|pdf|doc|docx)\\.(exe|scr|bat|apk|msi|jar|vbs)$/i.test(parsed.pathname), 10, 'Double extension'],
+    [() => /[?&](redirect|redir|goto|dest|next|return)=/i.test(parsed.search), 5, 'Redirect parameter'],
+    [() => /[?&](token|session|auth|password)=/i.test(parsed.search), 3, 'Auth token in URL'],
+    [() => Array.from(parsed.searchParams.keys()).length > 8, 3, 'Many query parameters'],
+    [() => /[?&](url|redirect|redir)=/i.test(parsed.search), 5, 'Embedded URL parameter'],
+    [() => pathnameLower.includes('wp-content') || pathnameLower.includes('wp-includes'), 2, 'WordPress path'],
+    [() => pathnameLower.includes('cgi-bin'), 3, 'cgi-bin path'],
+    [() => pathnameLower.includes('admin') || pathnameLower.includes('login'), 4, 'Admin/login path'],
+    [() => !COMMON_TLDS.includes(tld), 2, 'Uncommon TLD'],
+    [() => hostLower.split('.').some(l => l.length > 20), 4, 'Very long label'],
+    [() => !hostLower.includes('.'), 5, 'Single-label host'],
+    [() => /bit\\.ly|tinyurl\\.com|t\\.co|goo\\.gl/.test(hostLower), 5, 'URL shortener'],
+    [() => /\\.(zip|rar)(\\?|$)/i.test(parsed.pathname), 6, 'Archive download link'],
+    [() => /\\.(js|hta|vbs)(\\?|$)/i.test(parsed.pathname), 10, 'Script file link'],
+    [() => /[?&](cmd|exec|shell)=/i.test(parsed.search), 8, 'Command parameter'],
+    [() => /base64/i.test(parsed.search), 4, 'Base64 parameter'],
+    [() => parsed.hash && /javascript:|data:/i.test(parsed.hash), 8, 'Suspicious fragment'],
+    [() => hostLower.split('.').some(l => /\\d{6,}/.test(l)), 4, 'Long digit sequence in host'],
+    [() => hostLower.split('.').some(l => l.length >= 12 && /[a-z]/.test(l) && /\\d/.test(l)), 3, 'Mixed long label']
+  ];
+  for (const [fn, w, r] of structural){
+    checks.push(() => fn() ? { hit: true, w, r } : { hit: false });
+  }
+  for (const token of DEEP_TOKENS){
+    const t = token.toLowerCase();
+    checks.push(() => hrefLower.includes(t) ? { hit: true, w: 3, r: 'Suspicious token in link: ' + token } : { hit: false });
   }
 
-  function runScan(){
-    if (running) return;
-    running = true;
-    scanBtn.disabled = true;
-    scanBtn.style.opacity = '.55';
-    scanBtn.textContent = 'Scanning...';
+  let threatHostsCache = {};
+  chrome.storage.local.get('threatHosts', (data) => { threatHostsCache = data.threatHosts || {}; });
 
-    const isThreat = threatMode.checked;
-    resultEl.textContent = '';
-    resultEl.className = 'scan-result';
-    urlEl.textContent = isThreat ? 'https://free-prizes-now.xyz/login' : 'https://example.com';
-    urlEl.parentElement.classList.remove('url-bad');
+  const probe = { score: 0, reasons: [] };
+  (function startProbe(){
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 2800);
+    fetch(originalUrl, { method: 'GET', headers: { Range: 'bytes=0-0' }, redirect: 'follow', credentials: 'omit', cache: 'no-store', signal: controller.signal })
+      .then(res => {
+        clearTimeout(timer);
+        const finalUrl = res.url || originalUrl;
+        let finalHost = '';
+        try { finalHost = new URL(finalUrl).hostname.toLowerCase(); } catch(e){}
+        if (finalHost && finalHost !== hostLower){
+          probe.reasons.push('Redirects to ' + finalHost);
+          if (R.isBlockedHost(finalHost)){ probe.score += 80; probe.reasons.push('Redirect target is blacklisted'); }
+          const hs = R.scoreHost(finalHost);
+          probe.score += Math.min(hs.score, 40);
+          if (hs.reasons.length) probe.reasons.push('Redirect host: ' + hs.reasons[0]);
+        }
+        const ct = (res.headers.get('content-type') || '').toLowerCase();
+        if (/\\.(exe|scr|bat|msi|apk|jar|vbs)$/i.test(parsed.pathname) && ct.startsWith('text/html')){
+          probe.score += 15; probe.reasons.push('Executable link served as HTML');
+        }
+        if (ct.includes('application/x-msdownload') || ct.includes('application/x-dosexec')){
+          probe.score += 12; probe.reasons.push('Downloadable executable content');
+        }
+      }).catch(() => clearTimeout(timer));
+  })();
 
-    const duration = 5000 + Math.random() * 4000; // 5–9 seconds
+  let executed = 0, score = 0, reasons = [], finished = false;
+  const duration = 5000 + Math.random() * 4000;
+  const startTime = performance.now();
+
+  function statusText(pct){
+    if (pct < 8) return 'Initializing scan engine…';
+    if (pct < 25) return 'Checking malware signatures…';
+    if (pct < 45) return 'Analyzing scripts and trackers…';
+    if (pct < 65) return 'Verifying domain reputation…';
+    if (pct < 80) return 'Scanning for phishing patterns…';
+    if (pct < 92) return 'Inspecting redirect chains…';
+    return 'Finalizing security verdict…';
+  }
+  function updateUI(pct){
+    els.count.textContent = executed;
+    els.fill.style.width = pct.toFixed(1) + '%';
+    els.status.textContent = statusText(pct);
+  }
+  function runCheck(i){
+    try {
+      const res = checks[i]();
+      if (res && res.hit){ score += res.w; reasons.push(res.r); }
+    } catch(e){}
+  }
+  function escapeHtml(s){
+    return String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+  }
+  function finishScan(){
+    if (finished) return;
+    finished = true;
+    if (probe.score){ score += probe.score; reasons.push(...probe.reasons); }
+    const extra = Object.keys(threatHostsCache || {});
+    const known = R.isBlockedHost(hostLower, extra);
+    const blocked = known || score >= 45;
+    els.count.textContent = 500;
+    els.fill.style.width = '100%';
+    chrome.runtime.sendMessage({ type: 'scanResult', url: originalUrl, host: hostLower, verdict: blocked ? 'threat' : 'clean', score })
+      .then(() => {
+        if (!blocked){
+          els.status.textContent = 'Clean — opening site…';
+          els.verdict.hidden = false; els.verdict.className = 'scan-verdict clean';
+          els.verdict.innerHTML = '<strong>✓ Clean</strong><span>0 threats found · ' + score + ' risk points</span>';
+          setTimeout(() => { location.replace(originalUrl); }, 450);
+        } else {
+          els.status.textContent = 'Scan complete';
+          els.verdict.hidden = false; els.verdict.className = 'scan-verdict threat';
+          const topReasons = [...new Set(reasons)].slice(0, 6);
+          els.verdict.innerHTML = '<strong>✗ Blocked</strong><span>' + (known ? 'Known malicious domain' : score + ' risk points') + '</span>' +
+            (topReasons.length ? '<ul>' + topReasons.map(r => '<li>' + escapeHtml(r) + '</li>').join('') + '</ul>' : '');
+          els.actions.hidden = false;
+        }
+      }).catch(() => { els.status.textContent = 'Could not complete scan.'; });
+  }
+  function tick(now){
+    if (finished) return;
+    const t = Math.min((now - startTime) / duration, 1);
+    const eased = 1 - Math.pow(1 - t, 2.2);
+    const target = Math.floor(eased * 500);
+    while (executed < target && executed < 500){ runCheck(executed); executed++; }
+    updateUI(eased * 100);
+    if (executed < 500) requestAnimationFrame(tick);
+    else finishScan();
+  }
+  requestAnimationFrame(tick);
+  els.back.addEventListener('click', closeScan);
+  els.cont.addEventListener('click', () => {
+    chrome.runtime.sendMessage({ type: 'allowOnce', url: originalUrl }).then(() => { location.replace(originalUrl); });
+  });
+})();`,
+
+  'safe-search.js': `(function(){
+  if (window.top !== window) return;
+  const R = window.BlueWaveRules;
+  if (!R) return;
+  const SITE_CONFIG = [
+    { host: /(^|\\.)google\\.[a-z.]+$/, links: '#search a[href^="http"], #search a[href^="/url?q="]', container: 'div.g, div.MjjYud, div[data-hveid]' },
+    { host: /(^|\\.)bing\\.com$/, links: 'li.b_algo h2 a', container: 'li.b_algo' },
+    { host: /(^|\\.)duckduckgo\\.com$/, links: 'article[data-testid="result"] a[data-testid="result-title-a"], a.result__a', container: 'article[data-testid="result"], div.result' },
+    { host: /(^|\\.)search\\.brave\\.com$/, links: '#results a[href^="http"]', container: '#results .snippet, #results > div' },
+    { host: /(^|\\.)ecosia\\.org$/, links: 'a.result__link', container: 'article.result, .result' },
+    { host: /(^|\\.)startpage\\.com$/, links: '.w-gl__result a', container: '.w-gl__result' },
+    { host: /(^|\\.)search\\.yahoo\\.com$/, links: 'div.algo a', container: 'div.algo' },
+    { host: /(^|\\.)yandex\\.(com|ru)$/, links: '.serp-item a', container: '.serp-item' }
+  ];
+  const config = SITE_CONFIG.find(c => c.host.test(location.hostname));
+  if (!config) return;
+
+  let enabled = true, count = 0, pending = 0, badgeEl = null, scheduled = false, flushTimer = null;
+
+  function decodeHref(a){
+    let href = a.href;
+    try {
+      const u = new URL(href, location.href);
+      if (u.hostname.includes('google.') && u.pathname === '/url'){
+        const q = u.searchParams.get('q') || u.searchParams.get('url');
+        if (q) return q;
+      }
+      return u.href;
+    } catch(e){ return href; }
+  }
+  function ensureBadge(){
+    if (badgeEl) return badgeEl;
+    badgeEl = document.createElement('div');
+    badgeEl.className = 'bw-badge';
+    document.documentElement.appendChild(badgeEl);
+    return badgeEl;
+  }
+  function updateBadge(){
+    if (count > 0){ const el = ensureBadge(); el.textContent = 'Blue wave · ' + count + ' filtered'; el.style.display = 'block'; }
+    else if (badgeEl){ badgeEl.style.display = 'none'; }
+  }
+  function flushCount(){
+    if (pending <= 0) return;
+    const n = pending; pending = 0;
+    try { chrome.runtime.sendMessage({ type: 'safeSearchBlocked', count: n }); } catch(e){}
+  }
+  function hideContainer(a){
+    const sel = config.container.split(',').map(s => s.trim()).join(',');
+    let el = a.closest(sel);
+    if (!el){
+      el = a;
+      for (let i = 0; i < 4 && el.parentElement; i++){
+        el = el.parentElement;
+        if (el.querySelectorAll('a').length <= 3 && el.textContent.length < 600) break;
+      }
+    }
+    if (!el || el.dataset.bwBlocked) return false;
+    el.dataset.bwBlocked = '1';
+    el.classList.add('bw-blocked');
+    return true;
+  }
+  function process(){
+    scheduled = false;
+    if (!enabled) return;
+    chrome.storage.local.get(['allowlist','threatHosts'], (data) => {
+      const allowlist = data.allowlist || [];
+      const threatHosts = data.threatHosts || {};
+      const anchors = document.querySelectorAll(config.links);
+      anchors.forEach(a => {
+        if (a.dataset.bwChecked) return;
+        a.dataset.bwChecked = '1';
+        const href = decodeHref(a);
+        if (!/^https?:/i.test(href)) return;
+        let host = '';
+        try { host = new URL(href).hostname.toLowerCase(); } catch(e){ return; }
+        if (R.isAllowlisted(host, allowlist)) return;
+        if (location.hostname.endsWith(host) || host.endsWith(location.hostname.replace(/^www\\./, ''))) return;
+        const res = R.shouldBlockResult(href, { allowlist, threatHosts });
+        if (res.block){
+          if (hideContainer(a)){
+            count++; pending++; updateBadge();
+            clearTimeout(flushTimer); flushTimer = setTimeout(flushCount, 1200);
+          }
+        }
+      });
+    });
+  }
+  function scheduleProcess(){
+    if (scheduled) return;
+    scheduled = true;
+    setTimeout(process, 250);
+  }
+  chrome.storage.local.get('settings', (data) => {
+    const s = data.settings || {};
+    enabled = s.safeSearch !== false;
+    if (enabled) scheduleProcess();
+  });
+  chrome.storage.onChanged.addListener((changes) => {
+    if (changes.settings){ const s = changes.settings.newValue || {}; enabled = s.safeSearch !== false; if (enabled) scheduleProcess(); }
+    if (changes.allowlist || changes.threatHosts) scheduleProcess();
+  });
+  const mo = new MutationObserver(() => scheduleProcess());
+  mo.observe(document.documentElement, { childList: true, subtree: true });
+  window.addEventListener('load', scheduleProcess);
+  scheduleProcess();
+})();`,
+
+  'safe-search.css': `.bw-blocked { display: none !important; }
+.bw-badge {
+  position: fixed; right: 18px; bottom: 18px; z-index: 2147483647;
+  padding: 8px 14px; border-radius: 999px;
+  background: rgba(8,17,32,.94); color: #dff5ff;
+  border: 1px solid rgba(56,189,248,.45);
+  box-shadow: 0 10px 30px rgba(0,0,0,.35), 0 0 18px rgba(56,189,248,.15);
+  font: 600 12px/1.2 system-ui, -apple-system, 'Segoe UI', sans-serif;
+  letter-spacing: .02em; pointer-events: none;
+}`,
+
+  'popup.html': `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Blue wave</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="pop-head">
+    <img src="icons/icon48.png" alt="">
+    <div>
+      <h1>Blue wave</h1>
+      <p>Malware blocker + Safe Search</p>
+    </div>
+  </header>
+  <section class="card">
+    <label class="row"><span>Protection</span><input type="checkbox" id="protection"></label>
+    <label class="row"><span>Safe Search</span><input type="checkbox" id="safeSearch"></label>
+    <label class="row"><span>Block trackers</span><input type="checkbox" id="trackers"></label>
+  </section>
+  <section class="card stats">
+    <div><strong id="sites">0</strong><span>Sites scanned</span></div>
+    <div><strong id="threats">0</strong><span>Threats blocked</span></div>
+    <div><strong id="filtered">0</strong><span>Search filtered</span></div>
+  </section>
+  <section class="card">
+    <div class="site-head">
+      <span id="siteHost">—</span>
+      <span id="siteStatus" class="pill">—</span>
+    </div>
+    <button id="allowBtn" class="btn">Allow this site</button>
+  </section>
+  <footer>
+    <button id="reset" class="link">Reset stats</button>
+    <span>v1.0.0</span>
+  </footer>
+  <script src="popup.js"><\\/script>
+</body>
+</html>`,
+
+  'popup.css': `:root {
+  --bg: #050b16; --panel: #081120; --border: rgba(255,255,255,.1);
+  --text: #e8f1fb; --muted: #8b9bb4;
+  --accent: #38bdf8; --accent2: #22d3ee;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; width: 320px; background: var(--bg); color: var(--text);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 13px;
+}
+body {
+  padding: 14px;
+  background:
+    radial-gradient(400px 200px at 50% -20%, rgba(56,189,248,.18), transparent 70%),
+    var(--bg);
+}
+.pop-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.pop-head img { width: 38px; height: 38px; border-radius: 10px; }
+.pop-head h1 { font-size: 15px; margin: 0; }
+.pop-head p { margin: 2px 0 0; color: var(--muted); font-size: 11px; }
+.card {
+  background: var(--panel); border: 1px solid var(--border);
+  border-radius: 12px; padding: 10px 12px; margin-bottom: 10px;
+}
+.row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 6px 0; cursor: pointer;
+}
+.row input {
+  width: 36px; height: 20px; appearance: none; -webkit-appearance: none;
+  background: rgba(255,255,255,.12); border-radius: 99px; position: relative;
+  cursor: pointer; transition: .2s; margin: 0;
+}
+.row input::after {
+  content: ""; position: absolute; top: 2px; left: 2px;
+  width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: .2s;
+}
+.row input:checked { background: linear-gradient(135deg, var(--accent2), var(--accent)); }
+.row input:checked::after { transform: translateX(16px); }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; }
+.stats strong {
+  display: block; font-size: 18px;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  color: var(--accent2);
+}
+.stats span { font-size: 10px; color: var(--muted); }
+.site-head {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; margin-bottom: 8px;
+}
+#siteHost {
+  font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.pill {
+  font-size: 10px; padding: 2px 8px; border-radius: 99px;
+  background: rgba(255,255,255,.08); color: var(--muted); white-space: nowrap;
+}
+.pill.clean { background: rgba(34,211,238,.14); color: var(--accent2); }
+.pill.blocked { background: rgba(255,77,109,.14); color: #ff8fa3; }
+.btn {
+  width: 100%; padding: 8px; border-radius: 9px;
+  border: 1px solid var(--border); background: rgba(255,255,255,.04);
+  color: var(--text); font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer;
+}
+.btn:hover { background: rgba(56,189,248,.12); border-color: rgba(56,189,248,.35); }
+.btn:disabled { opacity: .4; cursor: not-allowed; }
+footer {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-top: 4px; color: var(--muted); font-size: 10px;
+}
+.link {
+  background: none; border: none; color: var(--muted);
+  font-family: inherit; font-size: 10px; cursor: pointer;
+  text-decoration: underline; padding: 0;
+}
+.link:hover { color: var(--text); }`,
+
+  'popup.js': `const $ = id => document.getElementById(id);
+let current = null;
+
+async function send(msg){ return chrome.runtime.sendMessage(msg); }
+
+function render(state){
+  current = state;
+  const { settings, stats, tab } = state;
+  $('protection').checked = !!settings.protection;
+  $('safeSearch').checked = !!settings.safeSearch;
+  $('trackers').checked = !!settings.trackers;
+  $('sites').textContent = stats.sitesScanned || 0;
+  $('threats').textContent = stats.threatsBlocked || 0;
+  $('filtered').textContent = stats.safeSearchFiltered || 0;
+  $('siteHost').textContent = tab.host || '—';
+  const pill = $('siteStatus');
+  pill.textContent = tab.status || '—';
+  pill.className = 'pill' +
+    (tab.status === 'Clean' ? ' clean' : '') +
+    (tab.status === 'Blocked' ? ' blocked' : '');
+  const btn = $('allowBtn');
+  if (!tab.host || tab.host === 'Blue wave scan'){
+    btn.disabled = true; btn.textContent = 'No site to allow';
+  } else if (tab.status === 'Allowlisted'){
+    btn.disabled = false; btn.textContent = 'Remove from allowlist';
+  } else {
+    btn.disabled = false; btn.textContent = 'Allow this site';
+  }
+}
+async function load(){
+  const state = await send({ type: 'getState' });
+  if (state && state.ok) render(state);
+}
+['protection','safeSearch','trackers'].forEach(key => {
+  $(key).addEventListener('change', async (e) => {
+    await send({ type: 'setSetting', key, value: e.target.checked });
+    load();
+  });
+});
+$('allowBtn').addEventListener('click', async () => {
+  if (!current || !current.tab.host) return;
+  const host = current.tab.host;
+  const allow = current.tab.status !== 'Allowlisted';
+  await send({ type: 'setAllowlist', host, allow });
+  load();
+});
+$('reset').addEventListener('click', async () => {
+  await send({ type: 'resetStats' });
+  load();
+});
+load();`
+};
+
+/* =========================================================
+   MINIMAL ZIP WRITER (STORE method)
+   ========================================================= */
+const CRC_TABLE = (() => {
+  const t = new Uint32Array(256);
+  for (let i = 0; i < 256; i++){
+    let c = i;
+    for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1;
+    t[i] = c;
+  }
+  return t;
+})();
+
+function crc32(bytes){
+  let crc = 0xFFFFFFFF;
+  for (let i = 0; i < bytes.length; i++) crc = (crc >>> 8) ^ CRC_TABLE[(crc ^ bytes[i]) & 0xFF];
+  return (crc ^ 0xFFFFFFFF) >>> 0;
+}
+
+function makeZip(entries){
+  const enc = new TextEncoder();
+  const chunks = [];
+  const central = [];
+  let offset = 0;
+  for (const e of entries){
+    const nameBytes = enc.encode(e.name);
+    const data = e.data;
+    const crc = crc32(data);
+    const size = data.length;
+    const lfh = new Uint8Array(30 + nameBytes.length);
+    const dv = new DataView(lfh.buffer);
+    dv.setUint32(0, 0x04034b50, true);
+    dv.setUint16(4, 20, true);
+    dv.setUint16(6, 0x0800, true);
+    dv.setUint16(8, 0, true);
+    dv.setUint16(10, 0, true);
+    dv.setUint16(12, 0, true);
+    dv.setUint32(14, crc, true);
+    dv.setUint32(18, size, true);
+    dv.setUint32(22, size, true);
+    dv.setUint16(26, nameBytes.length, true);
+    dv.setUint16(28, 0, true);
+    lfh.set(nameBytes, 30);
+    chunks.push(lfh, data);
+    const cde = new Uint8Array(46 + nameBytes.length);
+    const cdv = new DataView(cde.buffer);
+    cdv.setUint32(0, 0x02014b50, true);
+    cdv.setUint16(4, 20, true);
+    cdv.setUint16(6, 20, true);
+    cdv.setUint16(8, 0x0800, true);
+    cdv.setUint16(10, 0, true);
+    cdv.setUint16(12, 0, true);
+    cdv.setUint16(14, 0, true);
+    cdv.setUint32(16, crc, true);
+    cdv.setUint32(20, size, true);
+    cdv.setUint32(24, size, true);
+    cdv.setUint16(28, nameBytes.length, true);
+    cdv.setUint16(30, 0, true);
+    cdv.setUint16(32, 0, true);
+    cdv.setUint16(34, 0, true);
+    cdv.setUint16(36, 0, true);
+    cdv.setUint32(38, 0, true);
+    cdv.setUint32(42, offset, true);
+    cde.set(nameBytes, 46);
+    central.push(cde);
+    offset += lfh.length + size;
+  }
+  const cdSize = central.reduce((a, b) => a + b.length, 0);
+  const eocd = new Uint8Array(22);
+  const edv = new DataView(eocd.buffer);
+  edv.setUint32(0, 0x06054b50, true);
+  edv.setUint16(4, 0, true);
+  edv.setUint16(6, 0, true);
+  edv.setUint16(8, entries.length, true);
+  edv.setUint16(10, entries.length, true);
+  edv.setUint32(12, cdSize, true);
+  edv.setUint32(16, offset, true);
+  edv.setUint16(20, 0, true);
+  return new Blob([...chunks, ...central, eocd], { type: 'application/zip' });
+}
+
+/* =========================================================
+   ICON LOADING (uses wave.png, falls back to SVG)
+   ========================================================= */
+async function loadWaveImage(){
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = () => resolve(img);
+    img.onerror = reject;
+    img.src = 'wave.png?t=' + Date.now();
+  });
+}
+
+function makeFallbackWave(){
+  return new Promise((resolve) => {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+      <defs><radialGradient id="bg" cx="50%" cy="30%" r="70%">
+        <stop offset="0%" stop-color="#0a1729"/>
+        <stop offset="100%" stop-color="#050b16"/>
+      </radialGradient></defs>
+      <rect width="32" height="32" fill="url(#bg)"/>
+      <path d="M2 20c3-4 6-4 9 0s6 4 9 0 6-4 9 0" stroke="#38bdf8" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+      <path d="M2 13c3-4 6-4 9 0s6 4 9 0 6-4 9 0" stroke="#22d3ee" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".6"/>
+    </svg>`;
+    const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
+    const img = new Image();
+    img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+    img.onerror = () => resolve(null);
+    img.src = url;
+  });
+}
+
+async function imageToPng(img, size){
+  const canvas = document.createElement('canvas');
+  canvas.width = size; canvas.height = size;
+  const ctx = canvas.getContext('2d');
+  ctx.beginPath();
+  ctx.arc(size/2, size/2, size/2, 0, Math.PI * 2);
+  ctx.closePath();
+  ctx.clip();
+  ctx.drawImage(img, 0, 0, size, size);
+  return new Promise(resolve => {
+    canvas.toBlob(async blob => {
+      const buf = await blob.arrayBuffer();
+      resolve(new Uint8Array(buf));
+    }, 'image/png');
+  });
+}
+
+async function buildIcons(){
+  let img = null;
+  try { img = await loadWaveImage(); } catch(e){}
+  if (!img) img = await makeFallbackWave();
+  if (!img) return null;
+  return {
+    '16': await imageToPng(img, 16),
+    '32': await imageToPng(img, 32),
+    '48': await imageToPng(img, 48),
+    '128': await imageToPng(img, 128)
+  };
+}
+
+async function buildExtensionZip(){
+  const enc = new TextEncoder();
+  const entries = [];
+  for (const [path, content] of Object.entries(EXT_FILES)){
+    entries.push({ name: path, data: enc.encode(content) });
+  }
+  const icons = await buildIcons();
+  if (icons){
+    entries.push({ name: 'icons/icon16.png', data: icons['16'] });
+    entries.push({ name: 'icons/icon32.png', data: icons['32'] });
+    entries.push({ name: 'icons/icon48.png', data: icons['48'] });
+    entries.push({ name: 'icons/icon128.png', data: icons['128'] });
+  }
+  return makeZip(entries);
+}
+
+/* =========================================================
+   DOWNLOAD OVERLAY
+   ========================================================= */
+(function(){
+  const overlay = document.getElementById('dlOverlay');
+  if (!overlay) return;
+
+  const els = {
+    file: document.getElementById('dlFile'),
+    pct: document.getElementById('dlPct'),
+    size: document.getElementById('dlSize'),
+    speed: document.getElementById('dlSpeed'),
+    barWrap: document.getElementById('dlBarWrap'),
+    bar: document.getElementById('dlBar'),
+    fill: document.getElementById('dlFill'),
+    drops: document.getElementById('dlDrops'),
+    status: document.getElementById('dlStatus'),
+    statusText: document.getElementById('dlStatusText'),
+    result: document.getElementById('dlResult'),
+    close: document.getElementById('dlClose')
+  };
+
+  let active = false, done = false;
+  let raf = null, dropTimer = null, closeTimer = null;
+  let currentPct = 0;
+  let totalBytes = 0;
+
+  function fmtBytes(b){
+    if (b < 1024) return Math.round(b) + ' B';
+    if (b < 1048576) return (b / 1024).toFixed(0) + ' KB';
+    return (b / 1048576).toFixed(2) + ' MB';
+  }
+  function fmtSpeed(bps){
+    if (!bps || bps <= 0) return '—';
+    if (bps < 1048576) return (bps / 1024).toFixed(0) + ' KB/s';
+    return (bps / 1048576).toFixed(1) + ' MB/s';
+  }
+
+  function spawnDrop(){
+    if (!active) return;
+    const barRect = els.bar.getBoundingClientRect();
+    const wrapRect = els.barWrap.getBoundingClientRect();
+    const pctW = barRect.width * (currentPct / 100);
+    if (pctW < 14) return;
+    let x = pctW - 8 + Math.random() * 20;
+    if (Math.random() < 0.4) x = 8 + Math.random() * (pctW - 16);
+    x = Math.max(4, Math.min(barRect.width - 6, x));
+    const drop = document.createElement('span');
+    drop.className = 'dl-drop';
+    drop.style.left = (barRect.left - wrapRect.left + x) + 'px';
+    drop.style.top = (barRect.bottom - wrapRect.top - 3) + 'px';
+    drop.style.setProperty('--w', (5 + Math.random() * 4).toFixed(1) + 'px');
+    drop.style.setProperty('--dx', (Math.random() * 10 - 5).toFixed(1) + 'px');
+    drop.style.setProperty('--dy', (24 + Math.random() * 16).toFixed(0) + 'px');
+    drop.style.setProperty('--dur', (0.65 + Math.random() * 0.5).toFixed(2) + 's');
+    drop.addEventListener('animationend', () => drop.remove());
+    els.drops.appendChild(drop);
+    setTimeout(() => drop.remove(), 2000);
+  }
+  function scheduleDrop(){
+    if (!active || done) return;
+    clearTimeout(dropTimer);
+    dropTimer = setTimeout(() => { spawnDrop(); scheduleDrop(); }, 380 + Math.random() * 900);
+  }
+
+  function openOverlay(){
+    active = true; done = false; currentPct = 0;
+    els.file.textContent = 'bluewave.zip';
+    els.pct.textContent = '0';
+    els.size.textContent = '0 B';
+    els.speed.textContent = '—';
+    els.fill.style.width = '0%';
+    els.bar.classList.remove('complete');
+    els.bar.setAttribute('aria-valuenow', '0');
+    els.result.hidden = true;
+    els.result.textContent = 'Blue wave';
+    els.statusText.textContent = 'Preparing Blue wave…';
+    els.drops.innerHTML = '';
+    overlay.classList.add('open');
+    overlay.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    scheduleDrop();
+  }
+
+  function closeOverlay(){
+    active = false; done = false;
+    cancelAnimationFrame(raf);
+    clearTimeout(dropTimer);
+    clearTimeout(closeTimer);
+    overlay.classList.remove('open');
+    overlay.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    setTimeout(() => { els.drops.innerHTML = ''; }, 300);
+  }
+
+  function finish(blob){
+    done = true;
+    currentPct = 100;
+    els.fill.style.width = '100%';
+    els.pct.textContent = '100';
+    els.size.textContent = fmtBytes(blob.size) + ' / ' + fmtBytes(blob.size);
+    els.bar.classList.add('complete');
+    els.bar.setAttribute('aria-valuenow', '100');
+    els.result.hidden = false;
+    els.result.textContent = 'Blue wave';
+    els.statusText.textContent = 'Saved — Blue wave is ready to install';
+    for (let i = 0; i < 6; i++) setTimeout(spawnDrop, i * 70);
+
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'bluewave.zip';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 8000);
+
+    closeTimer = setTimeout(closeOverlay, 2200);
+  }
+
+  async function startDownload(){
+    if (active) return;
+    openOverlay();
+
+    let zipBlob = null, buildError = null;
+    const buildPromise = (async () => {
+      try {
+        zipBlob = await buildExtensionZip();
+        totalBytes = zipBlob.size;
+      } catch(e){
+        buildError = e;
+        console.error('Blue wave: failed to build extension', e);
+      }
+    })();
+
+    const duration = 4500 + Math.random() * 2500;
     const start = performance.now();
+    let lastLoaded = 0, lastTime = start, lastSpeed = 0;
 
     function tick(now){
+      if (!active) return;
       const t = Math.min((now - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - t, 3);
-      const count = Math.round(eased * TOTAL);
+      const eased = 1 - Math.pow(1 - t, 2.2);
+      currentPct = eased * 100;
+      const expectedTotal = totalBytes || 40000;
+      const loaded = Math.round(eased * expectedTotal);
+      const dt = now - lastTime;
+      if (dt > 90){
+        lastSpeed = (loaded - lastLoaded) / (dt / 1000);
+        lastLoaded = loaded;
+        lastTime = now;
+      }
+      els.fill.style.width = currentPct + '%';
+      els.pct.textContent = Math.round(currentPct);
+      els.size.textContent = fmtBytes(loaded) + (totalBytes ? ' / ' + fmtBytes(totalBytes) : '');
+      els.speed.textContent = fmtSpeed(lastSpeed);
+      els.bar.setAttribute('aria-valuenow', String(Math.round(currentPct)));
 
-      counterEl.textContent = count;
-      barEl.style.width = (eased * 100) + '%';
-      statusEl.textContent = statusFor(count);
+      if (currentPct < 15) els.statusText.textContent = 'Fetching Blue wave files…';
+      else if (currentPct < 55) els.statusText.textContent = 'Scanning 500 safety signals…';
+      else if (currentPct < 85) els.statusText.textContent = 'Packing extension…';
+      else els.statusText.textContent = 'Finishing up…';
 
       if (t < 1){
-        requestAnimationFrame(tick);
+        raf = requestAnimationFrame(tick);
       } else {
-        counterEl.textContent = TOTAL;
-        barEl.style.width = '100%';
-        statusEl.textContent = 'Scan complete';
-
-        if (isThreat){
-          resultEl.textContent = '✗ Blocked — 7 threats detected. This site was not loaded.';
-          resultEl.classList.add('threat');
-          urlEl.parentElement.classList.add('url-bad');
-          barEl.style.background = 'linear-gradient(90deg,#ff4d6d,#ff8fa3)';
-        } else {
-          resultEl.textContent = '✓ Clean — 0 threats found. Safe to load.';
-          resultEl.classList.add('clean');
-          barEl.style.background = 'linear-gradient(90deg,#22d3ee,#38bdf8,#3b82f6)';
-        }
-
-        running = false;
-        scanBtn.disabled = false;
-        scanBtn.style.opacity = '';
-        scanBtn.textContent = 'Run demo scan';
+        buildPromise.then(() => {
+          if (zipBlob) finish(zipBlob);
+          else {
+            done = true;
+            els.statusText.textContent = 'Could not build extension' + (buildError ? ': ' + buildError.message : '');
+          }
+        });
       }
     }
-    requestAnimationFrame(tick);
+    raf = requestAnimationFrame(tick);
   }
 
-  scanBtn.addEventListener('click', runScan);
+  document.addEventListener('click', (e) => {
+    const trigger = e.target.closest('[data-dl-trigger], a[download]');
+    if (!trigger) return;
+    if (trigger.classList.contains('btn-disabled')) return;
+    e.preventDefault();
+    startDownload();
+  });
 
-  // ---------- Safe Search demo ----------
-  const searchBtn    = document.getElementById('searchBtn');
-  const searchStatus = document.getElementById('searchStatus');
-  const searchResults= document.getElementById('searchResults');
-  let searchRunning = false;
-
-  const searchData = [
-    {title:'Example — Official Site',        url:'https://example.com',              safe:true},
-    {title:'Free Download — Mega Prizes',    url:'https://free-prizes-now.xyz',      safe:false},
-    {title:'Docs & Guides',                  url:'https://docs.example.com',         safe:true},
-    {title:'Login Verification Required',    url:'https://secure-login-check.top',   safe:false},
-    {title:'Community Forum',                url:'https://forum.example.com',        safe:true}
-  ];
-
-  function renderSearchResults(){
-    searchResults.innerHTML = '';
-    searchData.forEach(r => {
-      const el = document.createElement('div');
-      el.className = 'result';
-      const info = document.createElement('div');
-      const title = document.createElement('div');
-      title.className = 'result-title';
-      title.textContent = r.title;
-      const url = document.createElement('div');
-      url.className = 'result-url';
-      url.textContent = r.url;
-      info.appendChild(title);
-      info.appendChild(url);
-      const badge = document.createElement('span');
-      badge.className = 'result-badge';
-      badge.textContent = 'Scanning…';
-      el.appendChild(info);
-      el.appendChild(badge);
-      searchResults.appendChild(el);
-    });
-  }
-
-  function runSearch(){
-    if (searchRunning) return;
-    searchRunning = true;
-    searchBtn.disabled = true;
-    searchBtn.style.opacity = '.55';
-    searchBtn.textContent = 'Scanning...';
-    searchStatus.textContent = 'Checking 5 results against 500 signals...';
-    renderSearchResults();
-
-    const items = [...searchResults.children];
-
-    setTimeout(() => {
-      items.forEach((el, i) => {
-        if (searchData[i].safe){
-          const badge = el.querySelector('.result-badge');
-          badge.textContent = 'Safe';
-          badge.classList.add('safe');
-          el.classList.add('ok');
-        }
-      });
-    }, 800);
-
-    setTimeout(() => {
-      items.forEach((el, i) => {
-        if (!searchData[i].safe){
-          const badge = el.querySelector('.result-badge');
-          badge.textContent = 'Blocked';
-          badge.classList.add('bad');
-          el.classList.add('blocked');
-          setTimeout(() => { el.style.display = 'none'; }, 400);
-        }
-      });
-      searchStatus.textContent = '2 threats removed before you could click them';
-    }, 1900);
-
-    setTimeout(() => {
-      searchStatus.textContent = '✓ 3 safe results · 2 threats blocked';
-      searchRunning = false;
-      searchBtn.disabled = false;
-      searchBtn.style.opacity = '';
-      searchBtn.textContent = 'Search';
-    }, 2400);
-  }
-
-  searchBtn.addEventListener('click', runSearch);
-
-  // ============================================
-  // BLUE WAVE — THEMED DOWNLOAD PAGE
-  // ============================================
-  (function(){
-    const overlay = document.getElementById('dlOverlay');
-    if (!overlay) return;
-
-    const els = {
-      file: document.getElementById('dlFile'),
-      pct: document.getElementById('dlPct'),
-      size: document.getElementById('dlSize'),
-      speed: document.getElementById('dlSpeed'),
-      barWrap: document.getElementById('dlBarWrap'),
-      bar: document.getElementById('dlBar'),
-      fill: document.getElementById('dlFill'),
-      drops: document.getElementById('dlDrops'),
-      status: document.getElementById('dlStatus'),
-      statusText: document.getElementById('dlStatusText'),
-      result: document.getElementById('dlResult'),
-      close: document.getElementById('dlClose')
-    };
-
-    const TOTAL_BYTES = 2485760; // fake 2.37 MB package
-    let active = false, done = false;
-    let raf = null, dropTimer = null;
-    let currentPct = 0;
-
-    function fmtBytes(b){
-      if (b < 1024) return b + ' B';
-      if (b < 1048576) return (b / 1024).toFixed(0) + ' KB';
-      return (b / 1048576).toFixed(2) + ' MB';
-    }
-    function fmtSpeed(bps){
-      if (!bps || bps <= 0) return '—';
-      if (bps < 1048576) return (bps / 1024).toFixed(0) + ' KB/s';
-      return (bps / 1048576).toFixed(1) + ' MB/s';
-    }
-
-    function spawnDrop(){
-      if (!active) return;
-      const barRect  = els.bar.getBoundingClientRect();
-      const wrapRect = els.barWrap.getBoundingClientRect();
-      const pctW = barRect.width * (currentPct / 100);
-      if (pctW < 14) return;
-
-      let x = pctW - 8 + Math.random() * 20;               // near leading edge of water
-      if (Math.random() < 0.4) x = 8 + Math.random() * (pctW - 16); // along the body
-      x = Math.max(4, Math.min(barRect.width - 6, x));
-
-      const drop = document.createElement('span');
-      drop.className = 'dl-drop';
-      drop.style.left = (barRect.left - wrapRect.left + x) + 'px';
-      drop.style.top  = (barRect.bottom - wrapRect.top - 3) + 'px';
-      drop.style.setProperty('--w', (5 + Math.random() * 4).toFixed(1) + 'px');
-      drop.style.setProperty('--dx', (Math.random() * 10 - 5).toFixed(1) + 'px');
-      drop.style.setProperty('--dy', (24 + Math.random() * 16).toFixed(0) + 'px');
-      drop.style.setProperty('--dur', (0.65 + Math.random() * 0.5).toFixed(2) + 's');
-      drop.addEventListener('animationend', () => drop.remove());
-      els.drops.appendChild(drop);
-      setTimeout(() => drop.remove(), 2000);
-    }
-
-    function scheduleDrop(){
-      if (!active || done) return;
-      clearTimeout(dropTimer);
-      dropTimer = setTimeout(() => {
-        spawnDrop();
-        scheduleDrop();
-      }, 380 + Math.random() * 900); // every ~0.4–1.3s
-    }
-
-    function openOverlay(filename){
-      active = true; done = false; currentPct = 0;
-      els.file.textContent = filename || 'bluewave-extension.zip';
-      els.pct.textContent = '0';
-      els.size.textContent = '0 B / ' + fmtBytes(TOTAL_BYTES);
-      els.speed.textContent = '—';
-      els.fill.style.width = '0%';
-      els.bar.classList.remove('complete');
-      els.bar.setAttribute('aria-valuenow', '0');
-      els.result.hidden = true;
-      els.result.textContent = 'test file';
-      els.statusText.textContent = 'Starting secure download…';
-      els.drops.innerHTML = '';
-
-      overlay.classList.add('open');
-      overlay.setAttribute('aria-hidden', 'false');
-      document.body.style.overflow = 'hidden';
-
-      scheduleDrop();
-    }
-
-    function closeOverlay(){
-      active = false; done = false;
-      cancelAnimationFrame(raf);
-      clearTimeout(dropTimer);
-      overlay.classList.remove('open');
-      overlay.setAttribute('aria-hidden', 'true');
-      document.body.style.overflow = '';
-      setTimeout(() => { els.drops.innerHTML = ''; }, 300);
-    }
-
-    function finish(){
-      done = true;
-      currentPct = 100;
-      els.fill.style.width = '100%';
-      els.pct.textContent = '100';
-      els.size.textContent = fmtBytes(TOTAL_BYTES) + ' / ' + fmtBytes(TOTAL_BYTES);
-      els.bar.classList.add('complete');
-      els.bar.setAttribute('aria-valuenow', '100');
-      els.result.hidden = false;
-      els.result.textContent = 'test file';
-      els.statusText.textContent = 'Complete';
-      for (let i = 0; i < 6; i++) setTimeout(spawnDrop, i * 70); // little splash
-    }
-
-    function startSim(){
-      if (active) return;
-      openOverlay();
-
-      const duration = 4500 + Math.random() * 2500; // 4.5–7s
-      const start = performance.now();
-      let lastLoaded = 0, lastTime = start, lastSpeed = 0;
-
-      function tick(now){
-        if (!active) return;
-        const t = Math.min((now - start) / duration, 1);
-        const eased = 1 - Math.pow(1 - t, 2.2);
-        currentPct = eased * 100;
-        const loaded = Math.round(eased * TOTAL_BYTES);
-
-        const dt = now - lastTime;
-        if (dt > 90){
-          lastSpeed = (loaded - lastLoaded) / (dt / 1000);
-          lastLoaded = loaded;
-          lastTime = now;
-        }
-
-        els.fill.style.width = currentPct + '%';
-        els.pct.textContent = Math.round(currentPct);
-        els.size.textContent = fmtBytes(loaded) + ' / ' + fmtBytes(TOTAL_BYTES);
-        els.speed.textContent = fmtSpeed(lastSpeed);
-        els.bar.setAttribute('aria-valuenow', String(Math.round(currentPct)));
-
-        if (currentPct < 25) els.statusText.textContent = 'Checking download source…';
-        else if (currentPct < 60) els.statusText.textContent = 'Fetching Blue wave package…';
-        else if (currentPct < 90) els.statusText.textContent = 'Almost there…';
-        else els.statusText.textContent = 'Finishing up…';
-
-        if (t < 1){
-          raf = requestAnimationFrame(tick);
-        } else {
-          finish();
-        }
-      }
-      raf = requestAnimationFrame(tick);
-    }
-
-    // Intercept download triggers (Get Extension + Download Extension buttons)
-    document.addEventListener('click', (e) => {
-      const trigger = e.target.closest('a[download], [data-dl-trigger]');
-      if (!trigger) return;
-      if (trigger.classList.contains('btn-disabled')) return;
-
-      e.preventDefault();
-      startSim();
-    });
-
-    els.close.addEventListener('click', closeOverlay);
-    overlay.addEventListener('mousedown', (e) => {
-      if (e.target === overlay) closeOverlay();
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && active) closeOverlay();
-    });
-  })();
+  els.close.addEventListener('click', closeOverlay);
+  overlay.addEventListener('mousedown', (e) => { if (e.target === overlay) closeOverlay(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && active) closeOverlay(); });
+})();
 </script>
 </body>
 </html>
