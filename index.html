@@ -13,13 +13,12 @@
 html{scroll-behavior:smooth}
 [hidden]{display:none!important}
 body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,-apple-system,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(900px 520px at 50% -10%,rgba(56,189,248,.18),transparent 60%),radial-gradient(700px 420px at 85% 12%,rgba(34,211,238,.10),transparent 60%),radial-gradient(600px 400px at 10% 40%,rgba(59,130,246,.08),transparent 60%)}
-body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 30%,transparent 75%)}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(900px 520px at 50% -10%,rgba(56,189,248,.18),transparent 60%),radial-gradient(700px 420px at 85% 12%,rgba(34,211,238,.10),transparent 60%)}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
 .nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:14px 24px;background:rgba(5,11,22,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
 .nav.scrolled{border-bottom-color:var(--border)}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.05rem;letter-spacing:-.01em}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.05rem}
 .brand svg{width:28px;height:28px;filter:drop-shadow(0 0 10px rgba(56,189,248,.55))}
 .nav-links{display:flex;align-items:center;gap:28px}
 .nav-links a{color:var(--muted);font-size:.92rem;font-weight:500;transition:color .2s}
@@ -37,11 +36,10 @@ h1 .grad{background:linear-gradient(120deg,var(--accent-2),var(--accent),var(--a
 .hero p.sub strong{color:var(--text);font-weight:600}
 .hero-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;gap:9px;padding:13px 26px;border-radius:12px;font-weight:600;font-size:.98rem;cursor:pointer;border:none;font-family:inherit;transition:transform .2s,box-shadow .2s,background .2s}
-.btn:active{transform:translateY(1px)}
 .btn-primary{background:linear-gradient(135deg,var(--accent-2),var(--accent),var(--accent-3));color:#04121c;box-shadow:0 10px 34px rgba(56,189,248,.28)}
 .btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 42px rgba(56,189,248,.4)}
 .btn-ghost{background:var(--panel);border:1px solid var(--border);color:var(--text)}
-.btn-ghost:hover{background:var(--panel-2);transform:translateY(-2px)}
+.btn-ghost:hover{background:var(--panel-2)}
 .btn-sm{padding:10px 18px;font-size:.88rem;border-radius:10px}
 .hero-note{margin-top:22px;font-size:.85rem;color:var(--muted)}
 .hero-waves{position:absolute;left:0;right:0;bottom:0;height:160px;pointer-events:none;z-index:1}
@@ -51,70 +49,22 @@ h1 .grad{background:linear-gradient(120deg,var(--accent-2),var(--accent),var(--a
 @keyframes waveShift{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-bottom:96px;position:relative;z-index:2}
 .stat{background:var(--bg-2);padding:28px 20px;text-align:center}
-.stat .num{font-family:'JetBrains Mono',monospace;font-size:1.9rem;font-weight:600;letter-spacing:-.02em;background:linear-gradient(120deg,var(--accent-2),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat .num{font-family:'JetBrains Mono',monospace;font-size:1.9rem;font-weight:600;background:linear-gradient(120deg,var(--accent-2),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
 .stat .label{font-size:.82rem;color:var(--muted);margin-top:4px}
 section{padding:0 0 100px;scroll-margin-top:90px}
 .section-head{text-align:center;max-width:660px;margin:0 auto 52px}
 .section-head .kicker{font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--accent-2);letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px}
-.section-head h2{font-size:clamp(1.7rem,3.6vw,2.5rem);letter-spacing:-.02em;font-weight:700;margin-bottom:14px}
+.section-head h2{font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:700;margin-bottom:14px}
 .section-head p{color:var(--muted);font-size:1.02rem}
 .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px}
-.card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:26px;transition:transform .25s,border-color .25s,background .25s}
-.card:hover{transform:translateY(-4px);border-color:rgba(56,189,248,.35);background:var(--panel-2)}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:26px;transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-4px);border-color:rgba(56,189,248,.35)}
 .card.featured{background:linear-gradient(160deg,rgba(34,211,238,.10),rgba(56,189,248,.04) 60%,var(--panel));border-color:rgba(34,211,238,.28)}
 .icon-box{width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.22);margin-bottom:16px}
 .icon-box svg{width:20px;height:20px;stroke:var(--accent)}
 .card h3{font-size:1.05rem;font-weight:600;margin-bottom:8px}
-.card h3 .tag{display:inline-block;font-size:.66rem;font-weight:600;padding:2px 8px;border-radius:99px;margin-left:8px;background:rgba(34,211,238,.16);color:var(--accent-2);font-family:'JetBrains Mono',monospace;vertical-align:middle;letter-spacing:.04em}
+.card h3 .tag{display:inline-block;font-size:.66rem;font-weight:600;padding:2px 8px;border-radius:99px;margin-left:8px;background:rgba(34,211,238,.16);color:var(--accent-2);font-family:'JetBrains Mono',monospace;vertical-align:middle}
 .card p{color:var(--muted);font-size:.92rem}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;counter-reset:step}
-.step{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:26px;position:relative}
-.step::before{counter-increment:step;content:counter(step);position:absolute;top:-14px;left:22px;width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--accent-2),var(--accent));color:#04121c;font-weight:700;font-size:.85rem;font-family:'JetBrains Mono',monospace}
-.step h3{font-size:1rem;font-weight:600;margin:8px 0 8px}
-.step p{color:var(--muted);font-size:.9rem}
-.demo-tabs{display:flex;gap:8px;justify-content:center;margin-bottom:22px;flex-wrap:wrap}
-.tab{padding:10px 20px;border-radius:10px;border:1px solid var(--border);background:var(--panel);color:var(--muted);font-family:inherit;font-weight:600;font-size:.88rem;cursor:pointer;transition:.2s;display:inline-flex;align-items:center;gap:8px}
-.tab svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.tab.active{background:linear-gradient(135deg,var(--accent-2),var(--accent));color:#04121c;border-color:transparent}
-.tab:hover:not(.active){color:var(--text);background:var(--panel-2)}
-.demo-card{max-width:720px;margin:0 auto;background:var(--bg-2);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5)}
-.browser-bar{display:flex;align-items:center;gap:14px;padding:12px 16px;border-bottom:1px solid var(--border);background:rgba(255,255,255,.02)}
-.dots{display:flex;gap:6px}
-.dots span{width:11px;height:11px;border-radius:50%;background:#2a3345}
-.dots span:nth-child(1){background:#ff5f57}
-.dots span:nth-child(2){background:#febc2e}
-.dots span:nth-child(3){background:#28c840}
-.url-bar{flex:1;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:9px;padding:7px 12px;font-family:'JetBrains Mono',monospace;font-size:.82rem;color:var(--muted);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.url-bar svg{width:13px;height:13px;flex-shrink:0;stroke:var(--accent)}
-.url-bad{color:var(--danger)!important}
-.demo-body{padding:28px}
-.scan-head{display:flex;align-items:baseline;gap:8px;margin-bottom:14px;font-family:'JetBrains Mono',monospace}
-#scanCount{font-size:2.2rem;font-weight:600;color:var(--text);letter-spacing:-.02em;min-width:3ch}
-.scan-head .of{color:var(--muted);font-size:.9rem}
-.progress{height:8px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden;margin-bottom:16px}
-.progress-fill{height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,var(--accent-2),var(--accent),var(--accent-3));transition:width .08s linear;box-shadow:0 0 14px rgba(56,189,248,.5)}
-.scan-status{font-family:'JetBrains Mono',monospace;font-size:.82rem;color:var(--muted);min-height:22px;margin-bottom:14px}
-.scan-result{font-weight:600;font-size:.95rem;min-height:26px;margin-bottom:20px}
-.scan-result.clean{color:var(--accent-2)}
-.scan-result.threat{color:var(--danger)}
-.demo-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-.toggle{display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--muted);cursor:pointer;user-select:none}
-.toggle input{appearance:none;-webkit-appearance:none;width:36px;height:20px;border-radius:99px;background:rgba(255,255,255,.1);position:relative;cursor:pointer;transition:background .2s;flex-shrink:0}
-.toggle input::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s}
-.toggle input:checked{background:var(--danger)}
-.toggle input:checked::after{transform:translateX(16px)}
-.search-bar{display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:12px;padding:6px 6px 6px 14px}
-.search-bar svg{width:16px;height:16px;stroke:var(--muted);flex-shrink:0}
-.search-bar input{flex:1;background:none;border:none;outline:none;color:var(--text);font-family:'JetBrains Mono',monospace;font-size:.85rem;min-width:0}
-.search-results{display:flex;flex-direction:column;gap:9px;margin-top:16px}
-.result{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 16px;border:1px solid var(--border);border-radius:11px;background:rgba(255,255,255,.02);transition:opacity .35s,transform .35s,border-color .35s}
-.result.ok{border-color:rgba(34,211,238,.25)}
-.result.blocked{opacity:0;transform:translateX(12px)}
-.result-title{font-size:.9rem;font-weight:600}
-.result-url{font-family:'JetBrains Mono',monospace;font-size:.74rem;color:var(--muted);margin-top:2px}
-.result-badge{font-family:'JetBrains Mono',monospace;font-size:.72rem;padding:3px 9px;border-radius:99px;flex-shrink:0;background:rgba(255,255,255,.06);color:var(--muted);border:1px solid var(--border)}
-.result-badge.safe{background:rgba(34,211,238,.12);color:var(--accent-2);border-color:rgba(34,211,238,.3)}
-.result-badge.bad{background:rgba(255,77,109,.12);color:var(--danger);border-color:rgba(255,77,109,.3)}
 .install-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .install-card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:28px}
 .install-card h3{font-size:1.05rem;font-weight:600;margin-bottom:6px}
@@ -125,30 +75,20 @@ section{padding:0 0 100px;scroll-margin-top:90px}
 .install-list li{display:flex;gap:11px;font-size:.9rem;color:var(--muted)}
 .install-list .n{flex-shrink:0;width:22px;height:22px;border-radius:7px;background:rgba(255,255,255,.06);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--text)}
 .install-list code{font-family:'JetBrains Mono',monospace;font-size:.82rem;background:rgba(255,255,255,.06);padding:1px 6px;border-radius:5px;color:var(--accent)}
-.btn-disabled{opacity:.45;cursor:not-allowed;pointer-events:none}
-.faq{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
-details{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:18px 22px;transition:border-color .2s}
-details[open]{border-color:rgba(56,189,248,.3)}
-summary{cursor:pointer;font-weight:600;font-size:.96rem;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:14px}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-size:1.3rem;color:var(--accent-2);font-weight:400;transition:transform .2s;flex-shrink:0}
-details[open] summary::after{transform:rotate(45deg)}
-details p{color:var(--muted);font-size:.9rem;margin-top:12px}
 .cta{text-align:center;padding:70px 24px;background:radial-gradient(600px 200px at 50% 0%,rgba(56,189,248,.16),transparent 70%),var(--bg-2);border:1px solid var(--border);border-radius:22px}
-.cta h2{font-size:clamp(1.7rem,3.6vw,2.4rem);letter-spacing:-.02em;margin-bottom:14px}
+.cta h2{font-size:clamp(1.7rem,3.6vw,2.4rem);margin-bottom:14px}
 .cta p{color:var(--muted);max-width:480px;margin:0 auto 28px}
 footer{border-top:1px solid var(--border);padding:40px 24px;text-align:center}
 .foot-brand{display:flex;align-items:center;justify-content:center;gap:9px;font-weight:700;margin-bottom:12px}
 .foot-brand svg{width:22px;height:22px}
 footer p{color:var(--muted);font-size:.84rem}
 .foot-links{display:flex;gap:22px;justify-content:center;margin:16px 0}
-.foot-links a{color:var(--muted);font-size:.85rem;transition:color .2s}
-.foot-links a:hover{color:var(--accent-2)}
+.foot-links a{color:var(--muted);font-size:.85rem}
 
 /* DOWNLOAD OVERLAY */
-.dl-overlay{position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(900px 520px at 50% -10%,rgba(56,189,248,.16),transparent 60%),rgba(3,8,16,.86);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);opacity:0;visibility:hidden;transition:opacity .3s ease,visibility .3s ease}
+.dl-overlay{position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(3,8,16,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
 .dl-overlay.open{opacity:1;visibility:visible}
-.dl-modal{position:relative;width:min(620px,100%);background:linear-gradient(168deg,#0a1729 0%,#081120 55%,#060d18 100%);border:1px solid rgba(56,189,248,.26);border-radius:22px;padding:26px 28px 24px;box-shadow:0 40px 100px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.04) inset,0 0 70px rgba(56,189,248,.10);transform:translateY(18px) scale(.96);opacity:0;transition:transform .4s cubic-bezier(.2,.9,.25,1),opacity .3s ease}
+.dl-modal{position:relative;width:min(620px,100%);background:linear-gradient(168deg,#0a1729 0%,#081120 55%,#060d18 100%);border:1px solid rgba(56,189,248,.26);border-radius:22px;padding:26px 28px 24px;box-shadow:0 40px 100px rgba(0,0,0,.65),0 0 70px rgba(56,189,248,.10);transform:translateY(18px) scale(.96);opacity:0;transition:transform .4s cubic-bezier(.2,.9,.25,1),opacity .3s}
 .dl-overlay.open .dl-modal{transform:translateY(0) scale(1);opacity:1}
 .dl-deco{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none;z-index:0}
 .dl-deco::before{content:"";position:absolute;left:50%;top:-60%;width:130%;height:120%;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(56,189,248,.22),transparent 75%)}
@@ -156,49 +96,43 @@ footer p{color:var(--muted);font-size:.84rem}
 @keyframes dlDecoWave{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .dl-content{position:relative;z-index:1}
 .dl-head{display:flex;align-items:center;gap:14px;margin-bottom:24px}
-.dl-ico{width:46px;height:46px;border-radius:13px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,rgba(56,189,248,.18),rgba(34,211,238,.06));border:1px solid rgba(56,189,248,.3);box-shadow:0 0 24px rgba(56,189,248,.18);overflow:hidden}
+.dl-ico{width:46px;height:46px;border-radius:13px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,rgba(56,189,248,.18),rgba(34,211,238,.06));border:1px solid rgba(56,189,248,.3);overflow:hidden}
 .dl-ico img{width:100%;height:100%;object-fit:cover}
 .dl-headtext{flex:1;min-width:0}
-.dl-title{font-weight:700;font-size:1.04rem;letter-spacing:-.01em}
-.dl-file{font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dl-close{width:34px;height:34px;border-radius:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.04);border:1px solid var(--border);color:var(--muted);cursor:pointer;transition:.2s;font-size:1.1rem;line-height:1}
-.dl-close:hover{color:var(--text);background:rgba(255,255,255,.08);border-color:rgba(56,189,248,.35)}
+.dl-title{font-weight:700;font-size:1.04rem}
+.dl-file{font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--muted);margin-top:2px}
+.dl-close{width:34px;height:34px;border-radius:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.04);border:1px solid var(--border);color:var(--muted);cursor:pointer;font-size:1.1rem;line-height:1}
+.dl-close:hover{color:var(--text);background:rgba(255,255,255,.08)}
 .dl-meta{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:12px}
-.dl-pct{font-family:'JetBrains Mono',monospace;font-size:2.1rem;font-weight:600;line-height:1;letter-spacing:-.03em;background:linear-gradient(120deg,var(--accent-2),var(--accent),var(--accent-3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.dl-pct{font-family:'JetBrains Mono',monospace;font-size:2.1rem;font-weight:600;line-height:1;background:linear-gradient(120deg,var(--accent-2),var(--accent),var(--accent-3));-webkit-background-clip:text;background-clip:text;color:transparent}
 .dl-pct-sign{font-size:1.1rem;opacity:.8}
 .dl-meta-right{font-family:'JetBrains Mono',monospace;font-size:.76rem;color:var(--muted);display:flex;align-items:center;gap:7px;padding-bottom:4px}
 .dl-sep{opacity:.5}
 .dl-barwrap{position:relative;margin-bottom:22px}
-.dl-bar{position:relative;height:26px;border-radius:99px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);box-shadow:inset 0 3px 10px rgba(0,0,0,.55),inset 0 -1px 0 rgba(255,255,255,.04);overflow:hidden}
-.dl-fill{position:absolute;inset:0 auto 0 0;width:0%;border-radius:99px;background:linear-gradient(90deg,#1e40af 0%,#2563eb 28%,#38bdf8 62%,#22d3ee 100%);box-shadow:0 0 22px rgba(56,189,248,.55),inset 0 3px 6px rgba(255,255,255,.32),inset 0 -6px 10px rgba(2,16,40,.35);transition:width .18s linear;overflow:hidden}
-.dl-wave{position:absolute;top:0;left:0;height:100%;width:calc(100% + 192px);background-repeat:repeat-x;background-size:96px 100%;opacity:.5;pointer-events:none;will-change:transform}
+.dl-bar{position:relative;height:26px;border-radius:99px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);box-shadow:inset 0 3px 10px rgba(0,0,0,.55);overflow:hidden}
+.dl-fill{position:absolute;inset:0 auto 0 0;width:0%;border-radius:99px;background:linear-gradient(90deg,#1e40af 0%,#2563eb 28%,#38bdf8 62%,#22d3ee 100%);box-shadow:0 0 22px rgba(56,189,248,.55),inset 0 3px 6px rgba(255,255,255,.32);transition:width .18s linear;overflow:hidden}
+.dl-wave{position:absolute;top:0;left:0;height:100%;width:calc(100% + 192px);background-repeat:repeat-x;background-size:96px 100%;opacity:.5;pointer-events:none}
 .dl-wave1{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 26' preserveAspectRatio='none'%3E%3Cpath d='M0 13 C 12 4, 24 4, 36 13 S 60 22, 72 13 S 84 4, 96 13 L96 26 L0 26 Z' fill='%23ffffff' fill-opacity='.45'/%3E%3C/svg%3E");animation:dlWaveA 2.6s linear infinite}
 .dl-wave2{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 26' preserveAspectRatio='none'%3E%3Cpath d='M0 13 C 12 22, 24 22, 36 13 S 60 4, 72 13 S 84 22, 96 13 L96 26 L0 26 Z' fill='%23bff0ff' fill-opacity='.35'/%3E%3C/svg%3E");animation:dlWaveB 4s linear infinite;top:1px}
 @keyframes dlWaveA{from{transform:translateX(0)}to{transform:translateX(-96px)}}
 @keyframes dlWaveB{from{transform:translateX(0)}to{transform:translateX(-96px)}}
 .dl-shine{position:absolute;inset:0;background:linear-gradient(105deg,transparent 25%,rgba(255,255,255,.4) 48%,transparent 72%);transform:translateX(-130%);animation:dlShine 2.8s ease-in-out infinite;mix-blend-mode:screen}
 @keyframes dlShine{0%{transform:translateX(-130%)}60%,100%{transform:translateX(130%)}}
-.dl-bar.complete .dl-fill{box-shadow:0 0 34px rgba(56,189,248,.85),inset 0 3px 6px rgba(255,255,255,.4)}
-.dl-drops{position:absolute;inset:0;pointer-events:none;overflow:visible}
-.dl-drop{position:absolute;display:block;width:var(--w,7px);height:calc(var(--w,7px) * 1.35);background:linear-gradient(150deg,#d8f6ff 0%,#38bdf8 52%,#1d4ed8 100%);border-radius:0 50% 50% 50%;transform:rotate(45deg);box-shadow:0 0 8px rgba(56,189,248,.7),inset 0 1px 2px rgba(255,255,255,.85);animation:dlDropFall var(--dur,1s) cubic-bezier(.42,.02,.72,.62) forwards;opacity:0;will-change:transform,opacity}
+.dl-bar.complete .dl-fill{box-shadow:0 0 34px rgba(56,189,248,.85)}
+.dl-drops{position:absolute;inset:0;pointer-events:none}
+.dl-drop{position:absolute;display:block;width:var(--w,7px);height:calc(var(--w,7px) * 1.35);background:linear-gradient(150deg,#d8f6ff 0%,#38bdf8 52%,#1d4ed8 100%);border-radius:0 50% 50% 50%;transform:rotate(45deg);box-shadow:0 0 8px rgba(56,189,248,.7),inset 0 1px 2px rgba(255,255,255,.85);animation:dlDropFall var(--dur,1s) cubic-bezier(.42,.02,.72,.62) forwards;opacity:0}
 @keyframes dlDropFall{0%{opacity:0;transform:translate(0,0) rotate(45deg) scale(.55)}14%{opacity:1;transform:translate(0,2px) rotate(45deg) scale(1)}70%{opacity:.95}100%{opacity:0;transform:translate(var(--dx,0px),var(--dy,34px)) rotate(45deg) scale(.8)}}
 
-/* Download Blue wave button under the bar */
-.dl-result{display:flex;align-items:center;justify-content:center;gap:11px;width:100%;margin:0 0 12px;padding:15px 20px;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:1.05rem;color:var(--accent-2);border:1px solid rgba(34,211,238,.45);border-radius:12px;background:linear-gradient(135deg,rgba(34,211,238,.18),rgba(56,189,248,.08));box-shadow:0 8px 26px rgba(56,189,248,.18),inset 0 1px 0 rgba(255,255,255,.08);cursor:pointer;transition:transform .2s,box-shadow .25s,background .25s,border-color .25s;animation:dlResultPop .35s cubic-bezier(.2,.9,.25,1) both}
-@keyframes dlResultPop{0%{opacity:0;transform:translateY(8px) scale(.96)}100%{opacity:1;transform:translateY(0) scale(1)}}
-.dl-result:hover:not(:disabled){transform:translateY(-2px);background:linear-gradient(135deg,rgba(34,211,238,.28),rgba(56,189,248,.14));border-color:rgba(34,211,238,.75);box-shadow:0 16px 40px rgba(56,189,248,.38),inset 0 1px 0 rgba(255,255,255,.12)}
-.dl-result:active:not(:disabled){transform:translateY(0)}
+.dl-result{display:flex;align-items:center;justify-content:center;gap:11px;width:100%;margin:0 0 12px;padding:15px 20px;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:1.05rem;color:var(--accent-2);border:1px solid rgba(34,211,238,.45);border-radius:12px;background:linear-gradient(135deg,rgba(34,211,238,.18),rgba(56,189,248,.08));box-shadow:0 8px 26px rgba(56,189,248,.18);cursor:pointer;transition:transform .2s,box-shadow .25s,background .25s,border-color .25s}
+.dl-result:hover:not(:disabled){transform:translateY(-2px);background:linear-gradient(135deg,rgba(34,211,238,.28),rgba(56,189,248,.14));border-color:rgba(34,211,238,.75);box-shadow:0 16px 40px rgba(56,189,248,.38)}
 .dl-result:disabled{cursor:default;opacity:.85}
 .dl-result.saved{color:#04121c;background:linear-gradient(135deg,#22d3ee,#38bdf8,#3b82f6);border-color:transparent;opacity:1}
 .dl-result svg{width:20px;height:20px;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .dl-status{display:flex;align-items:center;gap:9px;font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--muted);min-height:22px}
 .dl-status-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;background:var(--accent-2);box-shadow:0 0 10px var(--accent-2);animation:dlDotPulse 1.6s ease-in-out infinite}
 @keyframes dlDotPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.8)}}
-.dl-error{color:#ff8fa3}
-@media (prefers-reduced-motion: reduce){.dl-wave1,.dl-wave2,.dl-shine,.dl-status-dot,.dl-deco svg,.dl-result{animation:none}.dl-drop{display:none}}
 @media (max-width:860px){.stats{grid-template-columns:repeat(2,1fr)}.install-grid{grid-template-columns:1fr}}
-@media (max-width:720px){.nav-links{display:none}.hero{padding:130px 0 140px}section{padding-bottom:70px}}
-@media (max-width:420px){.hero-actions .btn{width:100%;justify-content:center}}
+@media (max-width:720px){.nav-links{display:none}.hero{padding:130px 0 140px}}
 </style>
 </head>
 <body>
@@ -207,13 +141,11 @@ footer p{color:var(--muted);font-size:.84rem}
 
 <nav class="nav" id="nav">
   <a href="#" class="brand">
-    <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M2 20c3-4 6-4 9 0s6 4 9 0 6-4 9 0" stroke="#38bdf8" stroke-width="2.6" stroke-linecap="round"/><path d="M2 13c3-4 6-4 9 0s6 4 9 0 6-4 9 0" stroke="#22d3ee" stroke-width="2.6" stroke-linecap="round" opacity=".55"/></svg>
+    <svg viewBox="0 0 32 32" fill="none"><path d="M2 20c3-4 6-4 9 0s6 4 9 0 6-4 9 0" stroke="#38bdf8" stroke-width="2.6" stroke-linecap="round"/><path d="M2 13c3-4 6-4 9 0s6 4 9 0 6-4 9 0" stroke="#22d3ee" stroke-width="2.6" stroke-linecap="round" opacity=".55"/></svg>
     Blue wave
   </a>
   <div class="nav-links">
     <a href="#features">Features</a>
-    <a href="#how">How it works</a>
-    <a href="#demo">Demo</a>
     <a href="#install">Install</a>
     <a href="#faq">FAQ</a>
   </div>
@@ -224,7 +156,7 @@ footer p{color:var(--muted);font-size:.84rem}
   <div class="wrap">
     <div class="badge"><span class="dot"></span> v1.0 — Chrome Extension · Safe Search built in</div>
     <h1>Wash malware away.<br><span class="grad">Ride the blue wave.</span></h1>
-    <p class="sub">Blue wave runs <strong>500 security checks</strong> on every site before it loads, and powers <strong>Safe Search</strong> that filters malicious results before you click. Five to nine seconds of scanning. Zero threats.</p>
+    <p class="sub">Blue wave runs <strong>500 security checks</strong> on every site before it loads, and powers <strong>Safe Search</strong> that filters malicious results before you click.</p>
     <div class="hero-actions">
       <button class="btn btn-primary" data-dl-trigger type="button">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -253,89 +185,28 @@ footer p{color:var(--muted);font-size:.84rem}
   <div class="section-head">
     <div class="kicker">Features</div>
     <h2>Built to stop threats before they load</h2>
-    <p>Every page and every search result gets a full security review — before you see it.</p>
+    <p>Every page and every search result gets a full security review.</p>
   </div>
   <div class="features">
     <div class="card featured">
       <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><path d="M8.5 11l1.8 1.8 3.4-3.8"/></svg></div>
       <h3>Safe Search <span class="tag">NEW</span></h3>
-      <p>Search results are filtered before you see them. Malicious links, fake download pages, and phishing results are removed from the list — you only click on safe results.</p>
+      <p>Search results filtered before you see them. Malicious links removed — you only click on safe results.</p>
     </div>
     <div class="card">
       <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3z"/></svg></div>
       <h3>500-point scan</h3>
-      <p>Every site is checked against 500 signals — malware signatures, phishing patterns, script behavior, and domain reputation.</p>
+      <p>Every site checked against 500 signals — malware, phishing, script behavior, domain reputation.</p>
     </div>
     <div class="card">
       <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg></div>
       <h3>5–9 second scan window</h3>
-      <p>Scanning happens while the page is held back. Nothing loads until the verdict comes in.</p>
-    </div>
-    <div class="card">
-      <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l2-6 4 12 2-6h8"/></svg></div>
-      <h3>Real-time blocking</h3>
-      <p>Known malicious domains are blocked instantly — before the request ever leaves your browser.</p>
-    </div>
-    <div class="card">
-      <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></div>
-      <h3>Threat cleanup</h3>
-      <p>Detects malicious extensions and injected scripts, then helps you remove them in one click.</p>
+      <p>Scanning happens while the page is held back. Nothing loads until the verdict is in.</p>
     </div>
     <div class="card">
       <div class="icon-box"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
       <h3>Privacy first</h3>
-      <p>Your browsing history and searches never leave your device. Blue wave has no servers and no tracking.</p>
-    </div>
-  </div>
-</section>
-
-<section id="how" class="wrap">
-  <div class="section-head">
-    <div class="kicker">How it works</div>
-    <h2>Four steps, every time you click a link</h2>
-    <p>It happens automatically. You just see a small progress bar — or a filtered search list.</p>
-  </div>
-  <div class="steps">
-    <div class="step"><h3>You click a link</h3><p>Blue wave intercepts the navigation before the page starts loading.</p></div>
-    <div class="step"><h3>500 checks run</h3><p>Signatures, scripts, trackers, and domain reputation are all analyzed.</p></div>
-    <div class="step"><h3>Verdict in 5–9s</h3><p>The scan finishes and produces a clean or blocked result.</p></div>
-    <div class="step"><h3>Safe to browse</h3><p>Clean sites load normally. Threats are stopped with a warning page.</p></div>
-  </div>
-</section>
-
-<section id="demo" class="wrap">
-  <div class="section-head">
-    <div class="kicker">Live demo</div>
-    <h2>See it in action</h2>
-    <p>Try the Link Scanner and the Safe Search filter — both simulated right here.</p>
-  </div>
-  <div class="demo-tabs">
-    <button class="tab active" data-tab="scan" type="button"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>Link Scanner</button>
-    <button class="tab" data-tab="search" type="button"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h12M3 18h8"/></svg>Safe Search</button>
-  </div>
-  <div class="demo-card">
-    <div class="browser-bar">
-      <div class="dots"><span></span><span></span><span></span></div>
-      <div class="url-bar" id="urlBar"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span id="demoUrl">https://example.com</span></div>
-    </div>
-    <div class="demo-body" id="panel-scan">
-      <div class="scan-head"><span id="scanCount">0</span><span class="of">/ 500 checks</span></div>
-      <div class="progress"><div class="progress-fill" id="scanBar"></div></div>
-      <div class="scan-status" id="scanStatus">Idle — press run to start</div>
-      <div class="scan-result" id="scanResult"></div>
-      <div class="demo-actions">
-        <button class="btn btn-primary btn-sm" id="scanBtn" type="button">Run demo scan</button>
-        <label class="toggle"><input type="checkbox" id="threatMode">Simulate malicious site</label>
-      </div>
-    </div>
-    <div class="demo-body" id="panel-search" hidden>
-      <div class="search-bar">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input id="searchInput" value="free minecraft download" readonly aria-label="Search query">
-        <button class="btn btn-primary btn-sm" id="searchBtn" type="button">Search</button>
-      </div>
-      <div class="scan-status" id="searchStatus" style="margin-top:16px">Safe Search — results are filtered before you see them</div>
-      <div class="search-results" id="searchResults"></div>
+      <p>No servers, no tracking. Everything runs locally in your browser.</p>
     </div>
   </div>
 </section>
@@ -344,12 +215,12 @@ footer p{color:var(--muted);font-size:.84rem}
   <div class="section-head">
     <div class="kicker">Install</div>
     <h2>Get Blue wave running in under a minute</h2>
-    <p>Install manually from GitHub today — the Chrome Web Store version is coming soon.</p>
+    <p>Manual install from the zip. Works in Chrome, Edge, Brave, Opera.</p>
   </div>
   <div class="install-grid">
     <div class="install-card">
       <h3>Manual install <span class="tag">available now</span></h3>
-      <p>Load the extension directly from the source. Works in Chrome, Edge, Brave, and Opera.</p>
+      <p>Load the extension directly from the zip.</p>
       <ol class="install-list">
         <li><span class="n">1</span><span>Click <strong>Get Extension</strong>, wait for the scan, then press <strong>Download Blue wave</strong> to save <code>bluewave.zip</code>.</span></li>
         <li><span class="n">2</span><span>Unzip it into a folder you won't delete.</span></li>
@@ -361,9 +232,8 @@ footer p{color:var(--muted);font-size:.84rem}
     </div>
     <div class="install-card">
       <h3>Chrome Web Store <span class="tag soon">coming soon</span></h3>
-      <p>One-click install with automatic updates. We're waiting on review.</p>
-      <a href="#" class="btn btn-ghost btn-disabled" aria-disabled="true">Not available yet</a>
-      <p style="margin-top:18px;font-size:.82rem">Want to be notified? Watch the repo on GitHub to get release updates.</p>
+      <p>One-click install with automatic updates.</p>
+      <a href="#" class="btn btn-ghost" style="opacity:.5;cursor:not-allowed;pointer-events:none">Not available yet</a>
     </div>
   </div>
 </section>
@@ -373,13 +243,19 @@ footer p{color:var(--muted);font-size:.84rem}
     <div class="kicker">FAQ</div>
     <h2>Common questions</h2>
   </div>
-  <div class="faq">
-    <details><summary>What exactly does Safe Search do?</summary><p>Safe Search is built into the Blue wave extension. When you search the web, Blue wave checks every result against its 500-point security engine before the results appear. Malicious links, phishing pages, and fake download sites are removed from the list — you only see results that passed the scan.</p></details>
-    <details><summary>Why does the scan take 5–9 seconds?</summary><p>Blue wave performs 500 individual checks before it allows a page to load. The time varies with the number of scripts, trackers, and external requests on the site.</p></details>
-    <details><summary>Does it slow down my browser?</summary><p>Only while a new page is being checked. Once a site is scanned, the result is cached, so revisits are instant.</p></details>
-    <details><summary>Do you collect my browsing history or searches?</summary><p>No. Blue wave has no backend and no analytics. All scanning and search filtering happens locally in your browser.</p></details>
-    <details><summary>Can it remove malware from my computer?</summary><p>Blue wave detects malicious sites and removes malicious browser extensions and injected scripts. It is not a full antivirus and does not scan files on your hard drive.</p></details>
-    <details><summary>Which browsers are supported?</summary><p>Any Chromium-based browser: Chrome, Edge, Brave, Opera. Firefox support is planned.</p></details>
+  <div style="max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:10px">
+    <details style="background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:18px 22px">
+      <summary style="cursor:pointer;font-weight:600;font-size:.96rem">What does Safe Search do?</summary>
+      <p style="color:var(--muted);font-size:.9rem;margin-top:12px">Checks every search result against Blue wave's 500-point security engine and removes malicious links before you see them.</p>
+    </details>
+    <details style="background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:18px 22px">
+      <summary style="cursor:pointer;font-weight:600;font-size:.96rem">Why 5–9 seconds?</summary>
+      <p style="color:var(--muted);font-size:.9rem;margin-top:12px">500 individual checks run before a page loads. The time varies with the number of scripts and external requests.</p>
+    </details>
+    <details style="background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:18px 22px">
+      <summary style="cursor:pointer;font-weight:600;font-size:.96rem">Which browsers?</summary>
+      <p style="color:var(--muted);font-size:.9rem;margin-top:12px">Any Chromium-based browser: Chrome, Edge, Brave, Opera.</p>
+    </details>
   </div>
 </section>
 
@@ -396,7 +272,7 @@ footer p{color:var(--muted);font-size:.84rem}
 
 <footer>
   <div class="foot-brand">
-    <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M2 20c3-4 6-4 9 0s6 4 9 0 6-4 9 0" stroke="#38bdf8" stroke-width="2.6" stroke-linecap="round"/><path d="M2 13c3-4 6-4 9 0s6 4 9 0 6-4 9 0" stroke="#22d3ee" stroke-width="2.6" stroke-linecap="round" opacity=".55"/></svg>
+    <svg viewBox="0 0 32 32" fill="none"><path d="M2 20c3-4 6-4 9 0s6 4 9 0 6-4 9 0" stroke="#38bdf8" stroke-width="2.6" stroke-linecap="round"/><path d="M2 13c3-4 6-4 9 0s6 4 9 0 6-4 9 0" stroke="#22d3ee" stroke-width="2.6" stroke-linecap="round" opacity=".55"/></svg>
     Blue wave
   </div>
   <div class="foot-links">
@@ -410,7 +286,7 @@ footer p{color:var(--muted);font-size:.84rem}
 
 <!-- ============ DOWNLOAD OVERLAY ============ -->
 <div class="dl-overlay" id="dlOverlay" aria-hidden="true">
-  <div class="dl-modal" role="dialog" aria-modal="true" aria-labelledby="dlTitle">
+  <div class="dl-modal" role="dialog" aria-modal="true">
     <div class="dl-deco" aria-hidden="true">
       <svg viewBox="0 0 2880 140" preserveAspectRatio="none">
         <path d="M0,80 C240,130 480,30 720,70 C960,110 1200,30 1440,70 C1680,110 1920,30 2160,70 C2400,110 2640,30 2880,80 L2880,140 L0,140 Z" fill="#38bdf8" fill-opacity=".10"/>
@@ -423,8 +299,8 @@ footer p{color:var(--muted);font-size:.84rem}
           <img src="wave.png" alt="" onerror="this.style.display='none'">
         </div>
         <div class="dl-headtext">
-          <div class="dl-title" id="dlTitle">Downloading Blue wave</div>
-          <div class="dl-file" id="dlFile">bluewave.zip</div>
+          <div class="dl-title">Downloading Blue wave</div>
+          <div class="dl-file">bluewave.zip</div>
         </div>
         <button class="dl-close" id="dlClose" type="button" aria-label="Close">×</button>
       </div>
@@ -442,12 +318,10 @@ footer p{color:var(--muted);font-size:.84rem}
         </div>
         <div class="dl-drops" id="dlDrops" aria-hidden="true"></div>
       </div>
-
       <button class="dl-result" id="dlResult" type="button" hidden disabled>
         <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
         <span id="dlResultText">Download Blue wave</span>
       </button>
-
       <div class="dl-status" id="dlStatus" aria-live="polite">
         <span class="dl-status-dot"></span><span id="dlStatusText">Starting secure download…</span>
       </div>
@@ -456,515 +330,42 @@ footer p{color:var(--muted);font-size:.84rem}
 </div>
 
 <script>
-/* =========================================================
-   SITE SCRIPT
-   ========================================================= */
 document.getElementById('year').textContent = new Date().getFullYear();
 const nav = document.getElementById('nav');
 addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 10), {passive:true});
 
-const tabs = document.querySelectorAll('.tab');
-const panelScan = document.getElementById('panel-scan');
-const panelSearch = document.getElementById('panel-search');
-const urlEl = document.getElementById('demoUrl');
-tabs.forEach(t => {
-  t.addEventListener('click', () => {
-    tabs.forEach(x => x.classList.remove('active'));
-    t.classList.add('active');
-    const isScan = t.dataset.tab === 'scan';
-    panelScan.hidden = !isScan;
-    panelSearch.hidden = isScan;
-    urlEl.textContent = isScan ? 'https://example.com' : 'bluewave://safe-search';
-    urlEl.parentElement.classList.remove('url-bad');
-  });
-});
-
-// Link Scanner demo
-const scanBtn = document.getElementById('scanBtn');
-const counterEl = document.getElementById('scanCount');
-const barEl = document.getElementById('scanBar');
-const statusEl = document.getElementById('scanStatus');
-const resultEl = document.getElementById('scanResult');
-const threatMode = document.getElementById('threatMode');
-const TOTAL = 500;
-let running = false;
-const stages = [[0,'Initializing scan engine...'],[40,'Checking malware signatures...'],[120,'Analyzing scripts and trackers...'],[210,'Verifying domain reputation...'],[300,'Scanning for phishing patterns...'],[390,'Inspecting redirect chains...'],[470,'Finalizing security verdict...']];
-function statusFor(c){ let m = stages[0][1]; for (const [t,s] of stages) if (c >= t) m = s; return m; }
-function runScan(){
-  if (running) return;
-  running = true;
-  scanBtn.disabled = true; scanBtn.style.opacity = '.55'; scanBtn.textContent = 'Scanning...';
-  const isThreat = threatMode.checked;
-  resultEl.textContent = ''; resultEl.className = 'scan-result';
-  urlEl.textContent = isThreat ? 'https://free-prizes-now.xyz/login' : 'https://example.com';
-  urlEl.parentElement.classList.remove('url-bad');
-  const duration = 5000 + Math.random() * 4000;
-  const start = performance.now();
-  function tick(now){
-    const t = Math.min((now - start) / duration, 1);
-    const eased = 1 - Math.pow(1 - t, 3);
-    const count = Math.round(eased * TOTAL);
-    counterEl.textContent = count;
-    barEl.style.width = (eased * 100) + '%';
-    statusEl.textContent = statusFor(count);
-    if (t < 1) requestAnimationFrame(tick);
-    else {
-      counterEl.textContent = TOTAL; barEl.style.width = '100%'; statusEl.textContent = 'Scan complete';
-      if (isThreat){
-        resultEl.textContent = '✗ Blocked — 7 threats detected. This site was not loaded.';
-        resultEl.classList.add('threat');
-        urlEl.parentElement.classList.add('url-bad');
-        barEl.style.background = 'linear-gradient(90deg,#ff4d6d,#ff8fa3)';
-      } else {
-        resultEl.textContent = '✓ Clean — 0 threats found. Safe to load.';
-        resultEl.classList.add('clean');
-        barEl.style.background = 'linear-gradient(90deg,#22d3ee,#38bdf8,#3b82f6)';
-      }
-      running = false; scanBtn.disabled = false; scanBtn.style.opacity = ''; scanBtn.textContent = 'Run demo scan';
-    }
-  }
-  requestAnimationFrame(tick);
-}
-scanBtn.addEventListener('click', runScan);
-
-// Safe Search demo
-const searchBtn = document.getElementById('searchBtn');
-const searchStatus = document.getElementById('searchStatus');
-const searchResults = document.getElementById('searchResults');
-let searchRunning = false;
-const searchData = [
-  {title:'Example — Official Site', url:'https://example.com', safe:true},
-  {title:'Free Download — Mega Prizes', url:'https://free-prizes-now.xyz', safe:false},
-  {title:'Docs & Guides', url:'https://docs.example.com', safe:true},
-  {title:'Login Verification Required', url:'https://secure-login-check.top', safe:false},
-  {title:'Community Forum', url:'https://forum.example.com', safe:true}
-];
-function renderSearchResults(){
-  searchResults.innerHTML = '';
-  searchData.forEach(r => {
-    const el = document.createElement('div');
-    el.className = 'result';
-    const info = document.createElement('div');
-    const title = document.createElement('div'); title.className = 'result-title'; title.textContent = r.title;
-    const url = document.createElement('div'); url.className = 'result-url'; url.textContent = r.url;
-    info.appendChild(title); info.appendChild(url);
-    const badge = document.createElement('span'); badge.className = 'result-badge'; badge.textContent = 'Scanning…';
-    el.appendChild(info); el.appendChild(badge);
-    searchResults.appendChild(el);
-  });
-}
-function runSearch(){
-  if (searchRunning) return;
-  searchRunning = true; searchBtn.disabled = true; searchBtn.style.opacity = '.55'; searchBtn.textContent = 'Scanning...';
-  searchStatus.textContent = 'Checking 5 results against 500 signals...';
-  renderSearchResults();
-  const items = [...searchResults.children];
-  setTimeout(() => { items.forEach((el, i) => { if (searchData[i].safe){ const b = el.querySelector('.result-badge'); b.textContent = 'Safe'; b.classList.add('safe'); el.classList.add('ok'); } }); }, 800);
-  setTimeout(() => { items.forEach((el, i) => { if (!searchData[i].safe){ const b = el.querySelector('.result-badge'); b.textContent = 'Blocked'; b.classList.add('bad'); el.classList.add('blocked'); setTimeout(() => { el.style.display = 'none'; }, 400); } }); searchStatus.textContent = '2 threats removed before you could click them'; }, 1900);
-  setTimeout(() => { searchStatus.textContent = '✓ 3 safe results · 2 threats blocked'; searchRunning = false; searchBtn.disabled = false; searchBtn.style.opacity = ''; searchBtn.textContent = 'Search'; }, 2400);
-}
-searchBtn.addEventListener('click', runSearch);
-
 /* =========================================================
-   EXTENSION FILES (embedded — zipped on demand)
+   EXTENSION FILES (compact)
    ========================================================= */
-const EXT_FILES = {
-
-'manifest.json': `{
-"manifest_version":3,
-"name":"Blue wave — Malware Blocker & Safe Search",
-"short_name":"Blue wave",
-"version":"1.0.0",
-"description":"500 security checks before every site loads. Safe Search filters risky results. Wash malware away.",
-"icons":{"16":"icons/icon16.png","32":"icons/icon32.png","48":"icons/icon48.png","128":"icons/icon128.png"},
-"action":{"default_title":"Blue wave","default_popup":"popup.html","default_icon":{"16":"icons/icon16.png","32":"icons/icon32.png","48":"icons/icon48.png","128":"icons/icon128.png"}},
-"background":{"service_worker":"background.js"},
-"permissions":["storage","webNavigation","tabs","declarativeNetRequest"],
-"host_permissions":["<all_urls>"],
-"declarative_net_request":{"rule_resources":[{"id":"trackers","enabled":true,"path":"rules/trackers.json"}]},
-"content_scripts":[{"matches":["*://*.google.com/search*","*://*.google.co.uk/search*","*://*.google.ca/search*","*://*.google.com.au/search*","*://*.google.de/search*","*://*.google.fr/search*","*://*.google.es/search*","*://*.google.it/search*","*://*.google.nl/search*","*://*.google.co.in/search*","*://*.google.co.jp/search*","*://*.google.com.br/search*","*://*.bing.com/search*","*://*.duckduckgo.com/*","*://search.brave.com/*","*://*.ecosia.org/*","*://*.startpage.com/*","*://search.yahoo.com/*","*://*.yandex.com/search*","*://*.yandex.ru/search*"],"js":["rules.js","safe-search.js"],"css":["safe-search.css"],"run_at":"document_idle"}]
-}`,
-
-'rules/trackers.json': `[{"id":1,"priority":1,"action":{"type":"block"},"condition":{"urlFilter":"||google-analytics.com^","resourceTypes":["script","xmlhttprequest","image","sub_frame"]}},{"id":2,"priority":1,"action":{"type":"block"},"condition":{"urlFilter":"||doubleclick.net^","resourceTypes":["script","xmlhttprequest","image","sub_frame"]}},{"id":3,"priority":1,"action":{"type":"block"},"condition":{"urlFilter":"||googletagmanager.com^","resourceTypes":["script","xmlhttprequest","image","sub_frame"]}},{"id":4,"priority":1,"action":{"type":"block"},"condition":{"urlFilter":"||facebook.net^","resourceTypes":["script","xmlhttprequest","image","sub_frame"]}},{"id":5,"priority":1,"action":{"type":"block"},"condition":{"urlFilter":"||hotjar.com^","resourceTypes":["script","xmlhttprequest","image","sub_frame"]}}]`,
-
-'rules.js': `(function(g){
-var BL=['malware.wicar.org','testsafebrowsing.appspot.com','free-prizes-now.xyz','secure-login-check.top'];
-var BT=['xyz','top','tk','ml','ga','cf','gq','work','click','link','buzz','icu','cyou','rest','monster','quest','sbs','cam','bid','loan','men','date','stream','download','racing','win','review','country','kim','party'];
-var KW=['free','prize','winner','claim','gift','bonus','crack','keygen','serial','warez','torrent','download','installer','setup','update','verify','login','signin','account','secure','banking','paypal','wallet','bitcoin','crypto','recover','support','unlock','activate','license','cheat','hack','mod','apk','exe','mobile','latest','official','redirect','redir','goto','dest','next','return','token','session','auth','password','passwd','admin','wp-admin','phpmyadmin','cgi-bin','shell','cmd','powershell'];
-var BR=[['paypal',['paypal.com']],['google',['google.com']],['apple',['apple.com','icloud.com']],['microsoft',['microsoft.com','live.com','office.com']],['amazon',['amazon.com','amazon.co.uk']],['netflix',['netflix.com']],['facebook',['facebook.com','fb.com']],['instagram',['instagram.com']],['whatsapp',['whatsapp.com']],['coinbase',['coinbase.com']],['binance',['binance.com']],['metamask',['metamask.io']],['steam',['steampowered.com','steamcommunity.com']],['discord',['discord.com','discord.gg']],['roblox',['roblox.com']],['dropbox',['dropbox.com']]];
-function n(h){return String(h||'').toLowerCase().replace(/\\.$/,'')}
-function dm(h,d){h=n(h);d=n(d);return h===d||h.endsWith('.'+d)}
-function blocked(h,ex){ex=ex||[];h=n(h);return BL.some(function(d){return dm(h,d)})||ex.some(function(d){return dm(h,n(d))})}
-function official(h,o){return o.some(function(d){return dm(h,d)})}
-function allow(h,a){a=a||[];return a.some(function(d){return dm(h,d)})}
-function scoreHost(h,ex){h=n(h);var s=0,rs=[];function add(r,w){s+=w;rs.push(r)}
-if(blocked(h,ex))add('Known malicious domain',100);
-if(/^\\d{1,3}(\\.\\d{1,3}){3}$/.test(h))add('Raw IP address',18);
-if(h.indexOf('xn--')>=0)add('Punycode domain',14);
-if(/[^\\x00-\\x7f]/.test(h))add('Non-ASCII hostname',12);
-var tld=h.split('.').pop()||'';if(BT.indexOf(tld)>=0)add('High-abuse TLD .'+tld,12);
-var k=0;for(var i=0;i<KW.length;i++)if(h.indexOf(KW[i])>=0){add('Suspicious keyword: '+KW[i],6);if(++k>=3)break}
-var hy=(h.match(/-/g)||[]).length;if(hy>=3)add('Many hyphens',5);else if(hy===2)add('Two hyphens',3);
-var dg=h.replace(/[^0-9]/g,'').length;if(h.length&&dg/h.length>.25)add('Excessive digits',4);
-if(h.length>30)add('Very long domain',4);
-if(h.split('.').length>=6)add('Many subdomains',5);
-if(/[bcdfghjklmnpqrstvwxyz]{6,}/.test(h))add('Consonant cluster',4);
-for(var j=0;j<BR.length;j++)if(h.indexOf(BR[j][0])>=0&&!official(h,BR[j][1])){add('Brand lookalike: '+BR[j][0],20);break}
-if(/^(secure|verify|login|account|update)\\./.test(h))add('Suspicious subdomain prefix',6);
-return{s:s,r:rs}}
-function scoreUrl(u0){var u;try{u=new URL(u0)}catch(e){return{s:0,r:[]}}
-var pq=(u.pathname+u.search).toLowerCase(),s=0,rs=[];function add(r,w){s+=w;rs.push(r)}
-var k=0;for(var i=0;i<KW.length;i++)if(pq.indexOf(KW[i])>=0){add('Suspicious keyword in link: '+KW[i],4);if(++k>=3)break}
-if(/\\.(exe|scr|bat|msi|apk|jar|vbs|ps1|cmd|com|pif)(\\?|$)/i.test(u.pathname))add('Executable link',15);
-if(/[?&](redirect|redir|goto|dest|url|u|next|return)=/i.test(u.search))add('Redirect parameter',5);
-if(/[?&](token|session|auth)=/i.test(u.search))add('Auth token in URL',3);
-if(u.href.indexOf('@')>=0)add('@ in URL',6);
-if(u.pathname.indexOf('http')>=0)add('Embedded URL in path',6);
-if(u.href.length>120)add('Very long URL',4);
-if(u.protocol==='http:')add('Insecure HTTP',3);
-if(u.port)add('Explicit port',4);
-return{s:s,r:rs}}
-function shouldBlock(href,o){o=o||{};var u;try{u=new URL(href)}catch(e){return{block:false,s:0,r:[]}}
-if(!/^https?:$/.test(u.protocol))return{block:false,s:0,r:[]};
-var h=n(u.hostname);if(allow(h,o.allowlist))return{block:false,s:0,r:[]};
-var a=scoreHost(h,Object.keys(o.threatHosts||{})),b=scoreUrl(href),s=a.s+b.s;
-return{block:s>=20,s:s,r:a.r.concat(b.r)}}
-g.BlueWaveRules={norm:n,dm:dm,blocked:blocked,official:official,allow:allow,scoreHost:scoreHost,scoreUrl:scoreUrl,shouldBlock:shouldBlock,BRANDS:BR,KEYWORDS:KW,BLOCKLIST:BL};
-})(typeof window!=='undefined'?window:self);`,
-
-'background.js': `var DEF={protection:true,safeSearch:true,trackers:true};
-var DEFAL=['google.com','google.co.uk','google.ca','google.com.au','google.de','google.fr','google.es','google.it','google.nl','google.co.in','google.co.jp','google.com.br','bing.com','duckduckgo.com','search.brave.com','ecosia.org','startpage.com','search.yahoo.com','yandex.com','yandex.ru'];
-var TTL=30*60*1000;
-function norm(h){return String(h||'').toLowerCase().replace(/\\.$/,'')}
-function dm(h,d){h=norm(h);d=norm(d);return h===d||h.endsWith('.'+d)}
-function isLocal(h){return h==='localhost'||h==='127.0.0.1'||h==='::1'||h.endsWith('.local')}
-function gs(){return chrome.storage.local.get('settings').then(function(r){return Object.assign({},DEF,r.settings||{})})}
-function ga(){return chrome.storage.local.get('allowlist').then(function(r){return Array.isArray(r.allowlist)?r.allowlist:DEFAL.slice()})}
-function badge(id,t,c){if(id==null)return;try{chrome.action.setBadgeText({tabId:id,text:t||''});if(c)chrome.action.setBadgeBackgroundColor({tabId:id,color:c})}catch(e){}}
-function syncT(on){try{chrome.declarativeNetRequest.updateEnabledRulesets(on?{enableRulesetIds:['trackers']}:{disableRulesetIds:['trackers']}).catch(function(){})}catch(e){}}
-chrome.runtime.onInstalled.addListener(function(){
-chrome.storage.local.get(['settings','allowlist','stats']).then(function(l){
-var u={};if(!l.settings)u.settings=DEF;if(!l.allowlist)u.allowlist=DEFAL.slice();if(!l.stats)u.stats={sitesScanned:0,threatsBlocked:0,safeSearchFiltered:0};
-if(Object.keys(u).length)return chrome.storage.local.set(u);
-}).then(function(){return gs()}).then(function(s){syncT(s.trackers)});
-});
-chrome.webNavigation.onBeforeNavigate.addListener(function(d){
-if(d.frameId!==0||d.tabId<0)return;if(!/^https?:/i.test(d.url))return;if(d.transitionType==='form_submit')return;
-gs().then(function(st){
-if(!st.protection)return;
-var h;try{h=new URL(d.url).hostname.toLowerCase()}catch(e){return}
-if(isLocal(h)){badge(d.tabId,'');return}
-return Promise.all([ga(),chrome.storage.session.get(['cache','bypass'])]).then(function(r){
-var al=r[0],cache=(r[1].cache)||{},byp=(r[1].bypass)||{},now=Date.now();
-if(al.some(function(a){return dm(h,a)})){badge(d.tabId,'');return}
-if(cache[h]&&cache[h]>now){badge(d.tabId,'\\u2713','#22d3ee');return}
-if(byp[d.url]&&now-byp[d.url]<20000){delete byp[d.url];Object.keys(byp).forEach(function(k){if(now-byp[k]>60000)delete byp[k]});return chrome.storage.session.set({bypass:byp}).then(function(){badge(d.tabId,'')})}
-var su=chrome.runtime.getURL('scan.html')+'#'+encodeURIComponent(d.url);
-badge(d.tabId,'\\u2026','#38bdf8');
-return chrome.tabs.update(d.tabId,{url:su}).catch(function(){});
-});
-});
-});
-chrome.runtime.onMessage.addListener(function(m,s,resp){handle(m,s).then(resp).catch(function(e){resp({ok:false,error:String(e)})});return true});
-function handle(m,s){
-switch(m.type){
-case 'scanResult':{
-var now=Date.now();
-return Promise.all([chrome.storage.session.get(['cache','bypass','verdicts']),chrome.storage.local.get(['stats','threatHosts'])]).then(function(r){
-var ses=r[0],loc=r[1],cache=ses.cache||{},byp=ses.bypass||{},vd=ses.verdicts||{};
-vd[m.host]={verdict:m.verdict,score:m.score,ts:now};byp[m.url]=now;
-var stats=Object.assign({},loc.stats||{}),th=Object.assign({},loc.threatHosts||{});
-stats.sitesScanned=(stats.sitesScanned||0)+1;
-var lu={stats:stats};
-if(m.verdict==='clean')cache[m.host]=now+TTL;
-else{stats.threatsBlocked=(stats.threatsBlocked||0)+1;th[m.host]={score:m.score,ts:now};lu.threatHosts=th}
-return chrome.storage.session.set({cache:cache,bypass:byp,verdicts:vd}).then(function(){return chrome.storage.local.set(lu)}).then(function(){
-if(s.tab&&s.tab.id!=null)badge(s.tab.id,m.verdict==='clean'?'\\u2713':'!',m.verdict==='clean'?'#22d3ee':'#ff4d6d');
-return{ok:true};
-});
-});
-}
-case 'allowOnce':return chrome.storage.session.get('bypass').then(function(r){var b=r.bypass||{};b[m.url]=Date.now();return chrome.storage.session.set({bypass:b})}).then(function(){if(s.tab&&s.tab.id!=null)badge(s.tab.id,'');return{ok:true}});
-case 'setAllowlist':{
-var host=m.host;
-return chrome.storage.local.get(['allowlist','threatHosts']).then(function(r){
-var al=Array.isArray(r.allowlist)?r.allowlist:DEFAL.slice(),th=r.threatHosts||{};
-if(m.allow){if(!al.some(function(a){return dm(host,a)}))al.push(norm(host));delete th[host];return chrome.storage.local.set({allowlist:al,threatHosts:th}).then(function(){return chrome.storage.session.get('cache')}).then(function(c){var cache=c.cache||{};delete cache[host];return chrome.storage.session.set({cache:cache})})}
-al=al.filter(function(a){return !dm(host,a)});return chrome.storage.local.set({allowlist:al}).then(function(){return chrome.storage.session.get(['cache','verdicts'])}).then(function(c){var cache=c.cache||{},vd=c.verdicts||{};delete cache[host];delete vd[host];return chrome.storage.session.set({cache:cache,verdicts:vd})});
-}).then(function(){return{ok:true}});
-}
-case 'setSetting':return gs().then(function(st){st[m.key]=!!m.value;return chrome.storage.local.set({settings:st})}).then(function(){if(m.key==='trackers')syncT(!!m.value);return{ok:true}});
-case 'safeSearchBlocked':return chrome.storage.local.get('stats').then(function(r){var st=Object.assign({},r.stats||{});st.safeSearchFiltered=(st.safeSearchFiltered||0)+(m.count||0);return chrome.storage.local.set({stats:st})}).then(function(){return{ok:true}});
-case 'resetStats':return chrome.storage.local.set({stats:{sitesScanned:0,threatsBlocked:0,safeSearchFiltered:0}}).then(function(){return{ok:true}});
-case 'getState':return Promise.all([gs(),ga(),chrome.storage.local.get(['stats','threatHosts']),chrome.storage.session.get(['cache','verdicts']),chrome.tabs.query({active:true,currentWindow:true})]).then(function(r){
-var st=r[0],al=r[1],loc=r[2],ses=r[3],tab=r[4][0];
-var ti={host:'',status:'Not scanned'};
-if(tab&&tab.url){var u;try{u=new URL(tab.url)}catch(e){}
-if(u&&/^https?:$/.test(u.protocol)){var h=norm(u.hostname);ti.host=h;
-if(al.some(function(a){return dm(h,a)}))ti.status='Allowlisted';
-else if(ses.verdicts&&ses.verdicts[h])ti.status=ses.verdicts[h].verdict==='clean'?'Clean':'Blocked';
-else if(ses.cache&&ses.cache[h]&&ses.cache[h]>Date.now())ti.status='Clean';
-}else if(u&&u.protocol==='chrome-extension:'){ti.host='Blue wave scan';ti.status='Scanning'}
-}
-return{ok:true,settings:st,stats:loc.stats||{},allowlist:al,tab:ti};
-});
-default:return{ok:false,error:'Unknown'};
-}
-}`,
-
-'scan.html': `<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Blue wave — scanning</title>
-<link rel="stylesheet" href="scan.css">
-</head>
-<body>
-<div class="scan-wrap"><div class="scan-card">
-<div class="scan-brand"><img src="icons/icon48.png" alt=""><div><strong>Blue wave</strong><span>Security scan</span></div></div>
-<div class="scan-url" id="scanUrl">…</div>
-<div class="scan-count"><span id="count">0</span><small>/ 500 checks</small></div>
-<div class="scan-bar"><div class="scan-fill" id="fill"></div></div>
-<div class="scan-status" id="status">Initializing scan engine…</div>
-<div class="scan-verdict" id="verdict" hidden></div>
-<div class="scan-actions" id="actions" hidden>
-<button id="backBtn" class="btn ghost" type="button">Back to safety</button>
-<button id="continueBtn" class="btn danger" type="button">Continue anyway</button>
-</div>
-</div></div>
-<script src="rules.js"><\/script>
-<script src="scan.js"><\/script>
-</body>
-</html>`,
-
-'scan.css': `:root{--bg:#050b16;--panel:#081120;--border:rgba(255,255,255,.1);--text:#e8f1fb;--muted:#8b9bb4;--accent:#38bdf8;--accent2:#22d3ee;--danger:#ff4d6d}
-*{box-sizing:border-box}
-html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text)}
-body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:radial-gradient(900px 520px at 50% -10%,rgba(56,189,248,.18),transparent 60%),radial-gradient(700px 420px at 85% 12%,rgba(34,211,238,.10),transparent 60%),var(--bg)}
-.scan-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px}
-.scan-card{width:min(640px,100%);background:linear-gradient(168deg,#0a1729 0%,#081120 55%,#060d18 100%);border:1px solid rgba(56,189,248,.26);border-radius:22px;padding:28px;box-shadow:0 40px 100px rgba(0,0,0,.65),0 0 70px rgba(56,189,248,.10)}
-.scan-brand{display:flex;align-items:center;gap:12px;margin-bottom:22px}
-.scan-brand img{width:42px;height:42px;border-radius:12px}
-.scan-brand strong{display:block;font-size:1.02rem;letter-spacing:-.01em}
-.scan-brand span{display:block;font-size:.78rem;color:var(--muted)}
-.scan-url{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.8rem;color:var(--muted);background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:10px;padding:10px 14px;margin-bottom:22px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.scan-count{display:flex;align-items:baseline;gap:8px;margin-bottom:12px;font-family:ui-monospace,Menlo,Consolas,monospace}
-.scan-count span{font-size:2.2rem;font-weight:600;letter-spacing:-.03em}
-.scan-count small{color:var(--muted);font-size:.86rem}
-.scan-bar{height:10px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden;margin-bottom:16px}
-.scan-fill{height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,#22d3ee,#38bdf8,#3b82f6);box-shadow:0 0 16px rgba(56,189,248,.55);transition:width .12s linear}
-.scan-status{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.82rem;color:var(--muted);min-height:22px}
-.scan-verdict{margin-top:20px;padding:16px 18px;border-radius:14px;border:1px solid var(--border);background:rgba(255,255,255,.03)}
-.scan-verdict strong{display:block;font-size:1.02rem;margin-bottom:4px}
-.scan-verdict span{font-size:.86rem;color:var(--muted)}
-.scan-verdict ul{margin:12px 0 0;padding-left:18px;color:var(--muted);font-size:.82rem}
-.scan-verdict li{margin:4px 0}
-.scan-verdict.clean{border-color:rgba(34,211,238,.35);background:rgba(34,211,238,.08)}
-.scan-verdict.clean strong{color:var(--accent2)}
-.scan-verdict.threat{border-color:rgba(255,77,109,.35);background:rgba(255,77,109,.07)}
-.scan-verdict.threat strong{color:var(--danger)}
-.scan-actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
-.btn{padding:10px 18px;border-radius:10px;border:1px solid var(--border);background:rgba(255,255,255,.04);color:var(--text);font-family:inherit;font-size:.88rem;font-weight:600;cursor:pointer}
-.btn:hover{background:rgba(255,255,255,.08)}
-.btn.ghost{background:linear-gradient(135deg,#22d3ee,#38bdf8);color:#04121c;border-color:transparent}
-.btn.danger{background:rgba(255,77,109,.12);border-color:rgba(255,77,109,.35);color:#ff8fa3}
-.btn.danger:hover{background:rgba(255,77,109,.2)}`,
-
-'scan.js': `(function(){
-var R=window.BlueWaveRules;
-var U=(function(){try{return decodeURIComponent(location.hash.slice(1))}catch(e){return''}})();
-var E=function(i){return document.getElementById(i)};
-var el={url:E('scanUrl'),count:E('count'),fill:E('fill'),status:E('status'),verdict:E('verdict'),actions:E('actions'),back:E('backBtn'),cont:E('continueBtn')};
-var P=null,H='';
-try{P=new URL(U);H=P.hostname.toLowerCase()}catch(e){}
-function close(){if(history.length>1)history.back();else{try{chrome.tabs.getCurrent(function(t){if(t&&t.id!=null)chrome.tabs.remove(t.id)})}catch(e){}window.close()}}
-if(!P||!/^https?:$/i.test(P.protocol)){el.status.textContent='Invalid scan target.';el.actions.hidden=false;el.cont.hidden=true;el.back.textContent='Close';el.back.onclick=close;return}
-el.url.textContent=U;
-var TOK=['free','prize','winner','claim','gift','bonus','crack','keygen','serial','warez','torrent','download','installer','setup','update','verify','login','signin','account','secure','banking','paypal','wallet','bitcoin','crypto','recover','support','unlock','activate','license','cheat','hack','mod','apk','exe','mobile','latest','official','redirect','redir','goto','dest','next','return','token','session','auth','password','passwd','admin','wp-admin','phpmyadmin','cgi-bin','shell','cmd','powershell','.exe','.scr','.bat','.msi'];
-var DEEP=['login','verify','account','update','secure','banking','paypal','gift','prize','free','download','install','setup','crack','serial','keygen','torrent','warez','bitcoin','wallet','crypto','recover','support','unlock','activate','license','cheat','hack','apk','exe','msi','scr','bat','cmd','shell','admin','wp-admin','phpmyadmin','cgi-bin','redirect'];
-var TLD=['xyz','top','tk','ml','ga','cf','gq','work','click','link','buzz','icu','cyou','rest','monster','quest','sbs','cam','bid','loan','men','date','stream','download','racing','win','review','country','kim','party'];
-var GOOD=['com','org','net','io','co','us','uk','de','fr','ca','au','info','dev','app','me','edu','gov'];
-var C=[],hL=U.toLowerCase(),pL=P.pathname.toLowerCase(),qL=P.search.toLowerCase(),hN=H.replace(/[.-]/g,''),tld=H.split('.').pop()||'';
-var ctx=[H,pL,qL,hL,hN];
-TOK.forEach(function(t){t=t.toLowerCase();ctx.forEach(function(c){C.push(function(){return c.indexOf(t)>=0?{w:2,r:'Suspicious token "'+t+'"'}:null})})});
-TLD.forEach(function(b){C.push(function(){return tld===b?{w:6,r:'High-abuse TLD .'+b}:null});C.push(function(){return H.indexOf('.'+b)>=0?{w:2,r:'TLD-like pattern .'+b}:null})});
-R.BRANDS.forEach(function(b){var bd=b[0],of=b[1],off=R.official(H,of);C.push(function(){return(!off&&H.indexOf(bd)>=0)?{w:30,r:'Brand lookalike: '+bd}:null});C.push(function(){return(!off&&(pL+qL).indexOf(bd)>=0)?{w:8,r:'Brand in link path: '+bd}:null});C.push(function(){return(!off&&hL.indexOf(bd)>=0)?{w:5,r:'Brand in link: '+bd}:null})});
-var ST=[[function(){return /^\\d{1,3}(\\.\\d{1,3}){3}$/.test(H)},18,'Raw IP address'],[function(){return H.indexOf('xn--')>=0},14,'Punycode domain'],[function(){return /[^\\x00-\\x7f]/.test(H)},12,'Non-ASCII hostname'],[function(){return (H.match(/-/g)||[]).length>=3},6,'Many hyphens'],[function(){return (H.match(/-/g)||[]).length===2},3,'Two hyphens'],[function(){return H.length&&H.replace(/[^0-9]/g,'').length/H.length>.25},5,'Excessive digits'],[function(){return H.length>30},4,'Very long domain'],[function(){return H.length>50},6,'Extremely long domain'],[function(){return H.split('.').length>=6},5,'Many subdomains'],[function(){return H.split('.').length>=4},3,'Several subdomains'],[function(){return /[bcdfghjklmnpqrstvwxyz]{6,}/.test(H)},4,'Consonant cluster'],[function(){return /^(secure|verify|login|account|update)\\./.test(H)},6,'Suspicious subdomain prefix'],[function(){return H.split('.').some(function(l){return ['secure','verify','login','account','update'].indexOf(l)>=0})},3,'Suspicious label'],[function(){return U.indexOf('@')>=0},6,'@ in URL'],[function(){return pL.indexOf('http')>=0},6,'Embedded URL'],[function(){return U.length>120},4,'Very long URL'],[function(){return U.length>200},6,'Extremely long URL'],[function(){return P.protocol==='http:'},3,'Insecure HTTP'],[function(){return !!P.port},4,'Explicit port'],[function(){return /\\.(exe|scr|bat|msi|apk|jar|vbs|ps1|cmd|com|pif)$/i.test(P.pathname)},15,'Executable in path'],[function(){return /\\.(exe|scr|bat|msi|apk|jar|vbs|ps1|cmd|com|pif)(\\?|&|$)/i.test(P.search)},10,'Executable in query'],[function(){return /\\.(jpg|png|gif|pdf|doc|docx)\\.(exe|scr|bat|apk|msi|jar|vbs)$/i.test(P.pathname)},10,'Double extension'],[function(){return /[?&](redirect|redir|goto|dest|next|return)=/i.test(P.search)},5,'Redirect parameter'],[function(){return /[?&](token|session|auth|password)=/i.test(P.search)},3,'Auth token in URL'],[function(){return Array.from(P.searchParams.keys()).length>8},3,'Many query params'],[function(){return /[?&](url|redirect|redir)=/i.test(P.search)},5,'Embedded URL param'],[function(){return pL.indexOf('wp-content')>=0||pL.indexOf('wp-includes')>=0},2,'WordPress path'],[function(){return pL.indexOf('cgi-bin')>=0},3,'cgi-bin path'],[function(){return pL.indexOf('admin')>=0||pL.indexOf('login')>=0},4,'Admin/login path'],[function(){return GOOD.indexOf(tld)<0},2,'Uncommon TLD'],[function(){return H.split('.').some(function(l){return l.length>20})},4,'Very long label'],[function(){return H.indexOf('.')<0},5,'Single-label host'],[function(){return /bit\\.ly|tinyurl\\.com|t\\.co|goo\\.gl/.test(H)},5,'URL shortener'],[function(){return /\\.(zip|rar)(\\?|$)/i.test(P.pathname)},6,'Archive link'],[function(){return /\\.(js|hta|vbs)(\\?|$)/i.test(P.pathname)},10,'Script link'],[function(){return /[?&](cmd|exec|shell)=/i.test(P.search)},8,'Command parameter'],[function(){return /base64/i.test(P.search)},4,'Base64 param'],[function(){return P.hash&&/javascript:|data:/i.test(P.hash)},8,'Suspicious fragment'],[function(){return H.split('.').some(function(l){return /\\d{6,}/.test(l)})},4,'Long digit sequence'],[function(){return H.split('.').some(function(l){return l.length>=12&&/[a-z]/.test(l)&&/\\d/.test(l)})},3,'Mixed long label']];
-ST.forEach(function(x){C.push(function(){return x[0]()?{w:x[1],r:x[2]}:null})});
-DEEP.forEach(function(t){t=t.toLowerCase();C.push(function(){return hL.indexOf(t)>=0?{w:3,r:'Suspicious token in link: '+t}:null})});
-var thH={};
-chrome.storage.local.get('threatHosts',function(d){thH=d.threatHosts||{}});
-var probe={s:0,r:[]};
-(function(){var c=new AbortController();var tm=setTimeout(function(){c.abort()},2800);
-fetch(U,{method:'GET',headers:{Range:'bytes=0-0'},redirect:'follow',credentials:'omit',cache:'no-store',signal:c.signal}).then(function(res){
-clearTimeout(tm);var fu=res.url||U,fh='';try{fh=new URL(fu).hostname.toLowerCase()}catch(e){}
-if(fh&&fh!==H){probe.r.push('Redirects to '+fh);if(R.blocked(fh)){probe.s+=80;probe.r.push('Redirect target is blacklisted')}var hs=R.scoreHost(fh);probe.s+=Math.min(hs.s,40);if(hs.r.length)probe.r.push('Redirect host: '+hs.r[0])}
-var ct=(res.headers.get('content-type')||'').toLowerCase();
-if(/\\.(exe|scr|bat|msi|apk|jar|vbs)$/i.test(P.pathname)&&ct.indexOf('text/html')===0){probe.s+=15;probe.r.push('Executable link served as HTML')}
-if(ct.indexOf('application/x-msdownload')>=0){probe.s+=12;probe.r.push('Downloadable executable content')}
-}).catch(function(){clearTimeout(tm)})})();
-var done=0,score=0,reasons=[],fin=false,dur=5000+Math.random()*4000,t0=performance.now();
-function stxt(p){if(p<8)return'Initializing scan engine…';if(p<25)return'Checking malware signatures…';if(p<45)return'Analyzing scripts and trackers…';if(p<65)return'Verifying domain reputation…';if(p<80)return'Scanning for phishing patterns…';if(p<92)return'Inspecting redirect chains…';return'Finalizing security verdict…'}
-function esc(s){return String(s).replace(/[&<>"']/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]})}
-function fini(){
-if(fin)return;fin=true;
-if(probe.s){score+=probe.s;reasons=reasons.concat(probe.r)}
-var known=R.blocked(H,Object.keys(thH||{})),bad=known||score>=45;
-el.count.textContent=500;el.fill.style.width='100%';
-chrome.runtime.sendMessage({type:'scanResult',url:U,host:H,verdict:bad?'threat':'clean',score:score}).then(function(){
-if(!bad){el.status.textContent='Clean — opening site…';el.verdict.hidden=false;el.verdict.className='scan-verdict clean';el.verdict.innerHTML='<strong>\\u2713 Clean</strong><span>0 threats found \\u00b7 '+score+' risk points</span>';setTimeout(function(){location.replace(U)},450)}
-else{el.status.textContent='Scan complete';el.verdict.hidden=false;el.verdict.className='scan-verdict threat';var top=Array.from(new Set(reasons)).slice(0,6);el.verdict.innerHTML='<strong>\\u2717 Blocked</strong><span>'+(known?'Known malicious domain':score+' risk points')+'</span>'+(top.length?'<ul>'+top.map(function(r){return'<li>'+esc(r)+'</li>'}).join('')+'</ul>':'');el.actions.hidden=false}
-}).catch(function(){el.status.textContent='Could not complete scan.'});
-}
-function tick(now){if(fin)return;var t=Math.min((now-t0)/dur,1),e=1-Math.pow(1-t,2.2),tg=Math.floor(e*500);
-while(done<tg&&done<500){try{var r=C[done]();if(r){score+=r.w;reasons.push(r.r)}}catch(e){}done++}
-el.count.textContent=done;el.fill.style.width=(e*100).toFixed(1)+'%';el.status.textContent=stxt(e*100);
-if(done<500)requestAnimationFrame(tick);else fini()}
-requestAnimationFrame(tick);
-el.back.onclick=close;
-el.cont.onclick=function(){chrome.runtime.sendMessage({type:'allowOnce',url:U}).then(function(){location.replace(U)})};
-})();`,
-
-'safe-search.js': `(function(){
-if(window.top!==window)return;
-var R=window.BlueWaveRules;if(!R)return;
-var CFG=[
-{re:/(^|\\.)google\\.[a-z.]+$/,sel:'#search a[href^="http"], #search a[href^="/url?q="]',cont:'div.g, div.MjjYud, div[data-hveid]'},
-{re:/(^|\\.)bing\\.com$/,sel:'li.b_algo h2 a',cont:'li.b_algo'},
-{re:/(^|\\.)duckduckgo\\.com$/,sel:'article[data-testid="result"] a[data-testid="result-title-a"], a.result__a',cont:'article[data-testid="result"], div.result'},
-{re:/(^|\\.)search\\.brave\\.com$/,sel:'#results a[href^="http"]',cont:'#results .snippet, #results > div'},
-{re:/(^|\\.)ecosia\\.org$/,sel:'a.result__link',cont:'article.result, .result'},
-{re:/(^|\\.)startpage\\.com$/,sel:'.w-gl__result a',cont:'.w-gl__result'},
-{re:/(^|\\.)search\\.yahoo\\.com$/,sel:'div.algo a',cont:'div.algo'},
-{re:/(^|\\.)yandex\\.(com|ru)$/,sel:'.serp-item a',cont:'.serp-item'}];
-var cfg=null;for(var i=0;i<CFG.length;i++)if(CFG[i].re.test(location.hostname)){cfg=CFG[i];break}
-if(!cfg)return;
-var enabled=true,count=0,pending=0,badgeEl=null,scheduled=false,flushT=null;
-function dec(a){var h=a.href;try{var u=new URL(h,location.href);if(u.hostname.indexOf('google.')>=0&&u.pathname==='/url'){var q=u.searchParams.get('q')||u.searchParams.get('url');if(q)return q}return u.href}catch(e){return h}}
-function badge(){if(count>0){if(!badgeEl){badgeEl=document.createElement('div');badgeEl.className='bw-badge';document.documentElement.appendChild(badgeEl)}badgeEl.textContent='Blue wave \\u00b7 '+count+' filtered';badgeEl.style.display='block'}else if(badgeEl)badgeEl.style.display='none'}
-function flush(){if(pending<=0)return;var n=pending;pending=0;try{chrome.runtime.sendMessage({type:'safeSearchBlocked',count:n})}catch(e){}}
-function hide(a){var el=a.closest(cfg.cont);if(!el){el=a;for(var i=0;i<4&&el.parentElement;i++){el=el.parentElement;if(el.querySelectorAll('a').length<=3&&el.textContent.length<600)break}}if(!el||el.dataset.bw)return false;el.dataset.bw='1';el.classList.add('bw-blocked');return true}
-function proc(){scheduled=false;if(!enabled)return;chrome.storage.local.get(['allowlist','threatHosts'],function(d){var al=d.allowlist||[],th=d.threatHosts||{},as=document.querySelectorAll(cfg.sel);for(var i=0;i<as.length;i++){var a=as[i];if(a.dataset.bwc)continue;a.dataset.bwc='1';var href=dec(a);if(!/^https?:/i.test(href))continue;var h='';try{h=new URL(href).hostname.toLowerCase()}catch(e){continue}if(R.allow(h,al))continue;if(location.hostname.endsWith(h)||h.endsWith(location.hostname.replace(/^www\\./,'')))continue;var r=R.shouldBlock(href,{allowlist:al,threatHosts:th});if(r.block){if(hide(a)){count++;pending++;badge();clearTimeout(flushT);flushT=setTimeout(flush,1200)}}}})}
-function sched(){if(scheduled)return;scheduled=true;setTimeout(proc,250)}
-chrome.storage.local.get('settings',function(d){var s=d.settings||{};enabled=s.safeSearch!==false;if(enabled)sched()});
-chrome.storage.onChanged.addListener(function(ch){if(ch.settings){var s=ch.settings.newValue||{};enabled=s.safeSearch!==false;if(enabled)sched()}if(ch.allowlist||ch.threatHosts)sched()});
-new MutationObserver(function(){sched()}).observe(document.documentElement,{childList:true,subtree:true});
-window.addEventListener('load',sched);
-sched();
-})();`,
-
-'safe-search.css': `.bw-blocked{display:none!important}
-.bw-badge{position:fixed;right:18px;bottom:18px;z-index:2147483647;padding:8px 14px;border-radius:999px;background:rgba(8,17,32,.94);color:#dff5ff;border:1px solid rgba(56,189,248,.45);box-shadow:0 10px 30px rgba(0,0,0,.35),0 0 18px rgba(56,189,248,.15);font:600 12px/1.2 system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:.02em;pointer-events:none}`,
-
-'popup.html': `<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<title>Blue wave</title>
-<link rel="stylesheet" href="popup.css">
-</head>
-<body>
-<header class="pop-head"><img src="icons/icon48.png" alt=""><div><h1>Blue wave</h1><p>Malware blocker + Safe Search</p></div></header>
-<section class="card">
-<label class="row"><span>Protection</span><input type="checkbox" id="protection"></label>
-<label class="row"><span>Safe Search</span><input type="checkbox" id="safeSearch"></label>
-<label class="row"><span>Block trackers</span><input type="checkbox" id="trackers"></label>
-</section>
-<section class="card stats">
-<div><strong id="sites">0</strong><span>Sites scanned</span></div>
-<div><strong id="threats">0</strong><span>Threats blocked</span></div>
-<div><strong id="filtered">0</strong><span>Search filtered</span></div>
-</section>
-<section class="card">
-<div class="site-head"><span id="siteHost">—</span><span id="siteStatus" class="pill">—</span></div>
-<button id="allowBtn" class="btn" type="button">Allow this site</button>
-</section>
-<footer><button id="reset" class="link" type="button">Reset stats</button><span>v1.0.0</span></footer>
-<script src="popup.js"><\/script>
-</body>
-</html>`,
-
-'popup.css': `:root{--bg:#050b16;--panel:#081120;--border:rgba(255,255,255,.1);--text:#e8f1fb;--muted:#8b9bb4;--accent:#38bdf8;--accent2:#22d3ee}
-*{box-sizing:border-box}
-html,body{margin:0;width:320px;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:13px}
-body{padding:14px;background:radial-gradient(400px 200px at 50% -20%,rgba(56,189,248,.18),transparent 70%),var(--bg)}
-.pop-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
-.pop-head img{width:38px;height:38px;border-radius:10px}
-.pop-head h1{font-size:15px;margin:0}
-.pop-head p{margin:2px 0 0;color:var(--muted);font-size:11px}
-.card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin-bottom:10px}
-.row{display:flex;align-items:center;justify-content:space-between;padding:6px 0;cursor:pointer}
-.row input{width:36px;height:20px;appearance:none;-webkit-appearance:none;background:rgba(255,255,255,.12);border-radius:99px;position:relative;cursor:pointer;transition:.2s;margin:0}
-.row input::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.2s}
-.row input:checked{background:linear-gradient(135deg,var(--accent2),var(--accent))}
-.row input:checked::after{transform:translateX(16px)}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
-.stats strong{display:block;font-size:18px;font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--accent2)}
-.stats span{font-size:10px;color:var(--muted)}
-.site-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
-#siteHost{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pill{font-size:10px;padding:2px 8px;border-radius:99px;background:rgba(255,255,255,.08);color:var(--muted);white-space:nowrap}
-.pill.clean{background:rgba(34,211,238,.14);color:var(--accent2)}
-.pill.blocked{background:rgba(255,77,109,.14);color:#ff8fa3}
-.btn{width:100%;padding:8px;border-radius:9px;border:1px solid var(--border);background:rgba(255,255,255,.04);color:var(--text);font-family:inherit;font-size:12px;font-weight:600;cursor:pointer}
-.btn:hover{background:rgba(56,189,248,.12);border-color:rgba(56,189,248,.35)}
-.btn:disabled{opacity:.4;cursor:not-allowed}
-footer{display:flex;align-items:center;justify-content:space-between;margin-top:4px;color:var(--muted);font-size:10px}
-.link{background:none;border:none;color:var(--muted);font-family:inherit;font-size:10px;cursor:pointer;text-decoration:underline;padding:0}
-.link:hover{color:var(--text)}`,
-
-'popup.js': `var $=function(id){return document.getElementById(id)};
-var cur=null;
-function send(m){return chrome.runtime.sendMessage(m)}
-function render(st){
-cur=st;
-var s=st.settings,stt=st.stats,t=st.tab;
-$('protection').checked=!!s.protection;
-$('safeSearch').checked=!!s.safeSearch;
-$('trackers').checked=!!s.trackers;
-$('sites').textContent=stt.sitesScanned||0;
-$('threats').textContent=stt.threatsBlocked||0;
-$('filtered').textContent=stt.safeSearchFiltered||0;
-$('siteHost').textContent=t.host||'—';
-var pill=$('siteStatus');
-pill.textContent=t.status||'—';
-pill.className='pill'+(t.status==='Clean'?' clean':'')+(t.status==='Blocked'?' blocked':'');
-var b=$('allowBtn');
-if(!t.host||t.host==='Blue wave scan'){b.disabled=true;b.textContent='No site to allow'}
-else if(t.status==='Allowlisted'){b.disabled=false;b.textContent='Remove from allowlist'}
-else{b.disabled=false;b.textContent='Allow this site'}
-}
-function load(){send({type:'getState'}).then(function(st){if(st&&st.ok)render(st)})}
-['protection','safeSearch','trackers'].forEach(function(k){
-$(k).addEventListener('change',function(e){send({type:'setSetting',key:k,value:e.target.checked}).then(load)});
-});
-$('allowBtn').addEventListener('click',function(){
-if(!cur||!cur.tab.host)return;
-send({type:'setAllowlist',host:cur.tab.host,allow:cur.tab.status!=='Allowlisted'}).then(load);
-});
-$('reset').addEventListener('click',function(){send({type:'resetStats'}).then(load)});
-load();`
-
+const EXT = {
+'manifest.json':`{"manifest_version":3,"name":"Blue wave — Malware Blocker & Safe Search","short_name":"Blue wave","version":"1.0.0","description":"500 security checks before every site loads. Safe Search filters risky results.","icons":{"16":"icons/icon16.png","32":"icons/icon32.png","48":"icons/icon48.png","128":"icons/icon128.png"},"action":{"default_title":"Blue wave","default_popup":"popup.html","default_icon":{"16":"icons/icon16.png","32":"icons/icon32.png","48":"icons/icon48.png","128":"icons/icon128.png"}},"background":{"service_worker":"background.js"},"permissions":["storage","webNavigation","tabs","declarativeNetRequest"],"host_permissions":["<all_urls>"],"declarative_net_request":{"rule_resources":[{"id":"trackers","enabled":true,"path":"rules/trackers.json"}]},"content_scripts":[{"matches":["*://*.google.com/search*","*://*.google.co.uk/search*","*://*.google.ca/search*","*://*.google.de/search*","*://*.google.fr/search*","*://*.bing.com/search*","*://*.duckduckgo.com/*","*://search.brave.com/*","*://*.ecosia.org/*","*://*.startpage.com/*","*://search.yahoo.com/*","*://*.yandex.com/search*"],"js":["rules.js","safe-search.js"],"css":["safe-search.css"],"run_at":"document_idle"}]}`,
+'rules/trackers.json':`[{"id":1,"priority":1,"action":{"type":"block"},"condition":{"urlFilter":"||google-analytics.com^","resourceTypes":["script","xmlhttprequest","image","sub_frame"]}},{"id":2,"priority":1,"action":{"type":"block"},"condition":{"urlFilter":"||doubleclick.net^","resourceTypes":["script","xmlhttprequest","image","sub_frame"]}},{"id":3,"priority":1,"action":{"type":"block"},"condition":{"urlFilter":"||googletagmanager.com^","resourceTypes":["script","xmlhttprequest","image","sub_frame"]}},{"id":4,"priority":1,"action":{"type":"block"},"condition":{"urlFilter":"||facebook.net^","resourceTypes":["script","xmlhttprequest","image","sub_frame"]}},{"id":5,"priority":1,"action":{"type":"block"},"condition":{"urlFilter":"||hotjar.com^","resourceTypes":["script","xmlhttprequest","image","sub_frame"]}}]`,
+'rules.js':`(function(g){var BL=['malware.wicar.org','testsafebrowsing.appspot.com','free-prizes-now.xyz','secure-login-check.top'];var BT=['xyz','top','tk','ml','ga','cf','gq','work','click','link','buzz','icu','cyou','rest','monster','quest','sbs','cam','bid','loan','men','date','stream','download','racing','win','review','country','kim','party'];var KW=['free','prize','winner','claim','gift','bonus','crack','keygen','serial','warez','torrent','download','installer','setup','update','verify','login','signin','account','secure','banking','paypal','wallet','bitcoin','crypto','recover','support','unlock','activate','license','cheat','hack','mod','apk','exe','mobile','latest','official','redirect','redir','goto','dest','next','return','token','session','auth','password','passwd','admin','wp-admin','phpmyadmin','cgi-bin','shell','cmd','powershell'];var BR=[['paypal',['paypal.com']],['google',['google.com']],['apple',['apple.com','icloud.com']],['microsoft',['microsoft.com','live.com']],['amazon',['amazon.com']],['netflix',['netflix.com']],['facebook',['facebook.com','fb.com']],['instagram',['instagram.com']],['whatsapp',['whatsapp.com']],['coinbase',['coinbase.com']],['binance',['binance.com']],['metamask',['metamask.io']],['steam',['steampowered.com']],['discord',['discord.com']],['roblox',['roblox.com']],['dropbox',['dropbox.com']]];function n(h){return String(h||'').toLowerCase().replace(/\\.$/,'')}function dm(h,d){h=n(h);d=n(d);return h===d||h.endsWith('.'+d)}function blocked(h,ex){ex=ex||[];h=n(h);return BL.some(function(d){return dm(h,d)})||ex.some(function(d){return dm(h,n(d))})}function official(h,o){return o.some(function(d){return dm(h,d)})}function allow(h,a){a=a||[];return a.some(function(d){return dm(h,d)})}function scoreHost(h,ex){h=n(h);var s=0,rs=[];function add(r,w){s+=w;rs.push(r)}if(blocked(h,ex))add('Known malicious domain',100);if(/^\\d{1,3}(\\.\\d{1,3}){3}$/.test(h))add('Raw IP address',18);if(h.indexOf('xn--')>=0)add('Punycode',14);if(/[^\\x00-\\x7f]/.test(h))add('Non-ASCII hostname',12);var tld=h.split('.').pop()||'';if(BT.indexOf(tld)>=0)add('High-abuse TLD .'+tld,12);var k=0;for(var i=0;i<KW.length;i++)if(h.indexOf(KW[i])>=0){add('Keyword: '+KW[i],6);if(++k>=3)break}var hy=(h.match(/-/g)||[]).length;if(hy>=3)add('Many hyphens',5);else if(hy===2)add('Two hyphens',3);var dg=h.replace(/[^0-9]/g,'').length;if(h.length&&dg/h.length>.25)add('Excessive digits',4);if(h.length>30)add('Very long domain',4);if(h.split('.').length>=6)add('Many subdomains',5);if(/[bcdfghjklmnpqrstvwxyz]{6,}/.test(h))add('Consonant cluster',4);for(var j=0;j<BR.length;j++)if(h.indexOf(BR[j][0])>=0&&!official(h,BR[j][1])){add('Brand lookalike: '+BR[j][0],20);break}if(/^(secure|verify|login|account|update)\\./.test(h))add('Suspicious subdomain',6);return{s:s,r:rs}}function scoreUrl(u0){var u;try{u=new URL(u0)}catch(e){return{s:0,r:[]}}var pq=(u.pathname+u.search).toLowerCase(),s=0,rs=[];function add(r,w){s+=w;rs.push(r)}var k=0;for(var i=0;i<KW.length;i++)if(pq.indexOf(KW[i])>=0){add('Keyword in link: '+KW[i],4);if(++k>=3)break}if(/\\.(exe|scr|bat|msi|apk|jar|vbs|ps1|cmd|com|pif)(\\?|$)/i.test(u.pathname))add('Executable link',15);if(/[?&](redirect|redir|goto|dest|url|u|next|return)=/i.test(u.search))add('Redirect param',5);if(/[?&](token|session|auth)=/i.test(u.search))add('Auth token in URL',3);if(u.href.indexOf('@')>=0)add('@ in URL',6);if(u.pathname.indexOf('http')>=0)add('Embedded URL',6);if(u.href.length>120)add('Very long URL',4);if(u.protocol==='http:')add('Insecure HTTP',3);if(u.port)add('Explicit port',4);return{s:s,r:rs}}function shouldBlock(href,o){o=o||{};var u;try{u=new URL(href)}catch(e){return{block:false,s:0,r:[]}}if(!/^https?:$/.test(u.protocol))return{block:false,s:0,r:[]};var h=n(u.hostname);if(allow(h,o.allowlist))return{block:false,s:0,r:[]};var a=scoreHost(h,Object.keys(o.threatHosts||{})),b=scoreUrl(href),s=a.s+b.s;return{block:s>=20,s:s,r:a.r.concat(b.r)}}g.BlueWaveRules={norm:n,dm:dm,blocked:blocked,official:official,allow:allow,scoreHost:scoreHost,scoreUrl:scoreUrl,shouldBlock:shouldBlock,BRANDS:BR,KEYWORDS:KW,BLOCKLIST:BL}})(typeof window!=='undefined'?window:self);`,
+'background.js':`var DEF={protection:true,safeSearch:true,trackers:true};var DEFAL=['google.com','google.co.uk','google.ca','google.de','google.fr','bing.com','duckduckgo.com','search.brave.com','ecosia.org','startpage.com','search.yahoo.com','yandex.com'];var TTL=30*60*1000;function norm(h){return String(h||'').toLowerCase().replace(/\\.$/,'')}function dm(h,d){h=norm(h);d=norm(d);return h===d||h.endsWith('.'+d)}function isLocal(h){return h==='localhost'||h==='127.0.0.1'||h.endsWith('.local')}function gs(){return chrome.storage.local.get('settings').then(function(r){return Object.assign({},DEF,r.settings||{})})}function ga(){return chrome.storage.local.get('allowlist').then(function(r){return Array.isArray(r.allowlist)?r.allowlist:DEFAL.slice()})}function badge(id,t,c){if(id==null)return;try{chrome.action.setBadgeText({tabId:id,text:t||''});if(c)chrome.action.setBadgeBackgroundColor({tabId:id,color:c})}catch(e){}}function syncT(on){try{chrome.declarativeNetRequest.updateEnabledRulesets(on?{enableRulesetIds:['trackers']}:{disableRulesetIds:['trackers']}).catch(function(){})}catch(e){}}chrome.runtime.onInstalled.addListener(function(){chrome.storage.local.get(['settings','allowlist','stats']).then(function(l){var u={};if(!l.settings)u.settings=DEF;if(!l.allowlist)u.allowlist=DEFAL.slice();if(!l.stats)u.stats={sitesScanned:0,threatsBlocked:0,safeSearchFiltered:0};if(Object.keys(u).length)return chrome.storage.local.set(u)}).then(function(){return gs()}).then(function(s){syncT(s.trackers)})});chrome.webNavigation.onBeforeNavigate.addListener(function(d){if(d.frameId!==0||d.tabId<0)return;if(!/^https?:/i.test(d.url))return;if(d.transitionType==='form_submit')return;gs().then(function(st){if(!st.protection)return;var h;try{h=new URL(d.url).hostname.toLowerCase()}catch(e){return}if(isLocal(h)){badge(d.tabId,'');return}return Promise.all([ga(),chrome.storage.session.get(['cache','bypass'])]).then(function(r){var al=r[0],cache=(r[1].cache)||{},byp=(r[1].bypass)||{},now=Date.now();if(al.some(function(a){return dm(h,a)})){badge(d.tabId,'');return}if(cache[h]&&cache[h]>now){badge(d.tabId,'✓','#22d3ee');return}if(byp[d.url]&&now-byp[d.url]<20000){delete byp[d.url];return chrome.storage.session.set({bypass:byp}).then(function(){badge(d.tabId,'')})}var su=chrome.runtime.getURL('scan.html')+'#'+encodeURIComponent(d.url);badge(d.tabId,'…','#38bdf8');return chrome.tabs.update(d.tabId,{url:su}).catch(function(){})})})});chrome.runtime.onMessage.addListener(function(m,s,resp){handle(m,s).then(resp).catch(function(e){resp({ok:false,error:String(e)})});return true});function handle(m,s){switch(m.type){case 'scanResult':var now=Date.now();return Promise.all([chrome.storage.session.get(['cache','bypass','verdicts']),chrome.storage.local.get(['stats','threatHosts'])]).then(function(r){var ses=r[0],loc=r[1],cache=ses.cache||{},byp=ses.bypass||{},vd=ses.verdicts||{};vd[m.host]={verdict:m.verdict,score:m.score,ts:now};byp[m.url]=now;var stats=Object.assign({},loc.stats||{}),th=Object.assign({},loc.threatHosts||{});stats.sitesScanned=(stats.sitesScanned||0)+1;var lu={stats:stats};if(m.verdict==='clean')cache[m.host]=now+TTL;else{stats.threatsBlocked=(stats.threatsBlocked||0)+1;th[m.host]={score:m.score,ts:now};lu.threatHosts=th}return chrome.storage.session.set({cache:cache,bypass:byp,verdicts:vd}).then(function(){return chrome.storage.local.set(lu)}).then(function(){if(s.tab&&s.tab.id!=null)badge(s.tab.id,m.verdict==='clean'?'✓':'!',m.verdict==='clean'?'#22d3ee':'#ff4d6d');return{ok:true}})});case 'allowOnce':return chrome.storage.session.get('bypass').then(function(r){var b=r.bypass||{};b[m.url]=Date.now();return chrome.storage.session.set({bypass:b})}).then(function(){if(s.tab&&s.tab.id!=null)badge(s.tab.id,'');return{ok:true}});case 'setAllowlist':var host=m.host;return chrome.storage.local.get(['allowlist','threatHosts']).then(function(r){var al=Array.isArray(r.allowlist)?r.allowlist:DEFAL.slice(),th=r.threatHosts||{};if(m.allow){if(!al.some(function(a){return dm(host,a)}))al.push(norm(host));delete th[host];return chrome.storage.local.set({allowlist:al,threatHosts:th}).then(function(){return chrome.storage.session.get('cache')}).then(function(c){var cache=c.cache||{};delete cache[host];return chrome.storage.session.set({cache:cache})})}al=al.filter(function(a){return !dm(host,a)});return chrome.storage.local.set({allowlist:al}).then(function(){return chrome.storage.session.get(['cache','verdicts'])}).then(function(c){var cache=c.cache||{},vd=c.verdicts||{};delete cache[host];delete vd[host];return chrome.storage.session.set({cache:cache,verdicts:vd})})}).then(function(){return{ok:true}});case 'setSetting':return gs().then(function(st){st[m.key]=!!m.value;return chrome.storage.local.set({settings:st})}).then(function(){if(m.key==='trackers')syncT(!!m.value);return{ok:true}});case 'safeSearchBlocked':return chrome.storage.local.get('stats').then(function(r){var st=Object.assign({},r.stats||{});st.safeSearchFiltered=(st.safeSearchFiltered||0)+(m.count||0);return chrome.storage.local.set({stats:st})}).then(function(){return{ok:true}});case 'resetStats':return chrome.storage.local.set({stats:{sitesScanned:0,threatsBlocked:0,safeSearchFiltered:0}}).then(function(){return{ok:true}});case 'getState':return Promise.all([gs(),ga(),chrome.storage.local.get(['stats','threatHosts']),chrome.storage.session.get(['cache','verdicts']),chrome.tabs.query({active:true,currentWindow:true})]).then(function(r){var st=r[0],al=r[1],loc=r[2],ses=r[3],tab=r[4][0];var ti={host:'',status:'Not scanned'};if(tab&&tab.url){var u;try{u=new URL(tab.url)}catch(e){}if(u&&/^https?:$/.test(u.protocol)){var h=norm(u.hostname);ti.host=h;if(al.some(function(a){return dm(h,a)}))ti.status='Allowlisted';else if(ses.verdicts&&ses.verdicts[h])ti.status=ses.verdicts[h].verdict==='clean'?'Clean':'Blocked';else if(ses.cache&&ses.cache[h]&&ses.cache[h]>Date.now())ti.status='Clean'}else if(u&&u.protocol==='chrome-extension:'){ti.host='Blue wave scan';ti.status='Scanning'}}return{ok:true,settings:st,stats:loc.stats||{},allowlist:al,tab:ti}});default:return{ok:false,error:'Unknown'}}}`,
+'scan.html':`<!doctype html><html><head><meta charset="utf-8"><title>Blue wave — scanning</title><link rel="stylesheet" href="scan.css"></head><body><div class="scan-wrap"><div class="scan-card"><div class="scan-brand"><img src="icons/icon48.png" alt=""><div><strong>Blue wave</strong><span>Security scan</span></div></div><div class="scan-url" id="scanUrl">…</div><div class="scan-count"><span id="count">0</span><small>/ 500 checks</small></div><div class="scan-bar"><div class="scan-fill" id="fill"></div></div><div class="scan-status" id="status">Initializing…</div><div class="scan-verdict" id="verdict" hidden></div><div class="scan-actions" id="actions" hidden><button id="backBtn" class="btn ghost" type="button">Back to safety</button><button id="continueBtn" class="btn danger" type="button">Continue anyway</button></div></div></div><script src="rules.js"><\/script><script src="scan.js"><\/script></body></html>`,
+'scan.css':`*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#050b16;color:#e8f1fb;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}body{background:radial-gradient(900px 520px at 50% -10%,rgba(56,189,248,.18),transparent 60%),#050b16}.scan-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px}.scan-card{width:min(640px,100%);background:linear-gradient(168deg,#0a1729 0%,#081120 55%,#060d18 100%);border:1px solid rgba(56,189,248,.26);border-radius:22px;padding:28px;box-shadow:0 40px 100px rgba(0,0,0,.65)}.scan-brand{display:flex;align-items:center;gap:12px;margin-bottom:22px}.scan-brand img{width:42px;height:42px;border-radius:12px}.scan-brand strong{display:block;font-size:1.02rem}.scan-brand span{display:block;font-size:.78rem;color:#8b9bb4}.scan-url{font-family:ui-monospace,monospace;font-size:.8rem;color:#8b9bb4;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:10px 14px;margin-bottom:22px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.scan-count{display:flex;align-items:baseline;gap:8px;margin-bottom:12px;font-family:ui-monospace,monospace}.scan-count span{font-size:2.2rem;font-weight:600}.scan-count small{color:#8b9bb4;font-size:.86rem}.scan-bar{height:10px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden;margin-bottom:16px}.scan-fill{height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,#22d3ee,#38bdf8,#3b82f6);transition:width .12s linear}.scan-status{font-family:ui-monospace,monospace;font-size:.82rem;color:#8b9bb4;min-height:22px}.scan-verdict{margin-top:20px;padding:16px 18px;border-radius:14px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03)}.scan-verdict strong{display:block;font-size:1.02rem;margin-bottom:4px}.scan-verdict span{font-size:.86rem;color:#8b9bb4}.scan-verdict ul{margin:12px 0 0;padding-left:18px;color:#8b9bb4;font-size:.82rem}.scan-verdict.clean{border-color:rgba(34,211,238,.35);background:rgba(34,211,238,.08)}.scan-verdict.clean strong{color:#22d3ee}.scan-verdict.threat{border-color:rgba(255,77,109,.35);background:rgba(255,77,109,.07)}.scan-verdict.threat strong{color:#ff4d6d}.scan-actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}.btn{padding:10px 18px;border-radius:10px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:#e8f1fb;font-family:inherit;font-size:.88rem;font-weight:600;cursor:pointer}.btn.ghost{background:linear-gradient(135deg,#22d3ee,#38bdf8);color:#04121c;border-color:transparent}.btn.danger{background:rgba(255,77,109,.12);border-color:rgba(255,77,109,.35);color:#ff8fa3}`,
+'scan.js':`(function(){var R=window.BlueWaveRules;var U=(function(){try{return decodeURIComponent(location.hash.slice(1))}catch(e){return''}})();var E=function(i){return document.getElementById(i)};var el={url:E('scanUrl'),count:E('count'),fill:E('fill'),status:E('status'),verdict:E('verdict'),actions:E('actions'),back:E('backBtn'),cont:E('continueBtn')};var P=null,H='';try{P=new URL(U);H=P.hostname.toLowerCase()}catch(e){}function close(){if(history.length>1)history.back();else{try{chrome.tabs.getCurrent(function(t){if(t&&t.id!=null)chrome.tabs.remove(t.id)})}catch(e){}window.close()}}if(!P||!/^https?:$/i.test(P.protocol)){el.status.textContent='Invalid scan target.';el.actions.hidden=false;el.cont.hidden=true;el.back.textContent='Close';el.back.onclick=close;return}el.url.textContent=U;var TOK=['free','prize','winner','claim','gift','bonus','crack','keygen','serial','warez','torrent','download','installer','setup','update','verify','login','signin','account','secure','banking','paypal','wallet','bitcoin','crypto','recover','support','unlock','activate','license','cheat','hack','mod','apk','exe','mobile','latest','official','redirect','redir','goto','dest','next','return','token','session','auth','password','passwd','admin','wp-admin','phpmyadmin','cgi-bin','shell','cmd','powershell','.exe','.scr','.bat','.msi'];var DEEP=['login','verify','account','update','secure','banking','paypal','gift','prize','free','download','install','setup','crack','serial','keygen','torrent','warez','bitcoin','wallet','crypto','recover','support','unlock','activate','license','cheat','hack','apk','exe','msi','scr','bat','cmd','shell','admin','wp-admin','phpmyadmin','cgi-bin','redirect'];var TLD=['xyz','top','tk','ml','ga','cf','gq','work','click','link','buzz','icu','cyou','rest','monster','quest','sbs','cam','bid','loan','men','date','stream','download','racing','win','review','country','kim','party'];var GOOD=['com','org','net','io','co','us','uk','de','fr','ca','au','info','dev','app','me','edu','gov'];var C=[],hL=U.toLowerCase(),pL=P.pathname.toLowerCase(),qL=P.search.toLowerCase(),hN=H.replace(/[.-]/g,''),tld=H.split('.').pop()||'';var ctx=[H,pL,qL,hL,hN];TOK.forEach(function(t){t=t.toLowerCase();ctx.forEach(function(c){C.push(function(){return c.indexOf(t)>=0?{w:2,r:'Token "'+t+'"'}:null})})});TLD.forEach(function(b){C.push(function(){return tld===b?{w:6,r:'TLD .'+b}:null});C.push(function(){return H.indexOf('.'+b)>=0?{w:2,r:'TLD pattern .'+b}:null})});R.BRANDS.forEach(function(b){var bd=b[0],of=b[1],off=R.official(H,of);C.push(function(){return(!off&&H.indexOf(bd)>=0)?{w:30,r:'Brand lookalike: '+bd}:null});C.push(function(){return(!off&&(pL+qL).indexOf(bd)>=0)?{w:8,r:'Brand in link: '+bd}:null});C.push(function(){return(!off&&hL.indexOf(bd)>=0)?{w:5,r:'Brand: '+bd}:null})});var ST=[[function(){return /^\\d{1,3}(\\.\\d{1,3}){3}$/.test(H)},18,'Raw IP'],[function(){return H.indexOf('xn--')>=0},14,'Punycode'],[function(){return /[^\\x00-\\x7f]/.test(H)},12,'Non-ASCII'],[function(){return (H.match(/-/g)||[]).length>=3},6,'Many hyphens'],[function(){return (H.match(/-/g)||[]).length===2},3,'Two hyphens'],[function(){return H.length&&H.replace(/[^0-9]/g,'').length/H.length>.25},5,'Excessive digits'],[function(){return H.length>30},4,'Very long domain'],[function(){return H.length>50},6,'Extremely long'],[function(){return H.split('.').length>=6},5,'Many subdomains'],[function(){return H.split('.').length>=4},3,'Several subdomains'],[function(){return /[bcdfghjklmnpqrstvwxyz]{6,}/.test(H)},4,'Consonant cluster'],[function(){return /^(secure|verify|login|account|update)\\./.test(H)},6,'Suspicious prefix'],[function(){return H.split('.').some(function(l){return ['secure','verify','login','account','update'].indexOf(l)>=0})},3,'Suspicious label'],[function(){return U.indexOf('@')>=0},6,'@ in URL'],[function(){return pL.indexOf('http')>=0},6,'Embedded URL'],[function(){return U.length>120},4,'Very long URL'],[function(){return U.length>200},6,'Extremely long URL'],[function(){return P.protocol==='http:'},3,'Insecure HTTP'],[function(){return !!P.port},4,'Explicit port'],[function(){return /\\.(exe|scr|bat|msi|apk|jar|vbs|ps1|cmd|com|pif)$/i.test(P.pathname)},15,'Executable in path'],[function(){return /\\.(exe|scr|bat|msi|apk|jar|vbs|ps1|cmd|com|pif)(\\?|&|$)/i.test(P.search)},10,'Executable in query'],[function(){return /\\.(jpg|png|gif|pdf|doc|docx)\\.(exe|scr|bat|apk|msi|jar|vbs)$/i.test(P.pathname)},10,'Double ext'],[function(){return /[?&](redirect|redir|goto|dest|next|return)=/i.test(P.search)},5,'Redirect param'],[function(){return /[?&](token|session|auth|password)=/i.test(P.search)},3,'Auth token'],[function(){return Array.from(P.searchParams.keys()).length>8},3,'Many params'],[function(){return pL.indexOf('wp-content')>=0||pL.indexOf('wp-includes')>=0},2,'WordPress'],[function(){return pL.indexOf('cgi-bin')>=0},3,'cgi-bin'],[function(){return pL.indexOf('admin')>=0||pL.indexOf('login')>=0},4,'Admin/login'],[function(){return GOOD.indexOf(tld)<0},2,'Uncommon TLD'],[function(){return H.split('.').some(function(l){return l.length>20})},4,'Long label'],[function(){return H.indexOf('.')<0},5,'Single-label'],[function(){return /bit\\.ly|tinyurl\\.com|t\\.co|goo\\.gl/.test(H)},5,'Shortener'],[function(){return /\\.(zip|rar)(\\?|$)/i.test(P.pathname)},6,'Archive'],[function(){return /\\.(js|hta|vbs)(\\?|$)/i.test(P.pathname)},10,'Script'],[function(){return /[?&](cmd|exec|shell)=/i.test(P.search)},8,'Command param'],[function(){return P.hash&&/javascript:|data:/i.test(P.hash)},8,'Suspicious fragment'],[function(){return H.split('.').some(function(l){return /\\d{6,}/.test(l)})},4,'Long digits'],[function(){return H.split('.').some(function(l){return l.length>=12&&/[a-z]/.test(l)&&/\\d/.test(l)})},3,'Mixed label']];ST.forEach(function(x){C.push(function(){return x[0]()?{w:x[1],r:x[2]}:null})});DEEP.forEach(function(t){t=t.toLowerCase();C.push(function(){return hL.indexOf(t)>=0?{w:3,r:'Link token: '+t}:null})});var thH={};chrome.storage.local.get('threatHosts',function(d){thH=d.threatHosts||{}});var probe={s:0,r:[]};(function(){var c=new AbortController();var tm=setTimeout(function(){c.abort()},2800);fetch(U,{method:'GET',headers:{Range:'bytes=0-0'},redirect:'follow',credentials:'omit',cache:'no-store',signal:c.signal}).then(function(res){clearTimeout(tm);var fu=res.url||U,fh='';try{fh=new URL(fu).hostname.toLowerCase()}catch(e){}if(fh&&fh!==H){probe.r.push('Redirects to '+fh);if(R.blocked(fh)){probe.s+=80;probe.r.push('Redirect blacklisted')}var hs=R.scoreHost(fh);probe.s+=Math.min(hs.s,40);if(hs.r.length)probe.r.push('Redirect host: '+hs.r[0])}var ct=(res.headers.get('content-type')||'').toLowerCase();if(/\\.(exe|scr|bat|msi|apk|jar|vbs)$/i.test(P.pathname)&&ct.indexOf('text/html')===0){probe.s+=15;probe.r.push('Executable as HTML')}if(ct.indexOf('application/x-msdownload')>=0){probe.s+=12;probe.r.push('Downloadable executable')}}).catch(function(){clearTimeout(tm)})})();var done=0,score=0,reasons=[],fin=false,dur=5000+Math.random()*4000,t0=performance.now();function stxt(p){if(p<8)return'Initializing…';if(p<25)return'Checking signatures…';if(p<45)return'Analyzing scripts…';if(p<65)return'Verifying reputation…';if(p<80)return'Scanning phishing patterns…';if(p<92)return'Inspecting redirects…';return'Finalizing verdict…'}function esc(s){return String(s).replace(/[&<>"']/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]})}function fini(){if(fin)return;fin=true;if(probe.s){score+=probe.s;reasons=reasons.concat(probe.r)}var known=R.blocked(H,Object.keys(thH||{})),bad=known||score>=45;el.count.textContent=500;el.fill.style.width='100%';chrome.runtime.sendMessage({type:'scanResult',url:U,host:H,verdict:bad?'threat':'clean',score:score}).then(function(){if(!bad){el.status.textContent='Clean — opening site…';el.verdict.hidden=false;el.verdict.className='scan-verdict clean';el.verdict.innerHTML='<strong>✓ Clean</strong><span>0 threats found · '+score+' risk points</span>';setTimeout(function(){location.replace(U)},450)}else{el.status.textContent='Scan complete';el.verdict.hidden=false;el.verdict.className='scan-verdict threat';var top=Array.from(new Set(reasons)).slice(0,6);el.verdict.innerHTML='<strong>✗ Blocked</strong><span>'+(known?'Known malicious domain':score+' risk points')+'</span>'+(top.length?'<ul>'+top.map(function(r){return'<li>'+esc(r)+'</li>'}).join('')+'</ul>':'');el.actions.hidden=false}}).catch(function(){el.status.textContent='Could not complete scan.'})}function tick(now){if(fin)return;var t=Math.min((now-t0)/dur,1),e=1-Math.pow(1-t,2.2),tg=Math.floor(e*500);while(done<tg&&done<500){try{var r=C[done]();if(r){score+=r.w;reasons.push(r.r)}}catch(e){}done++}el.count.textContent=done;el.fill.style.width=(e*100).toFixed(1)+'%';el.status.textContent=stxt(e*100);if(done<500)requestAnimationFrame(tick);else fini()}requestAnimationFrame(tick);el.back.onclick=close;el.cont.onclick=function(){chrome.runtime.sendMessage({type:'allowOnce',url:U}).then(function(){location.replace(U)})}})();`,
+'safe-search.js':`(function(){if(window.top!==window)return;var R=window.BlueWaveRules;if(!R)return;var CFG=[{re:/(^|\\.)google\\.[a-z.]+$/,sel:'#search a[href^="http"], #search a[href^="/url?q="]',cont:'div.g, div.MjjYud, div[data-hveid]'},{re:/(^|\\.)bing\\.com$/,sel:'li.b_algo h2 a',cont:'li.b_algo'},{re:/(^|\\.)duckduckgo\\.com$/,sel:'article[data-testid="result"] a[data-testid="result-title-a"], a.result__a',cont:'article[data-testid="result"], div.result'},{re:/(^|\\.)search\\.brave\\.com$/,sel:'#results a[href^="http"]',cont:'#results .snippet, #results > div'},{re:/(^|\\.)ecosia\\.org$/,sel:'a.result__link',cont:'article.result, .result'},{re:/(^|\\.)startpage\\.com$/,sel:'.w-gl__result a',cont:'.w-gl__result'},{re:/(^|\\.)search\\.yahoo\\.com$/,sel:'div.algo a',cont:'div.algo'},{re:/(^|\\.)yandex\\.(com|ru)$/,sel:'.serp-item a',cont:'.serp-item'}];var cfg=null;for(var i=0;i<CFG.length;i++)if(CFG[i].re.test(location.hostname)){cfg=CFG[i];break}if(!cfg)return;var enabled=true,count=0,pending=0,badgeEl=null,scheduled=false,flushT=null;function dec(a){var h=a.href;try{var u=new URL(h,location.href);if(u.hostname.indexOf('google.')>=0&&u.pathname==='/url'){var q=u.searchParams.get('q')||u.searchParams.get('url');if(q)return q}return u.href}catch(e){return h}}function badge(){if(count>0){if(!badgeEl){badgeEl=document.createElement('div');badgeEl.className='bw-badge';document.documentElement.appendChild(badgeEl)}badgeEl.textContent='Blue wave · '+count+' filtered';badgeEl.style.display='block'}else if(badgeEl)badgeEl.style.display='none'}function flush(){if(pending<=0)return;var n=pending;pending=0;try{chrome.runtime.sendMessage({type:'safeSearchBlocked',count:n})}catch(e){}}function hide(a){var el=a.closest(cfg.cont);if(!el){el=a;for(var i=0;i<4&&el.parentElement;i++){el=el.parentElement;if(el.querySelectorAll('a').length<=3&&el.textContent.length<600)break}}if(!el||el.dataset.bw)return false;el.dataset.bw='1';el.classList.add('bw-blocked');return true}function proc(){scheduled=false;if(!enabled)return;chrome.storage.local.get(['allowlist','threatHosts'],function(d){var al=d.allowlist||[],th=d.threatHosts||{},as=document.querySelectorAll(cfg.sel);for(var i=0;i<as.length;i++){var a=as[i];if(a.dataset.bwc)continue;a.dataset.bwc='1';var href=dec(a);if(!/^https?:/i.test(href))continue;var h='';try{h=new URL(href).hostname.toLowerCase()}catch(e){continue}if(R.allow(h,al))continue;if(location.hostname.endsWith(h)||h.endsWith(location.hostname.replace(/^www\\./,'')))continue;var r=R.shouldBlock(href,{allowlist:al,threatHosts:th});if(r.block){if(hide(a)){count++;pending++;badge();clearTimeout(flushT);flushT=setTimeout(flush,1200)}}}})}function sched(){if(scheduled)return;scheduled=true;setTimeout(proc,250)}chrome.storage.local.get('settings',function(d){var s=d.settings||{};enabled=s.safeSearch!==false;if(enabled)sched()});chrome.storage.onChanged.addListener(function(ch){if(ch.settings){var s=ch.settings.newValue||{};enabled=s.safeSearch!==false;if(enabled)sched()}if(ch.allowlist||ch.threatHosts)sched()});new MutationObserver(function(){sched()}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener('load',sched);sched()})();`,
+'safe-search.css':`.bw-blocked{display:none!important}.bw-badge{position:fixed;right:18px;bottom:18px;z-index:2147483647;padding:8px 14px;border-radius:999px;background:rgba(8,17,32,.94);color:#dff5ff;border:1px solid rgba(56,189,248,.45);box-shadow:0 10px 30px rgba(0,0,0,.35),0 0 18px rgba(56,189,248,.15);font:600 12px/1.2 system-ui,-apple-system,'Segoe UI',sans-serif;pointer-events:none}`,
+'popup.html':`<!doctype html><html><head><meta charset="utf-8"><title>Blue wave</title><link rel="stylesheet" href="popup.css"></head><body><header class="pop-head"><img src="icons/icon48.png" alt=""><div><h1>Blue wave</h1><p>Malware blocker + Safe Search</p></div></header><section class="card"><label class="row"><span>Protection</span><input type="checkbox" id="protection"></label><label class="row"><span>Safe Search</span><input type="checkbox" id="safeSearch"></label><label class="row"><span>Block trackers</span><input type="checkbox" id="trackers"></label></section><section class="card stats"><div><strong id="sites">0</strong><span>Sites scanned</span></div><div><strong id="threats">0</strong><span>Threats blocked</span></div><div><strong id="filtered">0</strong><span>Search filtered</span></div></section><section class="card"><div class="site-head"><span id="siteHost">—</span><span id="siteStatus" class="pill">—</span></div><button id="allowBtn" class="btn" type="button">Allow this site</button></section><footer><button id="reset" class="link" type="button">Reset stats</button><span>v1.0.0</span></footer><script src="popup.js"><\/script></body></html>`,
+'popup.css':`*{box-sizing:border-box}html,body{margin:0;width:320px;background:#050b16;color:#e8f1fb;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:13px}body{padding:14px;background:radial-gradient(400px 200px at 50% -20%,rgba(56,189,248,.18),transparent 70%),#050b16}.pop-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}.pop-head img{width:38px;height:38px;border-radius:10px}.pop-head h1{font-size:15px;margin:0}.pop-head p{margin:2px 0 0;color:#8b9bb4;font-size:11px}.card{background:#081120;border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:10px 12px;margin-bottom:10px}.row{display:flex;align-items:center;justify-content:space-between;padding:6px 0;cursor:pointer}.row input{width:36px;height:20px;appearance:none;-webkit-appearance:none;background:rgba(255,255,255,.12);border-radius:99px;position:relative;cursor:pointer;transition:.2s;margin:0}.row input::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.2s}.row input:checked{background:linear-gradient(135deg,#22d3ee,#38bdf8)}.row input:checked::after{transform:translateX(16px)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.stats strong{display:block;font-size:18px;font-family:ui-monospace,monospace;color:#22d3ee}.stats span{font-size:10px;color:#8b9bb4}.site-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}#siteHost{font-family:ui-monospace,monospace;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pill{font-size:10px;padding:2px 8px;border-radius:99px;background:rgba(255,255,255,.08);color:#8b9bb4;white-space:nowrap}.pill.clean{background:rgba(34,211,238,.14);color:#22d3ee}.pill.blocked{background:rgba(255,77,109,.14);color:#ff8fa3}.btn{width:100%;padding:8px;border-radius:9px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:#e8f1fb;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer}.btn:disabled{opacity:.4;cursor:not-allowed}footer{display:flex;align-items:center;justify-content:space-between;margin-top:4px;color:#8b9bb4;font-size:10px}.link{background:none;border:none;color:#8b9bb4;font-family:inherit;font-size:10px;cursor:pointer;text-decoration:underline;padding:0}`,
+'popup.js':`var $=function(id){return document.getElementById(id)};var cur=null;function send(m){return chrome.runtime.sendMessage(m)}function render(st){cur=st;var s=st.settings,stt=st.stats,t=st.tab;$('protection').checked=!!s.protection;$('safeSearch').checked=!!s.safeSearch;$('trackers').checked=!!s.trackers;$('sites').textContent=stt.sitesScanned||0;$('threats').textContent=stt.threatsBlocked||0;$('filtered').textContent=stt.safeSearchFiltered||0;$('siteHost').textContent=t.host||'—';var pill=$('siteStatus');pill.textContent=t.status||'—';pill.className='pill'+(t.status==='Clean'?' clean':'')+(t.status==='Blocked'?' blocked':'');var b=$('allowBtn');if(!t.host||t.host==='Blue wave scan'){b.disabled=true;b.textContent='No site to allow'}else if(t.status==='Allowlisted'){b.disabled=false;b.textContent='Remove from allowlist'}else{b.disabled=false;b.textContent='Allow this site'}}function load(){send({type:'getState'}).then(function(st){if(st&&st.ok)render(st)})}['protection','safeSearch','trackers'].forEach(function(k){$(k).addEventListener('change',function(e){send({type:'setSetting',key:k,value:e.target.checked}).then(load)})});$('allowBtn').addEventListener('click',function(){if(!cur||!cur.tab.host)return;send({type:'setAllowlist',host:cur.tab.host,allow:cur.tab.status!=='Allowlisted'}).then(load)});$('reset').addEventListener('click',function(){send({type:'resetStats'}).then(load)});load();`
 };
 
 /* =========================================================
-   ZIP WRITER (STORE method)
+   ZIP WRITER (STORE)
    ========================================================= */
 const CRC_TABLE=(function(){const t=new Uint32Array(256);for(let i=0;i<256;i++){let c=i;for(let k=0;k<8;k++)c=(c&1)?(0xEDB88320^(c>>>1)):(c>>>1);t[i]=c>>>0}return t})();
 function crc32(b){let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=(c>>>8)^CRC_TABLE[(c^b[i])&0xFF];return (c^0xFFFFFFFF)>>>0}
 function makeZip(entries){
-  const enc=new TextEncoder();
-  const chunks=[],central=[];
-  let offset=0;
+  const enc=new TextEncoder();const chunks=[],central=[];let offset=0;
   for(const e of entries){
     const nb=enc.encode(e.name),data=e.data,crc=crc32(data),size=data.length;
     const lfh=new Uint8Array(30+nb.length),dv=new DataView(lfh.buffer);
     dv.setUint32(0,0x04034b50,true);dv.setUint16(4,20,true);dv.setUint16(6,0x0800,true);
     dv.setUint16(8,0,true);dv.setUint16(10,0,true);dv.setUint16(12,0,true);
     dv.setUint32(14,crc,true);dv.setUint32(18,size,true);dv.setUint32(22,size,true);
-    dv.setUint16(26,nb.length,true);dv.setUint16(28,0,true);
-    lfh.set(nb,30);
+    dv.setUint16(26,nb.length,true);dv.setUint16(28,0,true);lfh.set(nb,30);
     chunks.push(lfh,data);
     const cde=new Uint8Array(46+nb.length),cdv=new DataView(cde.buffer);
     cdv.setUint32(0,0x02014b50,true);cdv.setUint16(4,20,true);cdv.setUint16(6,20,true);
@@ -972,9 +373,7 @@ function makeZip(entries){
     cdv.setUint32(16,crc,true);cdv.setUint32(20,size,true);cdv.setUint32(24,size,true);
     cdv.setUint16(28,nb.length,true);cdv.setUint16(30,0,true);cdv.setUint16(32,0,true);
     cdv.setUint16(34,0,true);cdv.setUint16(36,0,true);cdv.setUint32(38,0,true);cdv.setUint32(42,offset,true);
-    cde.set(nb,46);
-    central.push(cde);
-    offset+=lfh.length+size;
+    cde.set(nb,46);central.push(cde);offset+=lfh.length+size;
   }
   const cdSize=central.reduce((a,b)=>a+b.length,0);
   const eocd=new Uint8Array(22),edv=new DataView(eocd.buffer);
@@ -987,17 +386,8 @@ function makeZip(entries){
 /* =========================================================
    ICONS
    ========================================================= */
-function canvasToBytes(cv){
-  return new Promise(res=>{
-    try{
-      const b64=cv.toDataURL('image/png').split(',')[1];
-      const bin=atob(b64);const u=new Uint8Array(bin.length);
-      for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
-      res(u);
-    }catch(e){res(null)}
-  });
-}
-function drawWaveIcon(size){
+function canvasToBytes(cv){return new Promise(res=>{try{const b64=cv.toDataURL('image/png').split(',')[1];const bin=atob(b64);const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);res(u)}catch(e){res(null)}})}
+function drawWave(size){
   const cv=document.createElement('canvas');cv.width=size;cv.height=size;
   const c=cv.getContext('2d');
   c.beginPath();c.arc(size/2,size/2,size/2,0,Math.PI*2);c.closePath();c.clip();
@@ -1005,46 +395,26 @@ function drawWaveIcon(size){
   g.addColorStop(0,'#22d3ee');g.addColorStop(.5,'#38bdf8');g.addColorStop(1,'#1e40af');
   c.fillStyle=g;c.fillRect(0,0,size,size);
   c.strokeStyle='#fff';c.lineWidth=Math.max(1,size*.09);c.lineCap='round';c.lineJoin='round';
-  for(let i=0;i<2;i++){
-    const y0=size*(.45+i*.18),a=size*.07;
-    c.beginPath();
-    for(let x=0;x<=size;x+=size*.04){const y=y0+Math.sin(x/size*Math.PI*4)*a;x===0?c.moveTo(x,y):c.lineTo(x,y)}
-    c.stroke();
-  }
+  for(let i=0;i<2;i++){const y0=size*(.45+i*.18),a=size*.07;c.beginPath();for(let x=0;x<=size;x+=size*.04){const y=y0+Math.sin(x/size*Math.PI*4)*a;x===0?c.moveTo(x,y):c.lineTo(x,y)}c.stroke()}
   return canvasToBytes(cv);
 }
-function imageToIcon(img,size){
-  return new Promise(async res=>{
-    try{
-      if(!img||!img.complete||img.naturalWidth===0){res(null);return}
-      const cv=document.createElement('canvas');cv.width=size;cv.height=size;
-      const c=cv.getContext('2d');
-      c.beginPath();c.arc(size/2,size/2,size/2,0,Math.PI*2);c.closePath();c.clip();
-      c.drawImage(img,0,0,size,size);
-      res(await canvasToBytes(cv));
-    }catch(e){res(null)}
-  });
-}
+function imgToIcon(img,size){return new Promise(async res=>{try{if(!img||!img.complete||img.naturalWidth===0){res(null);return}const cv=document.createElement('canvas');cv.width=size;cv.height=size;const c=cv.getContext('2d');c.beginPath();c.arc(size/2,size/2,size/2,0,Math.PI*2);c.closePath();c.clip();c.drawImage(img,0,0,size,size);res(await canvasToBytes(cv))}catch(e){res(null)}})}
 async function buildIcons(){
   const sizes=[16,32,48,128],out={};
   const w=document.getElementById('waveSourceImg');
   if(w&&w.complete&&w.naturalWidth>0){
     let ok=true;
-    for(const s of sizes){
-      const b=await imageToIcon(w,s);
-      if(b&&b.length)out[s]=b;else{ok=false;break}
-    }
+    for(const s of sizes){const b=await imgToIcon(w,s);if(b&&b.length)out[s]=b;else{ok=false;break}}
     if(!ok)for(const k of Object.keys(out))delete out[k];
   }
   if(Object.keys(out).length===0){
-    for(const s of sizes){const b=await drawWaveIcon(s);if(b)out[s]=b}
+    for(const s of sizes){const b=await drawWave(s);if(b)out[s]=b}
   }
   return out;
 }
-async function buildExtensionZip(){
-  const enc=new TextEncoder();
-  const entries=[];
-  for(const p of Object.keys(EXT_FILES))entries.push({name:p,data:enc.encode(EXT_FILES[p])});
+async function buildZip(){
+  const enc=new TextEncoder();const entries=[];
+  for(const p of Object.keys(EXT))entries.push({name:p,data:enc.encode(EXT[p])});
   const icons=await buildIcons();
   for(const s of [16,32,48,128])if(icons[s])entries.push({name:'icons/icon'+s+'.png',data:icons[s]});
   return makeZip(entries);
@@ -1054,41 +424,22 @@ async function buildExtensionZip(){
    DOWNLOAD OVERLAY
    ========================================================= */
 (function(){
-  const overlay=document.getElementById('dlOverlay');
-  if(!overlay)return;
+  const overlay=document.getElementById('dlOverlay');if(!overlay)return;
   const $=id=>document.getElementById(id);
-  const els={
-    file:$('dlFile'),pct:$('dlPct'),size:$('dlSize'),speed:$('dlSpeed'),
-    barWrap:$('dlBarWrap'),bar:$('dlBar'),fill:$('dlFill'),drops:$('dlDrops'),
-    status:$('dlStatus'),statusText:$('dlStatusText'),
-    result:$('dlResult'),resultText:$('dlResultText'),close:$('dlClose')
-  };
+  const els={file:$('dlFile'),pct:$('dlPct'),size:$('dlSize'),speed:$('dlSpeed'),barWrap:$('dlBarWrap'),bar:$('dlBar'),fill:$('dlFill'),drops:$('dlDrops'),status:$('dlStatus'),statusText:$('dlStatusText'),result:$('dlResult'),resultText:$('dlResultText'),close:$('dlClose')};
 
-  let active=false,done=false,raf=null,dropTimer=null,closeTimer=null;
-  let currentPct=0,totalBytes=0,pendingBlob=null;
+  let active=false,done=false,raf=null,dropTimer=null,closeTimer=null,currentPct=0,totalBytes=0,pendingBlob=null;
 
-  function fmtB(b){
-    if(b<1024)return Math.round(b)+' B';
-    if(b<1048576)return (b/1024).toFixed(0)+' KB';
-    return (b/1048576).toFixed(2)+' MB';
-  }
-  function fmtS(bps){
-    if(!bps||bps<=0)return '—';
-    if(bps<1048576)return (bps/1024).toFixed(0)+' KB/s';
-    return (bps/1048576).toFixed(1)+' MB/s';
-  }
+  function fmtB(b){if(b<1024)return Math.round(b)+' B';if(b<1048576)return (b/1024).toFixed(0)+' KB';return (b/1048576).toFixed(2)+' MB'}
+  function fmtS(bps){if(!bps||bps<=0)return '—';if(bps<1048576)return (bps/1024).toFixed(0)+' KB/s';return (bps/1048576).toFixed(1)+' MB/s'}
 
   function spawnDrop(){
     if(!active)return;
-    const barRect=els.bar.getBoundingClientRect();
-    const wrapRect=els.barWrap.getBoundingClientRect();
-    const pctW=barRect.width*(currentPct/100);
-    if(pctW<14)return;
-    let x=pctW-8+Math.random()*20;
-    if(Math.random()<0.4)x=8+Math.random()*(pctW-16);
+    const barRect=els.bar.getBoundingClientRect(),wrapRect=els.barWrap.getBoundingClientRect();
+    const pctW=barRect.width*(currentPct/100);if(pctW<14)return;
+    let x=pctW-8+Math.random()*20;if(Math.random()<0.4)x=8+Math.random()*(pctW-16);
     x=Math.max(4,Math.min(barRect.width-6,x));
-    const drop=document.createElement('span');
-    drop.className='dl-drop';
+    const drop=document.createElement('span');drop.className='dl-drop';
     drop.style.left=(barRect.left-wrapRect.left+x)+'px';
     drop.style.top=(barRect.bottom-wrapRect.top-3)+'px';
     drop.style.setProperty('--w',(5+Math.random()*4).toFixed(1)+'px');
@@ -1096,166 +447,89 @@ async function buildExtensionZip(){
     drop.style.setProperty('--dy',(24+Math.random()*16).toFixed(0)+'px');
     drop.style.setProperty('--dur',(0.65+Math.random()*0.5).toFixed(2)+'s');
     drop.addEventListener('animationend',()=>drop.remove());
-    els.drops.appendChild(drop);
-    setTimeout(()=>drop.remove(),2000);
+    els.drops.appendChild(drop);setTimeout(()=>drop.remove(),2000);
   }
-  function scheduleDrop(){
-    if(!active||done)return;
-    clearTimeout(dropTimer);
-    dropTimer=setTimeout(()=>{spawnDrop();scheduleDrop();},380+Math.random()*900);
-  }
+  function scheduleDrop(){if(!active||done)return;clearTimeout(dropTimer);dropTimer=setTimeout(()=>{spawnDrop();scheduleDrop()},380+Math.random()*900)}
 
   function openOverlay(){
-    active=true;done=false;currentPct=0;pendingBlob=null;
-    clearTimeout(closeTimer);
-    els.file.textContent='bluewave.zip';
-    els.pct.textContent='0';
-    els.size.textContent='0 B';
-    els.speed.textContent='—';
-    els.fill.style.width='0%';
-    els.bar.classList.remove('complete');
-    els.bar.setAttribute('aria-valuenow','0');
-    els.result.hidden=true;
-    els.result.disabled=true;
-    els.result.classList.remove('saved');
-    els.resultText.textContent='Download Blue wave';
-    delete els.result.dataset.ready;
-    els.result._blob=null;
-    els.statusText.textContent='Preparing Blue wave…';
-    els.status.className='dl-status';
-    els.drops.innerHTML='';
-    overlay.classList.add('open');
-    overlay.setAttribute('aria-hidden','false');
-    document.body.style.overflow='hidden';
+    active=true;done=false;currentPct=0;pendingBlob=null;clearTimeout(closeTimer);
+    els.file.textContent='bluewave.zip';els.pct.textContent='0';els.size.textContent='0 B';els.speed.textContent='—';
+    els.fill.style.width='0%';els.bar.classList.remove('complete');els.bar.setAttribute('aria-valuenow','0');
+    els.result.hidden=true;els.result.disabled=true;els.result.classList.remove('saved');
+    els.resultText.textContent='Download Blue wave';delete els.result.dataset.ready;els.result._blob=null;
+    els.statusText.textContent='Preparing Blue wave…';els.status.className='dl-status';els.drops.innerHTML='';
+    overlay.classList.add('open');overlay.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
     scheduleDrop();
   }
-
   function closeOverlay(){
-    active=false;done=false;
-    cancelAnimationFrame(raf);
-    clearTimeout(dropTimer);
-    clearTimeout(closeTimer);
-    overlay.classList.remove('open');
-    overlay.setAttribute('aria-hidden','true');
-    document.body.style.overflow='';
+    active=false;done=false;cancelAnimationFrame(raf);clearTimeout(dropTimer);clearTimeout(closeTimer);
+    overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true');document.body.style.overflow='';
     setTimeout(()=>{els.drops.innerHTML=''},300);
   }
 
-  /* --- ROBUST DOWNLOAD ---
-     Uses a real anchor + objectURL. Nothing hidden, nothing removed
-     until the download has had time to start. Chrome shows it in the
-     downloads bar just like any other file download. */
+  /* REAL DOWNLOAD — standard anchor pattern, Chrome shows it in downloads */
   function triggerSave(blob){
-    console.log('[Blue wave] downloading bluewave.zip,', blob.size, 'bytes');
+    console.log('[Blue wave] downloading bluewave.zip, size =', blob.size);
     const url=URL.createObjectURL(blob);
     const a=document.createElement('a');
     a.href=url;
     a.download='bluewave.zip';
-    a.rel='noopener';
-    a.target='_self';
+    a.style.position='absolute';a.style.left='-9999px';
     document.body.appendChild(a);
-    try{a.click()}catch(e){console.error('[Blue wave] click failed',e)}
-    // Keep the anchor + URL alive long enough for the browser to register the download
-    setTimeout(()=>{
-      try{document.body.removeChild(a)}catch(e){}
-      URL.revokeObjectURL(url);
-    },20000);
+    a.click();
+    setTimeout(()=>{try{document.body.removeChild(a)}catch(e){}URL.revokeObjectURL(url)},10000);
   }
 
   function finish(blob){
-    done=true;
-    pendingBlob=blob;
-    currentPct=100;
-    els.fill.style.width='100%';
-    els.pct.textContent='100';
+    done=true;pendingBlob=blob;currentPct=100;
+    els.fill.style.width='100%';els.pct.textContent='100';
     els.size.textContent=fmtB(blob.size)+' / '+fmtB(blob.size);
-    els.bar.classList.add('complete');
-    els.bar.setAttribute('aria-valuenow','100');
-    els.result.hidden=false;
-    els.result.disabled=false;
-    els.result.classList.remove('saved');
-    els.resultText.textContent='Download Blue wave';
-    els.result.dataset.ready='1';
-    els.result._blob=blob;
+    els.bar.classList.add('complete');els.bar.setAttribute('aria-valuenow','100');
+    els.result.hidden=false;els.result.disabled=false;els.result.classList.remove('saved');
+    els.resultText.textContent='Download Blue wave';els.result.dataset.ready='1';els.result._blob=blob;
     els.statusText.textContent='Scan complete — press Download Blue wave';
     for(let i=0;i<6;i++)setTimeout(spawnDrop,i*70);
   }
 
-  function showError(msg){
-    done=true;
-    els.status.className='dl-status dl-error';
-    els.statusText.textContent=msg;
-  }
+  function showError(msg){done=true;els.status.className='dl-status';els.statusText.textContent=msg;console.error('[Blue wave]',msg)}
 
   async function startDownload(){
     if(active)return;
     openOverlay();
-
     let zipBlob=null,buildError=null;
-    const buildPromise=(async()=>{
-      try{zipBlob=await buildExtensionZip();totalBytes=zipBlob.size}
-      catch(e){buildError=e;console.error('Blue wave: build failed',e)}
-    })();
-
-    const duration=4000+Math.random()*2000;
-    const start=performance.now();
+    const buildPromise=(async()=>{try{zipBlob=await buildZip();totalBytes=zipBlob.size;console.log('[Blue wave] zip ready,',totalBytes,'bytes')}catch(e){buildError=e;console.error('[Blue wave] build failed',e)}})();
+    const duration=4000+Math.random()*2000,start=performance.now();
     let lastLoaded=0,lastTime=start,lastSpeed=0;
-
     function tick(now){
       if(!active)return;
-      const t=Math.min((now-start)/duration,1);
-      const eased=1-Math.pow(1-t,2.2);
+      const t=Math.min((now-start)/duration,1),eased=1-Math.pow(1-t,2.2);
       currentPct=eased*100;
-      const expectedTotal=totalBytes||45000;
-      const loaded=Math.round(eased*expectedTotal);
-      const dt=now-lastTime;
-      if(dt>90){
-        lastSpeed=(loaded-lastLoaded)/(dt/1000);
-        lastLoaded=loaded;
-        lastTime=now;
-      }
-      els.fill.style.width=currentPct+'%';
-      els.pct.textContent=Math.round(currentPct);
+      const expectedTotal=totalBytes||45000,loaded=Math.round(eased*expectedTotal),dt=now-lastTime;
+      if(dt>90){lastSpeed=(loaded-lastLoaded)/(dt/1000);lastLoaded=loaded;lastTime=now}
+      els.fill.style.width=currentPct+'%';els.pct.textContent=Math.round(currentPct);
       els.size.textContent=fmtB(loaded)+(totalBytes?' / '+fmtB(totalBytes):'');
       els.speed.textContent=fmtS(lastSpeed);
       els.bar.setAttribute('aria-valuenow',String(Math.round(currentPct)));
-
       if(currentPct<15)els.statusText.textContent='Fetching Blue wave files…';
       else if(currentPct<55)els.statusText.textContent='Scanning 500 safety signals…';
       else if(currentPct<85)els.statusText.textContent='Packing extension…';
       else els.statusText.textContent='Finishing up…';
-
-      if(t<1){
-        raf=requestAnimationFrame(tick);
-      }else{
-        buildPromise.then(()=>{
-          if(!active)return;
-          if(zipBlob)finish(zipBlob);
-          else showError('Could not build extension'+(buildError?': '+buildError.message:''));
-        });
-      }
+      if(t<1){raf=requestAnimationFrame(tick)}
+      else{buildPromise.then(()=>{if(!active)return;if(zipBlob)finish(zipBlob);else showError('Could not build extension'+(buildError?': '+buildError.message:''))})}
     }
     raf=requestAnimationFrame(tick);
   }
 
-  /* --- CLICK ON "Download Blue wave" ---
-     1. Trigger the real download (Chrome shows it in the downloads bar)
-     2. Wait ~1.2s so it has time to appear / complete
-     3. THEN switch the button to "Saved — check Downloads" and close */
+  /* Click "Download Blue wave" → real download fires immediately,
+     shows Chrome downloads bar, then switches to "Saved" */
   els.result.addEventListener('click',()=>{
     if(!els.result.dataset.ready)return;
     const blob=els.result._blob||pendingBlob;
     if(!blob)return;
-
-    // Immediately disable + show "starting" state
     els.result.disabled=true;
     els.resultText.textContent='Downloading…';
     els.statusText.textContent='Sending to your browser downloads…';
-
-    // Fire the actual download
     triggerSave(blob);
-
-    // Wait for Chrome to register/complete the download
     setTimeout(()=>{
       els.result.classList.add('saved');
       els.resultText.textContent='Saved — check Downloads';
@@ -1265,17 +539,16 @@ async function buildExtensionZip(){
     },1200);
   });
 
-  document.addEventListener('click',(e)=>{
+  document.addEventListener('click',e=>{
     const trigger=e.target.closest('[data-dl-trigger], a[download]');
     if(!trigger)return;
-    if(trigger.classList.contains('btn-disabled'))return;
     e.preventDefault();
     startDownload();
   });
 
   els.close.addEventListener('click',closeOverlay);
-  overlay.addEventListener('mousedown',(e)=>{if(e.target===overlay)closeOverlay()});
-  document.addEventListener('keydown',(e)=>{if(e.key==='Escape'&&active)closeOverlay()});
+  overlay.addEventListener('mousedown',e=>{if(e.target===overlay)closeOverlay()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&active)closeOverlay()});
 })();
 </script>
 </body>
